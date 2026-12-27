@@ -416,11 +416,14 @@ export function logWords(from: Date, to: Date): string[] {
 export function writeLog(who: string, file: string, words: readonly string[], log = "/usr/bin/log"): void {
   console.error(`${who}: writing the macOS log of the session to ${file}, for ${String(logBound / 1000)}s at most`);
   mkdirSync(dirname(file), { recursive: true });
+  // the oldest go before the log is asked for, its file there and the newest: a `log show` that fails or is ended leaves
+  // no more files than the bound, and no failure of this cleaning takes the place of the error of `log show`
+  writeFileSync(file, "");
+  keepNewest(dirname(file), logsKept);
   // the shell gives the program the file for its output and becomes it, so nothing of the log passes through this process
   outputOf(who, "/bin/sh", ["-c", 'file=$1; shift; exec "$@" >"$file"', "sh", file, log, ...words], {
     bound: logBound,
   });
-  keepNewest(dirname(file), logsKept);
 }
 
 // the Mac's readers for a run that began at `started`

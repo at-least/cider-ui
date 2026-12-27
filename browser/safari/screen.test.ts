@@ -294,7 +294,7 @@ test("the macOS log of a session is asked for in whole seconds that hold it, and
   );
 });
 
-test("a log goes into its file past what this process takes of a program, the oldest files going first, and one that fails leaves what it wrote", (t) => {
+test("a log goes into its file past what this process takes of a program, the oldest files going first, and one that fails leaves what it wrote and no more files than the bound", (t) => {
   const said = t.mock.method(console, "error", unheard);
   const dir = scratchDirectory(t, "ciderui-logs-");
   const logs = join(dir, "logs");
@@ -320,8 +320,10 @@ test("a log goes into its file past what this process takes of a program, the ol
     `safari: writing the macOS log of the session to ${file}, for 300s at most`,
   );
   write("echo a line; echo no access >&2; exit 64");
+  const failed = join(logs, "failed.log");
   assert.throws(() => {
-    writeLog("tracking", file, [], program);
+    writeLog("tracking", failed, [], program);
   }, /^Error: tracking: \/bin\/sh .* ended with status 64: no access$/);
-  assert.equal(readFileSync(file, "utf8"), "a line\n");
+  assert.equal(readFileSync(failed, "utf8"), "a line\n");
+  assert.deepEqual([readdirSync(logs).length, existsSync(join(logs, "old-2.log"))], [logsKept, false]);
 });
