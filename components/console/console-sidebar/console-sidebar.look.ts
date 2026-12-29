@@ -355,6 +355,63 @@ export const table = look(import.meta.dirname, [
     ],
   },
   {
+    name: "small",
+    example: "small",
+    widths: [1440, 1024],
+    checks: [
+      {
+        target: item,
+        want: kit("the compact size: 32px rows in the console's body type, eleven in the height of eight", {
+          "min-height": "32px",
+          "box-height": "32px",
+          "border-top-left-radius": "16px",
+          "font-size": "13px",
+          "line-height": "18px",
+          "column-gap": "8px",
+          "padding-left": "13px",
+        }),
+      },
+      {
+        target: `${item} > svg`,
+        want: kit("its icon at the smaller type's size", { "box-width": "20px", "box-height": "16px" }),
+      },
+      {
+        target: ".cui-console-sidebar-menu-title",
+        want: kit("a heading a step under its rows", {
+          "font-size": "12px",
+          "line-height": "16px",
+          "margin-top": "8px",
+        }),
+      },
+      {
+        target: ".cui-console-sidebar-wordmark",
+        want: kit("the wordmark in the size of a plain row", { "font-size": "15px", "line-height": "20px" }),
+      },
+      { target: item, state: "hover", want: tb(tokens, { "background-color": hoverFill }) },
+    ],
+  },
+  {
+    name: "small under the keyboard",
+    example: "small",
+    widths: [1200],
+    checks: [
+      {
+        target: item,
+        state: "focus",
+        want: record(home, "button", ["outline-style", "outline-color", "outline-width", "outline-offset"], {
+          state: "focus-visible",
+        }),
+      },
+    ],
+  },
+  {
+    name: "small under a finger",
+    example: "small",
+    widths: [1024],
+    touch: true,
+    checks: [{ target: item, want: kit("a finger's 44px at every size", { "min-height": "44px" }) }],
+  },
+  {
     name: "menu phone",
     example: "menu",
     widths: [640, 390],

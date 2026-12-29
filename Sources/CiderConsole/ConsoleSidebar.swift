@@ -15,7 +15,8 @@ public struct ConsoleSidebar: Sendable {
   public init(
     wordmark: Words, home: URLValue, section: Section, otherSections: [Section] = [],
     ariaLabel: Words, skipLabel: Words, openAriaLabel: Words, closeAriaLabel: Words,
-    footer: [any Flow] = [], current: URLValue? = nil, fileID: StaticString = #fileID,
+    footer: [any Flow] = [], current: URLValue? = nil, size: Size? = nil,
+    fileID: StaticString = #fileID,
     line: UInt = #line
   ) {
     let site = CallSite(fileID: fileID, line: line)
@@ -63,6 +64,9 @@ public struct ConsoleSidebar: Sendable {
       Nav(
         id: Kit.sidebarID, class: [Kit.sidebar], popover: .auto,
         aria: ARIA(label: ariaLabel, fileID: fileID, line: line),
+        dataset: size.map {
+          [DataAttribute(name: "size", value: $0.value, fileID: fileID, line: line)]
+        } ?? [],
         children: [
           Div(
             class: [Kit.sidebarHeader],
@@ -85,6 +89,19 @@ public struct ConsoleSidebar: Sendable {
     openButton = site.sidebarButton(Lucide.menu, ariaLabel: openAriaLabel, kit: Kit.sidebarOpen)
     self.wordmark = wordmark
     self.site = site
+  }
+
+  /// nil is the toolkit's own, rows of 44px.
+  public enum Size: CaseIterable, Sendable {
+    /// Rows of 32px in smaller type, for a page that needs its height; under a finger, and in the phone's sheet, they
+    /// keep the plain size's height.
+    case small
+
+    package var value: String {
+      switch self {
+      case .small: "sm"
+      }
+    }
   }
 
   public struct Section: Sendable {

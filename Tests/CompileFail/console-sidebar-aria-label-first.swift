@@ -1,4 +1,4 @@
-// error: incorrect argument labels in call (have 'ariaLabel:home:wordmark:skipLabel:openAriaLabel:closeAriaLabel:section:', expected 'wordmark:home:section:otherSections:ariaLabel:skipLabel:openAriaLabel:closeAriaLabel:footer:current:fileID:line:')
+// error: incorrect argument labels in call (have 'ariaLabel:home:wordmark:skipLabel:openAriaLabel:closeAriaLabel:section:', expected 'wordmark:home:section:otherSections:ariaLabel:skipLabel:openAriaLabel:closeAriaLabel:footer:current:size:fileID:line:')
 import CiderConsole
 
 let sidebar = ConsoleSidebar(

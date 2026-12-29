@@ -138,6 +138,44 @@
     }
   }
 
+  .cui-console-sidebar[data-size="sm"] {
+    @media (width > 640px) {
+      & :where(.cui-console-sidebar-wordmark) {
+        font-size: 15px;
+        line-height: 20px;
+      }
+
+      & :where(.cui-console-sidebar-menu-item) {
+        gap: 8px;
+        min-height: 32px;
+        padding-block: 0.3125rem;
+        border-radius: 16px;
+        font-size: 13px;
+        line-height: 18px;
+
+        @media (pointer: coarse) {
+          min-height: 44px;
+          border-radius: 22px;
+        }
+      }
+
+      & :where(.cui-console-sidebar-menu-item > svg) {
+        width: 20px;
+        height: 16px;
+      }
+
+      & :where(.cui-console-sidebar-menu-title) {
+        margin-top: 0.5rem;
+        font-size: 12px;
+        line-height: 16px;
+      }
+
+      & :where(.cui-console-sidebar-footer) {
+        padding-top: 2rem;
+      }
+    }
+  }
+
   .cui-console-sidebar-header {
     display: flex;
     align-items: center;

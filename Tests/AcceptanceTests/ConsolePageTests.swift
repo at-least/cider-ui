@@ -26,6 +26,25 @@ private func content(title: Words, wordmark: Words) -> ConsoleContent {
   #expect(page.document.check() == [])
 }
 
+@Test func aSmallSidebarSaysItsSizeOnItsNavigationAlone() {
+  func html(_ size: ConsoleSidebar.Size?) -> String {
+    ConsoleContent(
+      sidebar: ConsoleSidebar(
+        wordmark: "Acme", home: "/",
+        section: ConsoleSidebar.Section(item: ConsoleSidebar.Item(label: "Jobs", href: "/jobs")),
+        ariaLabel: "Console", skipLabel: "Skip to Content", openAriaLabel: "Menu",
+        closeAriaLabel: "Close", size: size),
+      title: "Jobs"
+    ).render().html
+  }
+  let small = html(.small)
+  #expect(
+    small.contains(
+      #"<nav id="cui-console-sidebar" class="cui-console-sidebar" popover="auto" aria-label="Console" data-size="sm">"#
+    ), "\(small)")
+  #expect(small.replacing(#" data-size="sm""#, with: "") == html(nil))
+}
+
 @Test func aCanvasHoldsTheBackLinkTheTabsTheTitleAndTheActionsInOneBarOverItsMain() {
   let page = ConsolePage(
     lang: "en",

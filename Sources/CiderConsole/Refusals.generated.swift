@@ -2003,6 +2003,7 @@ extension ConsoleSidebar {
     closeAriaLabel: Words,
     footer: [any Flow] = [],
     current: URLValue? = nil,
+    size: Size? = nil,
     fileID: StaticString = #fileID,
     line: UInt = #line
   ) {
@@ -2021,6 +2022,7 @@ extension ConsoleSidebar {
     closeAriaLabel: Words,
     footer: [any Flow] = [],
     current: URLValue? = nil,
+    size: Size? = nil,
     fileID: StaticString = #fileID,
     line: UInt = #line
   ) {
@@ -2039,6 +2041,7 @@ extension ConsoleSidebar {
     closeAriaLabel: Words,
     footer: [any Flow] = [],
     current: URLValue? = nil,
+    size: Size? = nil,
     fileID: StaticString = #fileID,
     line: UInt = #line
   ) {
@@ -2057,6 +2060,7 @@ extension ConsoleSidebar {
     closeAriaLabel: Words,
     footer: [any Flow] = [],
     current: URLValue? = nil,
+    size: Size? = nil,
     fileID: StaticString = #fileID,
     line: UInt = #line
   ) {
@@ -2075,6 +2079,7 @@ extension ConsoleSidebar {
     closeAriaLabel: Words,
     footer: [any Flow] = [],
     current: URLValue? = nil,
+    size: Size? = nil,
     fileID: StaticString = #fileID,
     line: UInt = #line
   ) {
@@ -2093,6 +2098,7 @@ extension ConsoleSidebar {
     closeAriaLabel: String,
     footer: [any Flow] = [],
     current: URLValue? = nil,
+    size: Size? = nil,
     fileID: StaticString = #fileID,
     line: UInt = #line
   ) {
@@ -2111,6 +2117,7 @@ extension ConsoleSidebar {
     closeAriaLabel: Words,
     footer: [any Flow] = [],
     current: String?,
+    size: Size? = nil,
     fileID: StaticString = #fileID,
     line: UInt = #line
   ) {
@@ -2130,6 +2137,7 @@ extension ConsoleSidebar {
     closeAriaLabel: any ConsoleTextInPlaceOfWords,
     footer: [any Flow] = [],
     current: URLValue? = nil,
+    size: Size? = nil,
     fileID: StaticString = #fileID,
     line: UInt = #line
   ) {
@@ -2149,6 +2157,7 @@ extension ConsoleSidebar {
     closeAriaLabel: any ConsoleTextInPlaceOfWords,
     footer: [any Flow] = [],
     current: URLValue? = nil,
+    size: Size? = nil,
     fileID: StaticString = #fileID,
     line: UInt = #line
   ) {
@@ -2168,6 +2177,7 @@ extension ConsoleSidebar {
     closeAriaLabel: any ConsoleTextInPlaceOfWords,
     footer: [any Flow] = [],
     current: (any StringProtocol)?,
+    size: Size? = nil,
     fileID: StaticString = #fileID,
     line: UInt = #line
   ) {
@@ -2187,6 +2197,7 @@ extension ConsoleSidebar {
     closeAriaLabel: any ConsoleTextInPlaceOfWords,
     footer: [any Flow] = [],
     current: (any StringProtocol)?,
+    size: Size? = nil,
     fileID: StaticString = #fileID,
     line: UInt = #line
   ) {
@@ -2204,6 +2215,7 @@ extension ConsoleSidebar {
     closeAriaLabel: Words,
     footer: [any Flow] = [],
     current: URLValue? = nil,
+    size: Size? = nil,
     fileID: StaticString = #fileID,
     line: UInt = #line
   ) {
@@ -2221,6 +2233,7 @@ extension ConsoleSidebar {
     closeAriaLabel: Words,
     footer: [any Flow] = [],
     current: URLValue? = nil,
+    size: Size? = nil,
     fileID: StaticString = #fileID,
     line: UInt = #line
   ) {

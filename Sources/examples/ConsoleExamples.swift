@@ -18,13 +18,14 @@ private func row(_ children: [any Flow]) -> Div {
 }
 
 private func sidebar(
-  current: URLValue, footer: [any Flow], section: ConsoleSidebar.Section,
+  current: URLValue, size: ConsoleSidebar.Size? = nil, footer: [any Flow],
+  section: ConsoleSidebar.Section,
   otherSections: [ConsoleSidebar.Section] = []
 ) -> ConsoleSidebar {
   ConsoleSidebar(
     wordmark: "Acme", home: "#home", section: section, otherSections: otherSections,
     ariaLabel: "Acme", skipLabel: "Skip to Content", openAriaLabel: "Menu",
-    closeAriaLabel: "Close", footer: footer, current: current)
+    closeAriaLabel: "Close", footer: footer, current: current, size: size)
 }
 
 private func message(_ words: String, isError: Bool = false) -> ConsoleMessage {
@@ -49,9 +50,9 @@ private func pausePopover() -> [any Flow] {
   ]
 }
 
-private func acmeSidebar() -> ConsoleSidebar {
+private func acmeSidebar(size: ConsoleSidebar.Size? = nil) -> ConsoleSidebar {
   sidebar(
-    current: "#issues",
+    current: "#issues", size: size,
     footer: [
       Form(
         action: "#sign-out", method: .post,
@@ -823,6 +824,9 @@ let consoleExamples: [Example] = [
   },
   Example(console: "sidebar", id: "sidebar") {
     [Div(class: [Kit.page], children: acmeSidebar().markup)]
+  },
+  Example(console: "sidebar", id: "small") {
+    [Div(class: [Kit.page], children: acmeSidebar(size: .small).markup)]
   },
   Example(console: "sidebar", id: "skip") {
     [
