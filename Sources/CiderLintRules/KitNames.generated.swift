@@ -81,6 +81,7 @@ let kitNames: Set<String> = [
   "cui-console-message",
   "cui-console-mono",
   "cui-console-page",
+  "cui-console-popover",
   "cui-console-prose",
   "cui-console-section",
   "cui-console-select",

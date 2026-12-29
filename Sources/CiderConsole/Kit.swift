@@ -77,6 +77,7 @@ package enum Kit {
   static let `switch`: Class = "cui-console-switch"
   static let switchInput: Class = "cui-console-switch-input"
   static let switchTrack: Class = "cui-console-switch-track"
+  static let popover: Class = "cui-console-popover"
   static let table: Class = "cui-console-table"
   static let tableLink: Class = "cui-console-table-link"
   static let tableDetail: Class = "cui-console-table-detail"
@@ -101,6 +102,7 @@ package enum Kit {
     tabs,
     tab,
     `switch`, switchInput, switchTrack,
+    popover,
   ]
 
   static let sidebarID: ID = "cui-console-sidebar"

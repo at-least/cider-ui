@@ -178,6 +178,9 @@ private func everyPart(of record: Record) -> [BlankPart] {
         confirmDialog: ConsoleConfirmDialog(cancel: words)
       ).document,
       refused: ["ConsolePage lang: LanguageTag: a language tag"]),
+    BlankPart(
+      part: ConsolePopover(id: id, children: [P(children: [record.name])]),
+      refused: ["ConsolePopover id: \(emptyID)"]),
     BlankPart(part: ConsoleProse(children: [P(children: [record.name])]), refused: []),
     BlankPart(
       part: ConsoleSection(title: words, detail: Words(record.name), children: []), refused: []),

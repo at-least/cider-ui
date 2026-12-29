@@ -422,3 +422,16 @@ private func owner(of axis: ConsoleChart.Axis) -> ConsoleChart {
   #expect(got.contains(#"role="switch" aria-label="Alerts for Shop""#), "got: \(got)")
   #expect(got.hasSuffix("</span></label>"), "got: \(got)")
 }
+
+@Test func aPopoverIsOpenedByTheButtonThatNamesItWithNoScript() {
+  let part = Div(children: [
+    ConsoleButton(label: "Pause Until…", action: .command(.togglePopover, for: "pause")),
+    ConsolePopover(id: "pause", children: [P(children: ["Until when?"])]),
+  ])
+  let got = part.render().html
+  #expect(
+    got
+      == #"<div><button command="toggle-popover" commandfor="pause" type="button" class="cui-console-button">Pause Until…</button><div id="pause" class="cui-console-popover" popover="auto"><p>Until when?</p></div></div>"#,
+    "got: \(got)")
+  #expect(part.check().isEmpty, "\(part.check())")
+}

@@ -118,6 +118,9 @@
       100.0% 0 0 / 0.05
     ), 0px 0px 24px 0px inset oklch(100.0% 0 0 / 0.05);
   --cui-console-shadow-dialog: 0px 16px 35px oklch(0.0% 0 0 / 0.04);
+  --cui-console-shadow-popover:
+    0px 16px 35px oklch(0.0% 0 0 / 0.04), 0px 0px 0px 0.5px oklch(0.0% 0 0 / 0.15),
+    inset 0px 1px 1px -1px oklch(100.0% 0 0 / 0.24);
   --cui-console-shadow-switch-knob: 0px 2px 1px 0px oklch(57.5% 0.012 286 / 0.16);
 }
 

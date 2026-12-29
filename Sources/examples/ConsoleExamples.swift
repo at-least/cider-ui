@@ -31,6 +31,24 @@ private func message(_ words: String, isError: Bool = false) -> ConsoleMessage {
   ConsoleMessage(content: .line(words.isEmpty ? [] : [words]), isError: isError)
 }
 
+private func pausePopover() -> [any Flow] {
+  [
+    ConsoleButton(label: "Pause Until…", action: .command(.togglePopover, for: "pause")),
+    ConsolePopover(
+      id: "pause",
+      children: [
+        Form(
+          action: "#pause", method: .post,
+          children: [
+            ConsoleField(
+              label: "Until", id: "until",
+              control: .input(placeholder: "+2h"), name: "until"),
+            ConsoleButton(label: "Pause", action: .submit(), variant: .filled),
+          ])
+      ]),
+  ]
+}
+
 private func acmeSidebar() -> ConsoleSidebar {
   sidebar(
     current: "#issues",
@@ -787,6 +805,12 @@ let consoleExamples: [Example] = [
           ConsoleStatus(label: "Not yet used", color: .info),
         ])
     ]
+  },
+  Example(console: "popover", id: "popover") {
+    [Div(class: ["flex", "justify-center"], children: pausePopover())]
+  },
+  Example(console: "popover", id: "popover-low") {
+    [Div(class: ["flex", "h-screen", "items-end", "justify-center"], children: pausePopover())]
   },
   Example(console: "switch", id: "switch") {
     [

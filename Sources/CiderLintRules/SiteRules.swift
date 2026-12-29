@@ -150,6 +150,7 @@ let partsOfPrefix: [String: [String]] = [
   "cui-console-tabs": ["ConsoleTabs"],
   "cui-console-tab": ["ConsoleTabs"],
   "cui-console-switch": ["ConsoleSwitch"],
+  "cui-console-popover": ["ConsolePopover"],
 ]
 
 let styleOfClass: [String: String] = Dictionary(

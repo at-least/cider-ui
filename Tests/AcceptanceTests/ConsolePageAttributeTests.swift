@@ -40,6 +40,10 @@ private let pageClass: [Class] = ["page-class"]
     testDescription: "a message", node: ConsoleMessage(content: .blocks([]), class: pageClass),
     want: #"<div class="cui-console-message page-class" role="status"></div>"#),
   ConsoleClassCase(
+    testDescription: "a popover",
+    node: ConsolePopover(id: "pause", children: [], class: pageClass),
+    want: #"<div id="pause" class="cui-console-popover page-class" popover="auto"></div>"#),
+  ConsoleClassCase(
     testDescription: "a switch",
     node: ConsoleSwitch(label: "Mute", name: "mute", class: pageClass),
     want: #"class="cui-console-switch-input page-class""#),
