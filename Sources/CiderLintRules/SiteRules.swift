@@ -118,6 +118,7 @@ let partsOfPrefix: [String: [String]] = [
   "cui-prose": ["Prose"],
   "cui-ribbon": ["Ribbon"],
   "cui-skip": ["GlobalNav"],
+  "cui-console-artwork": ["ConsoleArtwork"],
   "cui-console-badge": ["ConsoleBadge"],
   "cui-console-banner": ["ConsoleBanner"],
   "cui-console-button": ["ConsoleButton"],

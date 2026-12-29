@@ -1,6 +1,7 @@
 public import TypedHTML
 
 package enum Kit {
+  static let artwork: Class = "cui-console-artwork"
   static let badge: Class = "cui-console-badge"
   static let banner: Class = "cui-console-banner"
   static let bannerTitle: Class = "cui-console-banner-title"
@@ -81,7 +82,7 @@ package enum Kit {
   static let tab: Class = "cui-console-tab"
 
   static let classes: [Class] = [
-    badge, banner, bannerTitle, bannerBody, bannerActions, bannerIcon, button, buttonIcon,
+    artwork, badge, banner, bannerTitle, bannerBody, bannerActions, bannerIcon, button, buttonIcon,
     sidebarSkip, card,
     cardTitle, cardHeader, chart, chartGrid, chartScale, chartEmpty, chartSVG, chartMark,
     chartMarkThin, chartBar, chartPlot, chartAxis, checkbox, checkboxInput, checkboxBox, code, link,

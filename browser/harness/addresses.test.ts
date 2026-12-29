@@ -3,7 +3,7 @@ import { test } from "node:test";
 import { readSweptExamples } from "./parts.ts";
 
 // a host after "//", or after the "@" of a mail address or of a URL's user; an xmlns is a name and no address
-const host = /(?:(?<!xmlns=(?:"|%22)https?:)\/\/|@)([a-z\d-]+(?:\.[a-z\d-]+)+)/gi;
+const host = /(?:(?<!xmlns=(?:["']|%22)https?:)\/\/|@)([a-z\d-]+(?:\.[a-z\d-]+)+)/gi;
 
 // example.com and example.test are kept for examples, so neither is anyone's site (RFC 2606)
 function hostsOfOthers(markup: string): string[] {
@@ -33,5 +33,6 @@ test("an address of another site is found wherever an example writes it", () => 
     assert.equal(hostsOfOthers(markup).length, 1, markup);
   }
   assert.deepEqual(hostsOfOthers(`<svg xmlns="http://www.w3.org/2000/svg"></svg><a href="/docs">Docs</a>`), []);
+  assert.deepEqual(hostsOfOthers(`<img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'/%3E">`), []);
   assert.deepEqual(hostsOfOthers(`<p>https://key@example.com/1, ops@mail.example.test</p>`), []);
 });

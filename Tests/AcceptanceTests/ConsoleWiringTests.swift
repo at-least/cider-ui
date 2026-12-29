@@ -392,3 +392,16 @@ func aTablesSwapIsItsOwnBodyButForTheSwap(body: ConsoleTableBody) throws {
 private func owner(of axis: ConsoleChart.Axis) -> ConsoleChart {
   ConsoleChart(ariaLabel: "Events", axis: axis, bars: [ConsoleChart.Bar(title: "Mon: 1", value: 1)])
 }
+
+@Test func anArtworkIsItsPictureOrTheWordsInItsPlace() {
+  let picture = ConsoleArtwork(
+    src: "/harbor.jpg", alt: .text("The harbor"), loading: .lazy, id: "harbor", class: ["mb-2"])
+  #expect(
+    picture.render().html
+      == #"<img alt="The harbor" src="/harbor.jpg" loading="lazy" id="harbor" class="cui-console-artwork mb-2">"#,
+    "got: \(picture.render().html)")
+  let placeholder = ConsoleArtwork(placeholder: "Not uploaded yet")
+  #expect(
+    placeholder.render().html == #"<span class="cui-console-artwork">Not uploaded yet</span>"#,
+    "got: \(placeholder.render().html)")
+}

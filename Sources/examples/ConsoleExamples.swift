@@ -68,7 +68,38 @@ private struct ControlRow: Sendable {
   let isOwn: Bool
 }
 
+/// A drawn picture of `width` by `height`, so that an example loads nothing: a plain ground with one lighter shape.
+private func picture(_ fill: String, width: Int = 1600, height: Int = 900) -> URLValue {
+  URLValue(
+    "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='\(width)' height='\(height)'%3E%3Crect width='\(width)' height='\(height)' fill='%23\(fill)'/%3E%3Ccircle cx='\(height / 2)' cy='\(height / 2)' r='\(height / 4)' fill='%23fff' opacity='.6'/%3E%3C/svg%3E"
+  )
+}
+
 let consoleExamples: [Example] = [
+  Example(console: "artwork", id: "artwork") {
+    [
+      Div(
+        class: ["grid", "w-80", "grid-cols-3", "gap-2"],
+        children: [
+          ConsoleArtwork(src: picture("8e8e93"), alt: .text("The harbor at noon")),
+          ConsoleArtwork(placeholder: "The harbor at night"),
+        ])
+    ]
+  },
+  Example(console: "artwork", id: "card") {
+    [
+      ConsoleCard(
+        title: ["Photos"],
+        children: [
+          Div(
+            class: ["grid", "w-80", "grid-cols-2", "gap-2"],
+            children: [
+              ConsoleArtwork(src: picture("f5f5f7"), alt: .text("The harbor in fog")),
+              ConsoleArtwork(placeholder: "Not uploaded yet"),
+            ])
+        ])
+    ]
+  },
   Example(console: "badge", id: "badges") {
     [
       P(

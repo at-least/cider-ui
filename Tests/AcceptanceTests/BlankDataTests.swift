@@ -98,6 +98,12 @@ private func everyPart(of record: Record) -> [BlankPart] {
       ConsoleTableCell(label: row.name, href: URLValue(row.url), detail: Words(row.name))
     }, rows: [record], body: ConsoleTableBody(id: id))
   let console: [BlankPart] = [
+    BlankPart(
+      part: ConsoleArtwork(src: href, alt: .text(words), id: id),
+      refused: [
+        "ConsoleArtwork src: Img src: it is blank",
+        "ConsoleArtwork id: \(emptyID)",
+      ]),
     BlankPart(part: ConsoleBadge(label: record.name), refused: [], isWritten: false),
     BlankPart(
       part: ConsoleBanner(color: .info, title: Words(record.name), body: [record.name]),

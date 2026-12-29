@@ -316,6 +316,8 @@ let refusals = [
   Refusals(
     module: "CiderConsole",
     requiredPhrases: [
+      "ConsoleArtwork.alt":
+        "what the picture shows, .text(\"…\"), or .decorative where words beside it say it",
       "ConsoleButton.action":
         ".link(\"/path\"), .button(), .submit() or .command(.showModal, for: id)",
       "ConsoleButton.hx":

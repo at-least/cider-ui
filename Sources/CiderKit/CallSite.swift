@@ -88,6 +88,12 @@ extension Autocomplete {
   }
 }
 
+extension Alt {
+  package func named(_ parameter: StaticString, at site: CallSite) -> Alt {
+    named(parameter.description, fileID: site.fileID, line: site.line)
+  }
+}
+
 extension Class {
   package func named(_ parameter: StaticString, at site: CallSite) -> Class {
     named(parameter.description, fileID: site.fileID, line: site.line)

@@ -11,6 +11,7 @@ let kitNames: Set<String> = [
   "cui-body-tight",
   "cui-callout",
   "cui-caption",
+  "cui-console-artwork",
   "cui-console-badge",
   "cui-console-banner",
   "cui-console-banner-actions",
