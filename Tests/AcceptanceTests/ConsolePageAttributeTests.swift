@@ -57,6 +57,12 @@ private let pageClass: [Class] = ["page-class"]
     node: ConsolePopover(id: "pause", children: [], class: pageClass),
     want: #"<div id="pause" class="cui-console-popover page-class" popover="auto"></div>"#),
   ConsoleClassCase(
+    testDescription: "a strip",
+    node: ConsoleStrip(
+      ariaLabel: "Shots",
+      group: ConsoleStrip.Group(cell: ConsoleStrip.Cell(label: "1", href: "/1")), class: pageClass),
+    want: #"<nav class="cui-console-strip page-class" aria-label="Shots">"#),
+  ConsoleClassCase(
     testDescription: "a switch",
     node: ConsoleSwitch(label: "Mute", name: "mute", class: pageClass),
     want: #"class="cui-console-switch-input page-class""#),

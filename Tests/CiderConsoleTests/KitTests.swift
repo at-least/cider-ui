@@ -62,6 +62,9 @@ import TypedHTML
     }
     + ConsoleEmptyState.Size.allCases.map {
       (Kit.emptyState, "ConsoleEmptyState.Size.\($0)", "data-size", $0.value)
+    }
+    + ConsoleStrip.Size.allCases.map {
+      (Kit.strip, "ConsoleStrip.Size.\($0)", "data-size", $0.value)
     } + colors
   let unshown = cases.filter { !written.contains("\($0.0.name) \($0.2)=\($0.3)") }.map {
     "\($0.1): \($0.0.name) \($0.2)=\"\($0.3)\""

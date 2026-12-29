@@ -14,7 +14,7 @@ private let siteNames = [
 private let consoleNames = [
   "ConsoleSidebar home", "ConsoleSidebar.Item href", "ConsoleContent.Back href",
   "ConsoleTabs.Tab href", "ConsoleButton action's URL", "ConsoleLink href",
-  "ConsoleTableCell href",
+  "ConsoleTableCell href", "ConsoleStrip.Cell href", "ConsoleMenu.Item link",
 ]
 
 @Sendable private func sitePage(url: String) -> Document {
@@ -64,6 +64,13 @@ private let consoleNames = [
         ConsoleButton(label: "Open", action: .link(address), line: 5),
         P(children: [ConsoleLink(href: address, children: ["Crashes"], line: 6)]),
         table,
+        ConsoleStrip(
+          ariaLabel: "Builds",
+          group: ConsoleStrip.Group(cell: ConsoleStrip.Cell(label: "1.0", href: address, line: 8))),
+        ConsoleMenu(
+          id: "actions",
+          column: ConsoleMenu.Column(
+            item: ConsoleMenu.Item(label: "Open", action: .link(address), line: 9))),
       ])
   ).document
 }

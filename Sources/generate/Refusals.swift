@@ -339,6 +339,12 @@ let refusals = [
         "the first ConsoleMenu.Item(label:action:), otherItems: the rest",
       "ConsoleMenu.Item.action":
         ".link(\"/path\"), .button(hx:), .command(.showModal, for: id) or .closed(because: \"why\")",
+      "ConsoleStrip.group":
+        "the first ConsoleStrip.Group(cell:), otherGroups: the rest",
+      "ConsoleStrip.Group.cell":
+        "the first ConsoleStrip.Cell(label:href:), otherCells: the rest",
+      "ConsoleStrip.Picture.alt":
+        "what the picture shows, .text(\"…\"), or .decorative where the cell's label says it",
       "ConsolePage.content": "ConsoleContent(title:children:), the page's title and its children",
       "ConsoleSidebar.section":
         "the first ConsoleSidebar.Section(title:item:), otherSections: the rest",
@@ -488,7 +494,11 @@ let refusals = [
         message: "content is ConsoleContent(title:children:): the page's title, then its children"
       ),
     ],
-    wordsCases: [WordsCase(type: "ConsoleMenu.Action", name: "closed", label: "because")],
+    wordsCases: [
+      WordsCase(type: "ConsoleMenu.Action", name: "closed", label: "because"),
+      WordsCase(type: "ConsoleStrip.Mark", name: "waiting"),
+      WordsCase(type: "ConsoleStrip.Mark", name: "working"),
+    ],
     textInPlaceOfWords: "ConsoleTextInPlaceOfWords"),
 ]
 

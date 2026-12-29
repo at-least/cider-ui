@@ -1312,3 +1312,15 @@ func aSwitchOfABlankLabelIsRefusedNamingAriaLabel(label: Words) {
   }
   #expect(got.html.hasSuffix("</span></label>"), "got: \(got.html)")
 }
+
+@Test func twoCellsOfAStripWithOneHrefAreRefusedInWhicheverGroupTheyStand() {
+  let line = #line + 1
+  let strip = ConsoleStrip(
+    ariaLabel: "Shots",
+    group: ConsoleStrip.Group(cell: ConsoleStrip.Cell(label: "1-1", href: "/1-1")),
+    otherGroups: [ConsoleStrip.Group(cell: ConsoleStrip.Cell(label: "2-1", href: "/1-1"))])
+  let rule = "ConsoleStrip cells 1 and 2 have one href"
+  let got = written(strip)
+  #expect(got.checked.contains { $0.isAt(#fileID, line, rule: rule) }, "\(got.checked)")
+  #expect(got.rendered.contains { $0.isAt(#fileID, line, rule: rule) }, "\(got.rendered)")
+}

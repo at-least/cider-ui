@@ -1,0 +1,210 @@
+@layer components {
+  .cui-console-strip {
+    --cui-console-strip-picture: 150px;
+
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: max-content;
+    column-gap: 24px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+
+    padding: 8px 15px;
+    scroll-padding-inline: 15px;
+
+    /* a row's own place (rule 6): as far out into the content's margin as it is padded, so that its first picture stands
+       on the content's edge; a page of no margins hands it no outset, as it would scroll sideways */
+    margin-inline: calc(-1 * var(--cui-console-strip-outset, 0px));
+
+    &[data-size="sm"] {
+      --cui-console-strip-picture: 110px;
+    }
+
+    &[data-size="lg"] {
+      --cui-console-strip-picture: 220px;
+    }
+  }
+
+  .cui-console-strip-group {
+    position: relative;
+    display: flex;
+    gap: 12px;
+    padding-block: 0 14px;
+
+    :where(.cui-console-strip:has(.cui-console-strip-title)) > & {
+      padding-top: 14px;
+    }
+
+    :where(.cui-console-strip:has(.cui-console-strip-detail)) > & {
+      padding-bottom: 27px;
+    }
+  }
+
+  .cui-console-strip-header {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+  }
+
+  .cui-console-strip-title {
+    position: sticky;
+    left: 0;
+    display: block;
+    width: fit-content;
+    max-width: 100%;
+    padding-inline: 4px;
+  }
+
+  .cui-console-strip-item {
+    position: relative;
+    display: block;
+    flex: none;
+    padding: 2px;
+    border: 2px solid transparent;
+    border-radius: 16px;
+    scroll-snap-align: start;
+
+    cursor: pointer;
+
+    @media (forced-colors: active) {
+      border-color: Canvas;
+    }
+
+    &[aria-current="true"] {
+      border-color: var(--cui-c-console-brand-accent-primary);
+
+      @media (forced-colors: active) {
+        border-color: Highlight;
+      }
+    }
+  }
+
+  .cui-console-strip-picture {
+    display: block;
+    width: var(--cui-console-strip-picture);
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    border-radius: 12px;
+    background-color: var(--cui-c-console-neutral-fill-tertiary);
+    outline: 1px solid var(--cui-c-console-neutral-border-secondary);
+    outline-offset: -1px;
+
+    &[data-crop="leading"] {
+      object-position: left;
+    }
+
+    :where(.cui-console-strip-item[data-state="unused"]) > & {
+      opacity: 0.5;
+    }
+  }
+
+  .cui-console-strip-label {
+    position: absolute;
+    top: calc(100% + 3px);
+    left: 2px;
+    right: 2px;
+  }
+
+  .cui-console-strip-detail {
+    position: absolute;
+    top: calc(100% + 16px);
+    left: 2px;
+    right: 2px;
+  }
+
+  .cui-console-strip-title,
+  .cui-console-strip-label,
+  .cui-console-strip-detail {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-size: 11px;
+    line-height: 13px;
+    letter-spacing: normal;
+    color: var(--cui-c-console-neutral-label-secondary);
+  }
+
+  .cui-console-strip-mark {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    width: 16px;
+    height: 16px;
+    border: 2px solid var(--cui-c-console-neutral-background-primary);
+    border-radius: 50%;
+
+    @media (forced-colors: active) {
+      forced-color-adjust: none;
+      border-color: Canvas;
+    }
+
+    &[data-state="waiting"] {
+      background-color: var(--cui-c-console-waiting-mark);
+
+      @media (forced-colors: active) {
+        background-color: CanvasText;
+      }
+    }
+
+    &[data-state="working"] {
+      background-color: var(--cui-c-console-neutral-label-secondary);
+
+      @media (forced-colors: active) {
+        background-color: GrayText;
+      }
+    }
+  }
+
+  .cui-console-strip-tip {
+    display: none;
+  }
+
+  /* not drawn until it is wanted, and not hidden alone: Firefox 153 keeps the first style of a fixed box that has a
+     fallback, whatever its anchor's state comes to */
+  @supports (position-area: top) {
+    .cui-console-strip-item {
+      anchor-name: --cui-console-strip-item;
+      anchor-scope: --cui-console-strip-item;
+    }
+
+    .cui-console-strip-tip {
+      position: fixed;
+      position-anchor: --cui-console-strip-item;
+      position-area: top;
+      position-try-fallbacks: flip-block;
+      width: max-content;
+      max-width: 280px;
+      margin: 0 0 8px;
+      padding: 6px 10px;
+      border-radius: 14px;
+      color: var(--cui-c-console-neutral-label-primary);
+      background-color: var(--cui-c-console-neutral-background-primary);
+      box-shadow: var(--cui-console-shadow-popover);
+      font-size: 13px;
+      line-height: 18px;
+      letter-spacing: normal;
+      white-space: normal;
+      pointer-events: none;
+
+      @media (forced-colors: active) {
+        border: 1px solid CanvasText;
+      }
+
+      :where(.cui-console-strip-item:focus-visible) > & {
+        display: block;
+      }
+
+      @media (hover: hover) {
+        :where(.cui-console-strip-item:hover:not(:focus-visible)) > & {
+          display: block;
+          transition: visibility 0s linear 0.5s;
+
+          @starting-style {
+            visibility: hidden;
+          }
+        }
+      }
+    }
+  }
+}

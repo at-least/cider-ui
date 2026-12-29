@@ -1,5 +1,8 @@
 @layer components {
   .cui-console-content {
+    /* how far a strip reaches into this margin, which is never under 1rem */
+    --cui-console-strip-outset: 15px;
+
     width: 100%;
     max-width: 1440px;
     margin-inline: auto;

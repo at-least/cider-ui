@@ -210,6 +210,7 @@ const sources: Readonly<Record<string, keyof typeof toolkitRecord.tokens>> = {
     "component-Button-variant-colorRole-error-effect-press-variant-gray-color",
   ),
   "--cui-c-console-card": token("color-v2-bgPlaceholder"),
+  "--cui-c-console-waiting-mark": token("color-palette-light-orange-700"),
   "--cui-c-console-field-border": token(
     "component-TextInput-variant-colorRole-neutral-focus-off-variant-stroked-border-color",
   ),
@@ -234,6 +235,12 @@ const fittedConsole: readonly {
     light: "oklch(35.9% 0.012 285.8 / 0.76)",
     dark: "oklch(87.9% 0.015 286.1 / 0.63)",
     why: "the toolkit's 0.60 is 3.4:1 on white, 0.74 4.4:1 on a chip over a card; its dark 0.60 short of 4.5:1 on a success or warning banner's tint over a card",
+  },
+  {
+    name: "--cui-c-console-waiting-mark",
+    light: "",
+    dark: "oklch(78.2% 0.171 67.2)",
+    why: "the derived orange-700 is pale on black, where the mark is to be as clear an orange as on white",
   },
   {
     name: "--cui-c-console-brand-accent-primary",
@@ -795,11 +802,13 @@ function consoleMinimums(): { fg: string; fills: Fill[]; least: number }[] {
       "--cui-c-console-error-label-hover",
       "--cui-c-console-error-label-press",
     ].map((fg) => ({ fg, fills: [...bare, ...grayFills], least: 4.5 })),
-    ...["--cui-c-console-field-border", "--cui-c-console-error-label-primary"].map((fg) => ({
-      fg,
-      fills: bare,
-      least: 3,
-    })),
+    ...["--cui-c-console-field-border", "--cui-c-console-error-label-primary", "--cui-c-console-waiting-mark"].map(
+      (fg) => ({
+        fg,
+        fills: bare,
+        least: 3,
+      }),
+    ),
   ];
 }
 

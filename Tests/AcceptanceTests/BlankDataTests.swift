@@ -201,6 +201,21 @@ private func everyPart(of record: Record) -> [BlankPart] {
       part: ConsoleSection(title: words, detail: Words(record.name), children: []), refused: []),
     BlankPart(part: ConsoleStatus(label: record.name, color: .info), refused: []),
     BlankPart(
+      part: ConsoleStrip(
+        ariaLabel: words,
+        group: ConsoleStrip.Group(
+          title: words,
+          cell: ConsoleStrip.Cell(
+            label: words, href: href,
+            picture: ConsoleStrip.Picture(src: href, alt: .text(words)), detail: words,
+            tip: words, mark: .waiting(words)),
+          otherCells: [ConsoleStrip.Cell(label: words, href: href, mark: .working(words))]),
+        current: href, id: id),
+      refused: [
+        "ConsoleStrip id: \(emptyID)", "ConsoleStrip.Cell href \(blankURL)",
+        "ConsoleStrip.Cell href \(blankURL)", "ConsoleStrip.Picture src: Img src: it is blank",
+      ]),
+    BlankPart(
       part: ConsoleSwitch(label: words, name: name, value: record.name, id: id),
       refused: [
         "ConsoleSwitch name: FormName: a form control's name", "ConsoleSwitch id: \(emptyID)",

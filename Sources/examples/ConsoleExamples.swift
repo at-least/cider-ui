@@ -93,6 +93,33 @@ private func picture(_ fill: String, width: Int = 1600, height: Int = 900) -> UR
   )
 }
 
+private func shot(_ scene: Int, _ place: Int, mark: ConsoleStrip.Mark? = nil, tip: Words? = nil)
+  -> ConsoleStrip.Cell
+{
+  ConsoleStrip.Cell(
+    label: "\(scene)-\(place)", href: URLValue("#shot-\(scene)-\(place)"),
+    picture: ConsoleStrip.Picture(src: picture("5b8def"), alt: .decorative), tip: tip, mark: mark)
+}
+
+private func shots(size: ConsoleStrip.Size? = nil) -> ConsoleStrip {
+  ConsoleStrip(
+    ariaLabel: "Shots",
+    group: ConsoleStrip.Group(
+      title: "Scene 1",
+      cell: shot(1, 1, tip: "A boat leaves the harbor before the sun is up."),
+      otherCells: [shot(1, 2), shot(1, 3, mark: .waiting("Waiting for you"))]),
+    otherGroups: [
+      ConsoleStrip.Group(
+        title: "Scene 2", cell: shot(2, 1, mark: .working("Being drawn")),
+        otherCells: [
+          shot(2, 2), shot(2, 3),
+          ConsoleStrip.Cell(label: "2-4, not drawn yet", href: "#shot-2-4"),
+        ]),
+      ConsoleStrip.Group(
+        title: "Scene 3", cell: shot(3, 1), otherCells: [shot(3, 2), shot(3, 3)]),
+    ], current: "#shot-2-1", size: size)
+}
+
 let consoleExamples: [Example] = [
   Example(console: "artwork", id: "artwork") {
     [
@@ -876,6 +903,35 @@ let consoleExamples: [Example] = [
   },
   Example(console: "popover", id: "popover-low") {
     [Div(class: ["flex", "h-screen", "items-end", "justify-center"], children: pausePopover())]
+  },
+  Example(console: "strip", id: "strip") { [Div(class: [Kit.page], children: [shots()])] },
+  Example(console: "strip", id: "small") {
+    [Div(class: [Kit.page], children: [shots(size: .small)])]
+  },
+  Example(console: "strip", id: "large") {
+    [Div(class: [Kit.page], children: [shots(size: .large)])]
+  },
+  Example(console: "strip", id: "files") {
+    [
+      Div(
+        class: [Kit.page, Kit.content, "pt-24"],
+        children: [
+          ConsoleStrip(
+            ariaLabel: "Files",
+            group: ConsoleStrip.Group(
+              cell: ConsoleStrip.Cell(
+                label: "captain.png", href: "#captain",
+                picture: ConsoleStrip.Picture(
+                  src: picture("7a5cc7", width: 2400), alt: .decorative, crop: .leading),
+                detail: "In 12 shots", tip: "The captain, from the front and from both sides."),
+              otherCells: [
+                ConsoleStrip.Cell(
+                  label: "lighthouse.png", href: "#lighthouse",
+                  picture: ConsoleStrip.Picture(src: picture("3a9d6e"), alt: .decorative),
+                  detail: "In no shot", unused: true)
+              ]))
+        ])
+    ]
   },
   Example(console: "switch", id: "switch") {
     [

@@ -93,13 +93,39 @@ function textsBeside({ answered, markup, within }: Texts): { held: number; leftO
 // nothing (a chart's with no bar) is to axe a ground it cannot see through, over the words behind it, so one that
 // markEmpty marked is hidden
 const readable =
-  ":has(:popover-open){overflow:visible!important}*{line-height:normal!important}[data-cui-empty]{visibility:hidden!important}";
+  ":has(:popover-open),:has([data-cui-grounded]){overflow:visible!important}*{line-height:normal!important}[data-cui-empty]{visibility:hidden!important}";
 
 // each <svg> that holds nothing and has no ground of its own, which would cover the words
 function markEmpty(): void {
   for (const svg of document.querySelectorAll("svg:empty")) {
     const { backgroundColor, backgroundImage } = getComputedStyle(svg);
     svg.toggleAttribute("data-cui-empty", backgroundColor === "rgba(0, 0, 0, 0)" && backgroundImage === "none");
+  }
+}
+
+// axe asks that a ground hold its text, and a text scrolled out of a row stands past the page's or the card's, so a box
+// that scrolls and has no ground of its own is given the opaque one that it lies on, which holds all that it scrolls
+function groundScrollers(): void {
+  const clear = "rgba(0, 0, 0, 0)";
+  for (const box of document.body.querySelectorAll<HTMLElement>("*")) {
+    if (box.hasAttribute("data-cui-grounded")) {
+      box.style.removeProperty("background-color");
+      box.removeAttribute("data-cui-grounded");
+    }
+    const { backgroundColor, overflowX } = getComputedStyle(box);
+    if (backgroundColor !== clear || (overflowX !== "auto" && overflowX !== "scroll")) {
+      continue;
+    }
+    let under = box.parentElement;
+    while (under !== null && getComputedStyle(under).backgroundColor === clear) {
+      under = under.parentElement;
+    }
+    const ground = under === null ? clear : getComputedStyle(under).backgroundColor;
+    // a color with an alpha has it after a slash or as rgba()'s fourth
+    if (ground !== clear && !/\/|^rgba/.test(ground)) {
+      box.style.backgroundColor = ground;
+      box.setAttribute("data-cui-grounded", "");
+    }
   }
 }
 
@@ -166,6 +192,7 @@ export async function auditTexts(
       await page.evaluate(spellPlaceholders);
       // at each width, which may give it a ground or take it
       await page.evaluate(markEmpty);
+      await page.evaluate(groundScrollers);
       const { findings, contrastOf } = await audit(page, rules, within);
       const beside = { answered: [...contrastOf], markup: example.markup, within };
       const { held, leftOut } = await page.evaluate(textsBeside, beside);

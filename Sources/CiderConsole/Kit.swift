@@ -30,7 +30,7 @@ package enum Kit {
   static let code: Class = "cui-console-code"
   static let link: Class = "cui-console-link"
   static let linkBack: Class = "cui-console-link-back"
-  static let content: Class = "cui-console-content"
+  package static let content: Class = "cui-console-content"
   static let contentMain: Class = "cui-console-content-main"
   static let dialog: Class = "cui-console-dialog"
   static let dialogTitle: Class = "cui-console-dialog-title"
@@ -89,6 +89,16 @@ package enum Kit {
   static let playButtonGlyph: Class = "cui-console-play-button-glyph"
   static let playButtonPaused: Class = "cui-console-play-button-paused"
   static let playButtonPlaying: Class = "cui-console-play-button-playing"
+  static let strip: Class = "cui-console-strip"
+  static let stripGroup: Class = "cui-console-strip-group"
+  static let stripHeader: Class = "cui-console-strip-header"
+  static let stripTitle: Class = "cui-console-strip-title"
+  static let stripItem: Class = "cui-console-strip-item"
+  static let stripPicture: Class = "cui-console-strip-picture"
+  static let stripLabel: Class = "cui-console-strip-label"
+  static let stripDetail: Class = "cui-console-strip-detail"
+  static let stripTip: Class = "cui-console-strip-tip"
+  static let stripMark: Class = "cui-console-strip-mark"
   static let table: Class = "cui-console-table"
   static let tableLink: Class = "cui-console-table-link"
   static let tableDetail: Class = "cui-console-table-detail"
@@ -116,6 +126,8 @@ package enum Kit {
     popover,
     menu, menuColumns, menuTitle, menuItem, menuCheck, menuLabel, menuReason,
     playButton, playButtonGlyph, playButtonPaused, playButtonPlaying,
+    strip, stripGroup, stripHeader, stripTitle, stripItem, stripPicture, stripLabel, stripDetail,
+    stripTip, stripMark,
   ]
 
   static let sidebarID: ID = "cui-console-sidebar"

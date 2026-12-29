@@ -183,6 +183,7 @@ A new mistake gets a fixture and a row here, its refusal added before the code t
 | console-status-detail-from-string | compiled: detail: took a String, an empty one left out and a blank one an empty line | no → yes |
 | console-status-neutral | 'nil' is not compatible with expected argument type 'ConsoleColor' | no → yes |
 | console-status-without-color | missing argument for parameter 'color' in call | no → yes |
+| console-strip-picture-without-alt | missing argument for parameter 'alt' in call | no → yes |
 | console-stylesheet-cache-control | compiled: a site's route read it before decision 130 | no → yes |
 | console-stylesheet-content-encoding | compiled: a site's route read it before decision 130 | no → yes |
 | console-stylesheet-content-type | compiled: a site's route read it before decision 130 | no → yes |

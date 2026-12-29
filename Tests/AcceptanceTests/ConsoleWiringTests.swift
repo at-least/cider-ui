@@ -520,3 +520,22 @@ private func menuItem(_ item: ConsoleMenu.Item) throws -> String {
   #expect(mark.check().isEmpty, "\(mark.check())")
   #expect(words.check().isEmpty, "\(words.check())")
 }
+
+@Test func aStripsCellIsALinkOfItsPictureItsWordsAndItsMark() {
+  let strip = ConsoleStrip(
+    ariaLabel: "Shots",
+    group: ConsoleStrip.Group(
+      title: "Scene 1",
+      cell: ConsoleStrip.Cell(
+        label: "1-1", href: "/1-1",
+        picture: ConsoleStrip.Picture(src: "/1-1.jpg", alt: .decorative, crop: .leading),
+        detail: "4 s", tip: "A boat leaves.", mark: .waiting("Waiting for you"), unused: true),
+      otherCells: [ConsoleStrip.Cell(label: "1-2", href: "/1-2")]),
+    current: "/1-2", size: .small)
+  let got = strip.render().html
+  #expect(
+    got
+      == #"<nav class="cui-console-strip" aria-label="Shots" data-size="sm"><div class="cui-console-strip-group"><p class="cui-console-strip-header"><span class="cui-console-strip-title">Scene 1</span></p><a href="/1-1" class="cui-console-strip-item" data-state="unused"><img alt="" src="/1-1.jpg" loading="lazy" class="cui-console-strip-picture" data-crop="leading"><span class="cui-console-strip-label">1-1</span><span class="cui-console-strip-detail">4 s</span><span class="cui-console-strip-tip">A boat leaves.</span><span class="cui-console-strip-mark" role="img" aria-label="Waiting for you" data-state="waiting"></span></a><a href="/1-2" class="cui-console-strip-item" aria-current="true"><span class="cui-console-strip-picture"></span><span class="cui-console-strip-label">1-2</span></a></div></nav>"#,
+    "got: \(got)")
+  #expect(strip.check().isEmpty, "\(strip.check())")
+}

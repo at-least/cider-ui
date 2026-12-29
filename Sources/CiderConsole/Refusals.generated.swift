@@ -2327,6 +2327,279 @@ extension ConsoleStatus {
   }
 }
 
+extension ConsoleStrip {
+  @available(*, unavailable, message: "ariaLabel takes Words, not a String: pass along the Words the text was made as, or write Words(text) ?? \"what shows when it is blank\"; where a blank is a fault of the data, guard let words = Words(text) else { throw … } before the page is made, with an error of your own that names the text")
+  public init(
+    ariaLabel: String,
+    group: Group,
+    otherGroups: [Group] = [],
+    current: URLValue? = nil,
+    size: Size? = nil,
+    id: ID? = nil,
+    class: [Class] = [],
+    fileID: StaticString = #fileID,
+    line: UInt = #line
+  ) {
+    fatalError("unavailable")
+  }
+
+  @available(*, unavailable, message: "current takes a URLValue, not a String: write URLValue(text) for a URL made at run time; for a String?, text.map { URLValue($0) }")
+  public init(
+    ariaLabel: Words,
+    group: Group,
+    otherGroups: [Group] = [],
+    current: String?,
+    size: Size? = nil,
+    id: ID? = nil,
+    class: [Class] = [],
+    fileID: StaticString = #fileID,
+    line: UInt = #line
+  ) {
+    fatalError("unavailable")
+  }
+
+  @available(*, unavailable, message: "id takes an ID, not a String: pass along the ID the value was made as, or write \"\\(text)\" for a String known to be one token; an id made of a row's key is (\"row-\" as ID).extended(byKey: key); for a String?, text.map { \"\\($0)\" }")
+  public init(
+    ariaLabel: Words,
+    group: Group,
+    otherGroups: [Group] = [],
+    current: URLValue? = nil,
+    size: Size? = nil,
+    id: String?,
+    class: [Class] = [],
+    fileID: StaticString = #fileID,
+    line: UInt = #line
+  ) {
+    fatalError("unavailable")
+  }
+
+  @available(*, unavailable, message: "each of these that is given a String or a Substring takes another type (of a Substring, write String(text) where text stands here, and of a Substring?, text.map { String($0) } where it stands after \"for a String?\"): ariaLabel takes Words, not a String: pass along the Words the text was made as, or write Words(text) ?? \"what shows when it is blank\"; where a blank is a fault of the data, guard let words = Words(text) else { throw … } before the page is made, with an error of your own that names the text; current takes a URLValue, not a String: write URLValue(text) for a URL made at run time; for a String?, text.map { URLValue($0) }; id takes an ID, not a String: pass along the ID the value was made as, or write \"\\(text)\" for a String known to be one token; an id made of a row's key is (\"row-\" as ID).extended(byKey: key); for a String?, text.map { \"\\($0)\" }")
+  @_disfavoredOverload
+  public init(
+    ariaLabel: any ConsoleTextInPlaceOfWords,
+    group: Group,
+    otherGroups: [Group] = [],
+    current: (any StringProtocol)?,
+    size: Size? = nil,
+    id: ID? = nil,
+    class: [Class] = [],
+    fileID: StaticString = #fileID,
+    line: UInt = #line
+  ) {
+    fatalError("unavailable")
+  }
+
+  @available(*, unavailable, message: "each of these that is given a String or a Substring takes another type (of a Substring, write String(text) where text stands here, and of a Substring?, text.map { String($0) } where it stands after \"for a String?\"): ariaLabel takes Words, not a String: pass along the Words the text was made as, or write Words(text) ?? \"what shows when it is blank\"; where a blank is a fault of the data, guard let words = Words(text) else { throw … } before the page is made, with an error of your own that names the text; current takes a URLValue, not a String: write URLValue(text) for a URL made at run time; for a String?, text.map { URLValue($0) }; id takes an ID, not a String: pass along the ID the value was made as, or write \"\\(text)\" for a String known to be one token; an id made of a row's key is (\"row-\" as ID).extended(byKey: key); for a String?, text.map { \"\\($0)\" }")
+  @_disfavoredOverload
+  public init(
+    ariaLabel: any ConsoleTextInPlaceOfWords,
+    group: Group,
+    otherGroups: [Group] = [],
+    current: URLValue? = nil,
+    size: Size? = nil,
+    id: (any StringProtocol)?,
+    class: [Class] = [],
+    fileID: StaticString = #fileID,
+    line: UInt = #line
+  ) {
+    fatalError("unavailable")
+  }
+
+  @available(*, unavailable, message: "each of these that is given a String or a Substring takes another type (of a Substring, write String(text) where text stands here, and of a Substring?, text.map { String($0) } where it stands after \"for a String?\"): ariaLabel takes Words, not a String: pass along the Words the text was made as, or write Words(text) ?? \"what shows when it is blank\"; where a blank is a fault of the data, guard let words = Words(text) else { throw … } before the page is made, with an error of your own that names the text; current takes a URLValue, not a String: write URLValue(text) for a URL made at run time; for a String?, text.map { URLValue($0) }; id takes an ID, not a String: pass along the ID the value was made as, or write \"\\(text)\" for a String known to be one token; an id made of a row's key is (\"row-\" as ID).extended(byKey: key); for a String?, text.map { \"\\($0)\" }")
+  @_disfavoredOverload
+  public init(
+    ariaLabel: any ConsoleTextInPlaceOfWords,
+    group: Group,
+    otherGroups: [Group] = [],
+    current: (any StringProtocol)?,
+    size: Size? = nil,
+    id: (any StringProtocol)?,
+    class: [Class] = [],
+    fileID: StaticString = #fileID,
+    line: UInt = #line
+  ) {
+    fatalError("unavailable")
+  }
+
+  @available(*, unavailable, message: "ConsoleStrip takes group: the first and otherGroups: the rest, so it has one at least")
+  public init(
+    ariaLabel: Words,
+    groups: [Group],
+    current: URLValue? = nil,
+    size: Size? = nil,
+    id: ID? = nil,
+    class: [Class] = [],
+    fileID: StaticString = #fileID,
+    line: UInt = #line
+  ) {
+    fatalError("unavailable")
+  }
+
+  @available(*, unavailable, message: "ConsoleStrip requires group: the first ConsoleStrip.Group(cell:), otherGroups: the rest")
+  public init(
+    ariaLabel: Words,
+    otherGroups: [Group] = [],
+    current: URLValue? = nil,
+    size: Size? = nil,
+    id: ID? = nil,
+    class: [Class] = [],
+    fileID: StaticString = #fileID,
+    line: UInt = #line
+  ) {
+    fatalError("unavailable")
+  }
+}
+
+extension ConsoleStrip.Group {
+  @available(*, unavailable, message: "title takes Words, not a String: write Words(text), nil when the text is blank, which writes none; for a String?, text.flatMap { Words($0) }")
+  public init(
+    title: String?,
+    cell: ConsoleStrip.Cell,
+    otherCells: [ConsoleStrip.Cell] = [],
+    fileID: StaticString = #fileID,
+    line: UInt = #line
+  ) {
+    fatalError("unavailable")
+  }
+
+  @available(*, unavailable, message: "ConsoleStrip.Group takes cell: the first and otherCells: the rest, so it has one at least")
+  public init(
+    title: Words? = nil,
+    cells: [ConsoleStrip.Cell],
+    fileID: StaticString = #fileID,
+    line: UInt = #line
+  ) {
+    fatalError("unavailable")
+  }
+
+  @available(*, unavailable, message: "ConsoleStrip.Group requires cell: the first ConsoleStrip.Cell(label:href:), otherCells: the rest")
+  public init(
+    title: Words? = nil,
+    otherCells: [ConsoleStrip.Cell] = [],
+    fileID: StaticString = #fileID,
+    line: UInt = #line
+  ) {
+    fatalError("unavailable")
+  }
+}
+
+extension ConsoleStrip.Cell {
+  @available(*, unavailable, message: "label takes Words, not a String: pass along the Words the text was made as, or write Words(text) ?? \"what shows when it is blank\"; where a blank is a fault of the data, guard let words = Words(text) else { throw … } before the page is made, with an error of your own that names the text")
+  public init(
+    label: String,
+    href: URLValue,
+    picture: ConsoleStrip.Picture? = nil,
+    detail: Words? = nil,
+    tip: Words? = nil,
+    mark: ConsoleStrip.Mark? = nil,
+    unused: Bool = false,
+    fileID: StaticString = #fileID,
+    line: UInt = #line
+  ) {
+    fatalError("unavailable")
+  }
+
+  @available(*, unavailable, message: "href takes a URLValue, not a String: write URLValue(text) for a URL made at run time")
+  public init(
+    label: Words,
+    href: String,
+    picture: ConsoleStrip.Picture? = nil,
+    detail: Words? = nil,
+    tip: Words? = nil,
+    mark: ConsoleStrip.Mark? = nil,
+    unused: Bool = false,
+    fileID: StaticString = #fileID,
+    line: UInt = #line
+  ) {
+    fatalError("unavailable")
+  }
+
+  @available(*, unavailable, message: "detail takes Words, not a String: write Words(text), nil when the text is blank, which writes none; for a String?, text.flatMap { Words($0) }")
+  public init(
+    label: Words,
+    href: URLValue,
+    picture: ConsoleStrip.Picture? = nil,
+    detail: String?,
+    tip: Words? = nil,
+    mark: ConsoleStrip.Mark? = nil,
+    unused: Bool = false,
+    fileID: StaticString = #fileID,
+    line: UInt = #line
+  ) {
+    fatalError("unavailable")
+  }
+
+  @available(*, unavailable, message: "tip takes Words, not a String: write Words(text), nil when the text is blank, which writes none; for a String?, text.flatMap { Words($0) }")
+  public init(
+    label: Words,
+    href: URLValue,
+    picture: ConsoleStrip.Picture? = nil,
+    detail: Words? = nil,
+    tip: String?,
+    mark: ConsoleStrip.Mark? = nil,
+    unused: Bool = false,
+    fileID: StaticString = #fileID,
+    line: UInt = #line
+  ) {
+    fatalError("unavailable")
+  }
+
+  @available(*, unavailable, message: "each of these that is given a String or a Substring takes another type (of a Substring, write String(text) where text stands here, and of a Substring?, text.map { String($0) } where it stands after \"for a String?\"): label takes Words, not a String: pass along the Words the text was made as, or write Words(text) ?? \"what shows when it is blank\"; where a blank is a fault of the data, guard let words = Words(text) else { throw … } before the page is made, with an error of your own that names the text; href takes a URLValue, not a String: write URLValue(text) for a URL made at run time; each of detail, tip takes Words, not a String: write Words(text), nil when the text is blank, which writes none; for a String?, text.flatMap { Words($0) }")
+  @_disfavoredOverload
+  public init(
+    label: any ConsoleTextInPlaceOfWords,
+    href: URLValue,
+    picture: ConsoleStrip.Picture? = nil,
+    detail: (any ConsoleTextInPlaceOfWords)? = nil,
+    tip: (any ConsoleTextInPlaceOfWords)? = nil,
+    mark: ConsoleStrip.Mark? = nil,
+    unused: Bool = false,
+    fileID: StaticString = #fileID,
+    line: UInt = #line
+  ) {
+    fatalError("unavailable")
+  }
+
+  @available(*, unavailable, message: "each of these that is given a String or a Substring takes another type (of a Substring, write String(text) where text stands here, and of a Substring?, text.map { String($0) } where it stands after \"for a String?\"): label takes Words, not a String: pass along the Words the text was made as, or write Words(text) ?? \"what shows when it is blank\"; where a blank is a fault of the data, guard let words = Words(text) else { throw … } before the page is made, with an error of your own that names the text; href takes a URLValue, not a String: write URLValue(text) for a URL made at run time; each of detail, tip takes Words, not a String: write Words(text), nil when the text is blank, which writes none; for a String?, text.flatMap { Words($0) }")
+  @_disfavoredOverload
+  public init(
+    label: any ConsoleTextInPlaceOfWords,
+    href: any StringProtocol,
+    picture: ConsoleStrip.Picture? = nil,
+    detail: (any ConsoleTextInPlaceOfWords)? = nil,
+    tip: (any ConsoleTextInPlaceOfWords)? = nil,
+    mark: ConsoleStrip.Mark? = nil,
+    unused: Bool = false,
+    fileID: StaticString = #fileID,
+    line: UInt = #line
+  ) {
+    fatalError("unavailable")
+  }
+}
+
+extension ConsoleStrip.Picture {
+  @available(*, unavailable, message: "src takes a URLValue, not a String: write URLValue(text) for a URL made at run time")
+  public init(
+    src: String,
+    alt: Alt,
+    crop: ConsoleStrip.Crop = .center,
+    fileID: StaticString = #fileID,
+    line: UInt = #line
+  ) {
+    fatalError("unavailable")
+  }
+
+  @available(*, unavailable, message: "ConsoleStrip.Picture requires alt: what the picture shows, .text(\"…\"), or .decorative where the cell's label says it")
+  public init(
+    src: URLValue,
+    crop: ConsoleStrip.Crop = .center,
+    fileID: StaticString = #fileID,
+    line: UInt = #line
+  ) {
+    fatalError("unavailable")
+  }
+}
+
 extension ConsoleSwitch {
   @available(*, unavailable, message: "label takes Words, not a String: pass along the Words the text was made as, or write Words(text) ?? \"what shows when it is blank\"; where a blank is a fault of the data, guard let words = Words(text) else { throw … } before the page is made, with an error of your own that names the text")
   public init(
@@ -2739,6 +3012,20 @@ extension ConsoleTabs.Tab {
 extension ConsoleMenu.Action {
   @available(*, unavailable, message: "because takes Words, not a String: pass along the Words the text was made as, or write Words(text) ?? \"what shows when it is blank\"; where a blank is a fault of the data, guard let words = Words(text) else { throw … } before the page is made, with an error of your own that names the text")
   public static func closed(because text: String) -> Self {
+    fatalError("unavailable")
+  }
+}
+
+extension ConsoleStrip.Mark {
+  @available(*, unavailable, message: "waiting takes Words, not a String: pass along the Words the text was made as, or write Words(text) ?? \"what shows when it is blank\"; where a blank is a fault of the data, guard let words = Words(text) else { throw … } before the page is made, with an error of your own that names the text")
+  public static func waiting(_ text: String) -> Self {
+    fatalError("unavailable")
+  }
+}
+
+extension ConsoleStrip.Mark {
+  @available(*, unavailable, message: "working takes Words, not a String: pass along the Words the text was made as, or write Words(text) ?? \"what shows when it is blank\"; where a blank is a fault of the data, guard let words = Words(text) else { throw … } before the page is made, with an error of your own that names the text")
+  public static func working(_ text: String) -> Self {
     fatalError("unavailable")
   }
 }
