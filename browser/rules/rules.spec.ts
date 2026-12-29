@@ -25,9 +25,9 @@ const ringOf = (read: (prop: string) => string | undefined): Ring => ({
 });
 const ring = ringOf((prop) => appleRing.get(prop)?.value);
 
-// what the kit moves as the page comes, a closed part's among it: a place, a turn and a label's size. No color, nor a
-// shorthand that holds one (border, box-shadow). What an opened menu moves as it opens is its look table's.
-const moving = ["transform", "top", "font-size", "line-height", "letter-spacing"];
+// what the kit moves as the page comes, a closed part's among it: a place, a turn, a label's size, and how much of the
+// player's controls is seen as they hide. No color, nor a shorthand that holds one (border, box-shadow). What an opened menu moves as it opens is its look table's.
+const moving = ["transform", "translate", "opacity", "top", "font-size", "line-height", "letter-spacing"];
 
 // every function it calls is inside it: page.evaluate sends its source alone
 function readTextAndMotion({

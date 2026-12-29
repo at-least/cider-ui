@@ -2035,6 +2035,214 @@ extension ConsoleStatus {
   }
 }
 
+extension ConsoleSwitch {
+  @available(*, unavailable, message: "label takes Words, not a String: pass along the Words the text was made as, or write Words(text) ?? \"what shows when it is blank\"; where a blank is a fault of the data, guard let words = Words(text) else { throw … } before the page is made, with an error of your own that names the text")
+  public init(
+    label: String,
+    name: FormName,
+    value: String? = nil,
+    checked: Bool = false,
+    disabled: Bool = false,
+    id: ID? = nil,
+    class: [Class] = [],
+    aria: ARIA? = nil,
+    hx: Hx? = nil,
+    fileID: StaticString = #fileID,
+    line: UInt = #line
+  ) {
+    fatalError("unavailable")
+  }
+
+  @available(*, unavailable, message: "name takes a FormName, not a String: write FormName(id) for the name an ID spells, or \"\\(text)\"")
+  public init(
+    label: Words,
+    name: String,
+    value: String? = nil,
+    checked: Bool = false,
+    disabled: Bool = false,
+    id: ID? = nil,
+    class: [Class] = [],
+    aria: ARIA? = nil,
+    hx: Hx? = nil,
+    fileID: StaticString = #fileID,
+    line: UInt = #line
+  ) {
+    fatalError("unavailable")
+  }
+
+  @available(*, unavailable, message: "id takes an ID, not a String: pass along the ID the value was made as, or write \"\\(text)\" for a String known to be one token; an id made of a row's key is (\"row-\" as ID).extended(byKey: key); for a String?, text.map { \"\\($0)\" }")
+  public init(
+    label: Words,
+    name: FormName,
+    value: String? = nil,
+    checked: Bool = false,
+    disabled: Bool = false,
+    id: String?,
+    class: [Class] = [],
+    aria: ARIA? = nil,
+    hx: Hx? = nil,
+    fileID: StaticString = #fileID,
+    line: UInt = #line
+  ) {
+    fatalError("unavailable")
+  }
+
+  @available(*, unavailable, message: "each of these that is given a String or a Substring takes another type (of a Substring, write String(text) where text stands here, and of a Substring?, text.map { String($0) } where it stands after \"for a String?\"): label takes Words, not a String: pass along the Words the text was made as, or write Words(text) ?? \"what shows when it is blank\"; where a blank is a fault of the data, guard let words = Words(text) else { throw … } before the page is made, with an error of your own that names the text; name takes a FormName, not a String: write FormName(id) for the name an ID spells, or \"\\(text)\"; id takes an ID, not a String: pass along the ID the value was made as, or write \"\\(text)\" for a String known to be one token; an id made of a row's key is (\"row-\" as ID).extended(byKey: key); for a String?, text.map { \"\\($0)\" }")
+  @_disfavoredOverload
+  public init(
+    label: any ConsoleTextInPlaceOfWords,
+    name: any StringProtocol,
+    value: String? = nil,
+    checked: Bool = false,
+    disabled: Bool = false,
+    id: ID? = nil,
+    class: [Class] = [],
+    aria: ARIA? = nil,
+    hx: Hx? = nil,
+    fileID: StaticString = #fileID,
+    line: UInt = #line
+  ) {
+    fatalError("unavailable")
+  }
+
+  @available(*, unavailable, message: "each of these that is given a String or a Substring takes another type (of a Substring, write String(text) where text stands here, and of a Substring?, text.map { String($0) } where it stands after \"for a String?\"): label takes Words, not a String: pass along the Words the text was made as, or write Words(text) ?? \"what shows when it is blank\"; where a blank is a fault of the data, guard let words = Words(text) else { throw … } before the page is made, with an error of your own that names the text; name takes a FormName, not a String: write FormName(id) for the name an ID spells, or \"\\(text)\"; id takes an ID, not a String: pass along the ID the value was made as, or write \"\\(text)\" for a String known to be one token; an id made of a row's key is (\"row-\" as ID).extended(byKey: key); for a String?, text.map { \"\\($0)\" }")
+  @_disfavoredOverload
+  public init(
+    label: any ConsoleTextInPlaceOfWords,
+    name: FormName,
+    value: String? = nil,
+    checked: Bool = false,
+    disabled: Bool = false,
+    id: (any StringProtocol)?,
+    class: [Class] = [],
+    aria: ARIA? = nil,
+    hx: Hx? = nil,
+    fileID: StaticString = #fileID,
+    line: UInt = #line
+  ) {
+    fatalError("unavailable")
+  }
+
+  @available(*, unavailable, message: "each of these that is given a String or a Substring takes another type (of a Substring, write String(text) where text stands here, and of a Substring?, text.map { String($0) } where it stands after \"for a String?\"): label takes Words, not a String: pass along the Words the text was made as, or write Words(text) ?? \"what shows when it is blank\"; where a blank is a fault of the data, guard let words = Words(text) else { throw … } before the page is made, with an error of your own that names the text; name takes a FormName, not a String: write FormName(id) for the name an ID spells, or \"\\(text)\"; id takes an ID, not a String: pass along the ID the value was made as, or write \"\\(text)\" for a String known to be one token; an id made of a row's key is (\"row-\" as ID).extended(byKey: key); for a String?, text.map { \"\\($0)\" }")
+  @_disfavoredOverload
+  public init(
+    label: any ConsoleTextInPlaceOfWords,
+    name: any StringProtocol,
+    value: String? = nil,
+    checked: Bool = false,
+    disabled: Bool = false,
+    id: (any StringProtocol)?,
+    class: [Class] = [],
+    aria: ARIA? = nil,
+    hx: Hx? = nil,
+    fileID: StaticString = #fileID,
+    line: UInt = #line
+  ) {
+    fatalError("unavailable")
+  }
+}
+
+extension ConsoleSwitch {
+  @available(*, unavailable, message: "ariaLabel takes Words, not a String: pass along the Words the text was made as, or write Words(text) ?? \"what shows when it is blank\"; where a blank is a fault of the data, guard let words = Words(text) else { throw … } before the page is made, with an error of your own that names the text")
+  public init(
+    ariaLabel: String,
+    name: FormName,
+    value: String? = nil,
+    checked: Bool = false,
+    disabled: Bool = false,
+    id: ID? = nil,
+    class: [Class] = [],
+    hx: Hx? = nil,
+    fileID: StaticString = #fileID,
+    line: UInt = #line
+  ) {
+    fatalError("unavailable")
+  }
+
+  @available(*, unavailable, message: "name takes a FormName, not a String: write FormName(id) for the name an ID spells, or \"\\(text)\"")
+  public init(
+    ariaLabel: Words,
+    name: String,
+    value: String? = nil,
+    checked: Bool = false,
+    disabled: Bool = false,
+    id: ID? = nil,
+    class: [Class] = [],
+    hx: Hx? = nil,
+    fileID: StaticString = #fileID,
+    line: UInt = #line
+  ) {
+    fatalError("unavailable")
+  }
+
+  @available(*, unavailable, message: "id takes an ID, not a String: pass along the ID the value was made as, or write \"\\(text)\" for a String known to be one token; an id made of a row's key is (\"row-\" as ID).extended(byKey: key); for a String?, text.map { \"\\($0)\" }")
+  public init(
+    ariaLabel: Words,
+    name: FormName,
+    value: String? = nil,
+    checked: Bool = false,
+    disabled: Bool = false,
+    id: String?,
+    class: [Class] = [],
+    hx: Hx? = nil,
+    fileID: StaticString = #fileID,
+    line: UInt = #line
+  ) {
+    fatalError("unavailable")
+  }
+
+  @available(*, unavailable, message: "each of these that is given a String or a Substring takes another type (of a Substring, write String(text) where text stands here, and of a Substring?, text.map { String($0) } where it stands after \"for a String?\"): ariaLabel takes Words, not a String: pass along the Words the text was made as, or write Words(text) ?? \"what shows when it is blank\"; where a blank is a fault of the data, guard let words = Words(text) else { throw … } before the page is made, with an error of your own that names the text; name takes a FormName, not a String: write FormName(id) for the name an ID spells, or \"\\(text)\"; id takes an ID, not a String: pass along the ID the value was made as, or write \"\\(text)\" for a String known to be one token; an id made of a row's key is (\"row-\" as ID).extended(byKey: key); for a String?, text.map { \"\\($0)\" }")
+  @_disfavoredOverload
+  public init(
+    ariaLabel: any ConsoleTextInPlaceOfWords,
+    name: any StringProtocol,
+    value: String? = nil,
+    checked: Bool = false,
+    disabled: Bool = false,
+    id: ID? = nil,
+    class: [Class] = [],
+    hx: Hx? = nil,
+    fileID: StaticString = #fileID,
+    line: UInt = #line
+  ) {
+    fatalError("unavailable")
+  }
+
+  @available(*, unavailable, message: "each of these that is given a String or a Substring takes another type (of a Substring, write String(text) where text stands here, and of a Substring?, text.map { String($0) } where it stands after \"for a String?\"): ariaLabel takes Words, not a String: pass along the Words the text was made as, or write Words(text) ?? \"what shows when it is blank\"; where a blank is a fault of the data, guard let words = Words(text) else { throw … } before the page is made, with an error of your own that names the text; name takes a FormName, not a String: write FormName(id) for the name an ID spells, or \"\\(text)\"; id takes an ID, not a String: pass along the ID the value was made as, or write \"\\(text)\" for a String known to be one token; an id made of a row's key is (\"row-\" as ID).extended(byKey: key); for a String?, text.map { \"\\($0)\" }")
+  @_disfavoredOverload
+  public init(
+    ariaLabel: any ConsoleTextInPlaceOfWords,
+    name: FormName,
+    value: String? = nil,
+    checked: Bool = false,
+    disabled: Bool = false,
+    id: (any StringProtocol)?,
+    class: [Class] = [],
+    hx: Hx? = nil,
+    fileID: StaticString = #fileID,
+    line: UInt = #line
+  ) {
+    fatalError("unavailable")
+  }
+
+  @available(*, unavailable, message: "each of these that is given a String or a Substring takes another type (of a Substring, write String(text) where text stands here, and of a Substring?, text.map { String($0) } where it stands after \"for a String?\"): ariaLabel takes Words, not a String: pass along the Words the text was made as, or write Words(text) ?? \"what shows when it is blank\"; where a blank is a fault of the data, guard let words = Words(text) else { throw … } before the page is made, with an error of your own that names the text; name takes a FormName, not a String: write FormName(id) for the name an ID spells, or \"\\(text)\"; id takes an ID, not a String: pass along the ID the value was made as, or write \"\\(text)\" for a String known to be one token; an id made of a row's key is (\"row-\" as ID).extended(byKey: key); for a String?, text.map { \"\\($0)\" }")
+  @_disfavoredOverload
+  public init(
+    ariaLabel: any ConsoleTextInPlaceOfWords,
+    name: any StringProtocol,
+    value: String? = nil,
+    checked: Bool = false,
+    disabled: Bool = false,
+    id: (any StringProtocol)?,
+    class: [Class] = [],
+    hx: Hx? = nil,
+    fileID: StaticString = #fileID,
+    line: UInt = #line
+  ) {
+    fatalError("unavailable")
+  }
+}
+
 extension ConsoleTable {
   @available(*, unavailable, message: "ConsoleTable takes column: the first and otherColumns: the rest, so it has one at least")
   public init(

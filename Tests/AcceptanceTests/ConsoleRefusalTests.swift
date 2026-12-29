@@ -1298,3 +1298,17 @@ private func owner(of page: ConsolePage) -> Document {
     }
   }
 }
+
+@Test(arguments: blankWords)
+func aSwitchOfABlankLabelIsRefusedNamingAriaLabel(label: Words) {
+  let line = #line + 1
+  let part = ConsoleSwitch(label: label, name: "alerts")
+  let got = written(part)
+  let rule =
+    "ConsoleSwitch label is blank: a switch whose words stand elsewhere, as in a table's column, is ConsoleSwitch(ariaLabel:name:)"
+  for refusals in [got.checked, got.rendered] {
+    #expect(refusals.count == 1, "\(refusals)")
+    #expect(refusals.first?.isAt(#fileID, line, rule: rule) == true, "\(refusals)")
+  }
+  #expect(got.html.hasSuffix("</span></label>"), "got: \(got.html)")
+}

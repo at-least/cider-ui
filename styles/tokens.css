@@ -61,6 +61,7 @@
   --cui-c-console-brand-label-press: light-dark(oklch(46.2% 0.136 251.3), oklch(68.3% 0.167 256.6));
   --cui-c-console-on-accent-press: light-dark(oklch(96.2% 0 0 / 0.95), oklch(96.2% 0 0 / 0.95));
   --cui-c-console-neutral-fill-tertiary: light-dark(oklch(57.5% 0.012 286 / 0.12), oklch(71.0% 0.019 285.9 / 0.12));
+  --cui-c-console-neutral-fill-secondary: light-dark(oklch(57.5% 0.012 286 / 0.16), oklch(71.0% 0.019 285.9 / 0.16));
   --cui-c-console-gray-fill-hover: light-dark(oklch(68.7% 0.009 286.2 / 0.12), oklch(64.8% 0.007 286.2 / 0.12));
   --cui-c-console-gray-fill-press: light-dark(oklch(55.4% 0.012 286 / 0.12), oklch(71.0% 0.019 285.9 / 0.12));
   --cui-c-console-neutral-label-hover: light-dark(oklch(37.1% 0 0 / 0.85), oklch(87.9% 0 0 / 0.85));
@@ -117,6 +118,7 @@
       100.0% 0 0 / 0.05
     ), 0px 0px 24px 0px inset oklch(100.0% 0 0 / 0.05);
   --cui-console-shadow-dialog: 0px 16px 35px oklch(0.0% 0 0 / 0.04);
+  --cui-console-shadow-switch-knob: 0px 2px 1px 0px oklch(57.5% 0.012 286 / 0.16);
 }
 
 /* apple.com/tw's (store-tw), a guess where others fit SF's

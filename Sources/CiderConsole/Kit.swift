@@ -74,6 +74,9 @@ package enum Kit {
   static let status: Class = "cui-console-status"
   static let statusMark: Class = "cui-console-status-mark"
   static let statusDetail: Class = "cui-console-status-detail"
+  static let `switch`: Class = "cui-console-switch"
+  static let switchInput: Class = "cui-console-switch-input"
+  static let switchTrack: Class = "cui-console-switch-track"
   static let table: Class = "cui-console-table"
   static let tableLink: Class = "cui-console-table-link"
   static let tableDetail: Class = "cui-console-table-detail"
@@ -97,6 +100,7 @@ package enum Kit {
     sidebarMenuLabel, status, statusMark, statusDetail, table, tableLink, tableDetail, tableFigure,
     tabs,
     tab,
+    `switch`, switchInput, switchTrack,
   ]
 
   static let sidebarID: ID = "cui-console-sidebar"

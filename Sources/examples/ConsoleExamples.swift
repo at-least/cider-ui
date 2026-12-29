@@ -788,6 +788,16 @@ let consoleExamples: [Example] = [
         ])
     ]
   },
+  Example(console: "switch", id: "switch") {
+    [
+      row([
+        ConsoleSwitch(label: "Backups", name: "backups"),
+        ConsoleSwitch(label: "Alerts", name: "alerts", checked: true),
+        ConsoleSwitch(label: "Exports", name: "exports", disabled: true),
+        ConsoleSwitch(label: "Audit log", name: "audit", checked: true, disabled: true),
+      ])
+    ]
+  },
   Example(console: "table", id: "controls") {
     [
       Div(

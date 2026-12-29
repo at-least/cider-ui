@@ -182,6 +182,11 @@ private func everyPart(of record: Record) -> [BlankPart] {
     BlankPart(
       part: ConsoleSection(title: words, detail: Words(record.name), children: []), refused: []),
     BlankPart(part: ConsoleStatus(label: record.name, color: .info), refused: []),
+    BlankPart(
+      part: ConsoleSwitch(label: words, name: name, value: record.name, id: id),
+      refused: [
+        "ConsoleSwitch name: FormName: a form control's name", "ConsoleSwitch id: \(emptyID)",
+      ]),
     BlankPart(part: table, refused: ["ConsoleTableBody id: \(emptyID)"]),
     BlankPart(
       part: table.bodySwap, refused: ["ConsoleTableBody id: \(emptyID)"]),

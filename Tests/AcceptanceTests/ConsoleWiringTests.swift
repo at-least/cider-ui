@@ -405,3 +405,20 @@ private func owner(of axis: ConsoleChart.Axis) -> ConsoleChart {
     placeholder.render().html == #"<span class="cui-console-artwork">Not uploaded yet</span>"#,
     "got: \(placeholder.render().html)")
 }
+
+@Test func aSwitchIsACheckboxOfTheSwitchRoleBeforeItsTrack() {
+  let got = ConsoleSwitch(
+    label: "Alerts", name: "alerts", checked: true, hx: Hx(request: .post("/alerts"))
+  )
+  .render().html
+  #expect(
+    got
+      == #"<label class="cui-console-switch"><input checked name="alerts" type="checkbox" class="cui-console-switch-input" role="switch" hx-post="/alerts"><span class="cui-console-switch-track" aria-hidden="true"></span>Alerts</label>"#,
+    "got: \(got)")
+}
+
+@Test func aSwitchWhoseWordsStandElsewhereIsNamedByItsAriaLabel() {
+  let got = ConsoleSwitch(ariaLabel: "Alerts for Shop", name: "alerts").render().html
+  #expect(got.contains(#"role="switch" aria-label="Alerts for Shop""#), "got: \(got)")
+  #expect(got.hasSuffix("</span></label>"), "got: \(got)")
+}
