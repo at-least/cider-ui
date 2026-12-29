@@ -190,6 +190,10 @@ private func everyPart(of record: Record) -> [BlankPart] {
       ).document,
       refused: ["ConsolePage lang: LanguageTag: a language tag"]),
     BlankPart(
+      part: ConsolePlayButton(ariaLabel: words, id: id),
+      refused: ["ConsolePlayButton id: \(emptyID)"]),
+    BlankPart(part: ConsolePlayButton(paused: words, playing: words), refused: []),
+    BlankPart(
       part: ConsolePopover(id: id, children: [P(children: [record.name])]),
       refused: ["ConsolePopover id: \(emptyID)"]),
     BlankPart(part: ConsoleProse(children: [P(children: [record.name])]), refused: []),

@@ -85,6 +85,10 @@ package enum Kit {
   static let menuCheck: Class = "cui-console-menu-check"
   static let menuLabel: Class = "cui-console-menu-label"
   static let menuReason: Class = "cui-console-menu-reason"
+  static let playButton: Class = "cui-console-play-button"
+  static let playButtonGlyph: Class = "cui-console-play-button-glyph"
+  static let playButtonPaused: Class = "cui-console-play-button-paused"
+  static let playButtonPlaying: Class = "cui-console-play-button-playing"
   static let table: Class = "cui-console-table"
   static let tableLink: Class = "cui-console-table-link"
   static let tableDetail: Class = "cui-console-table-detail"
@@ -111,6 +115,7 @@ package enum Kit {
     `switch`, switchInput, switchTrack,
     popover,
     menu, menuColumns, menuTitle, menuItem, menuCheck, menuLabel, menuReason,
+    playButton, playButtonGlyph, playButtonPaused, playButtonPlaying,
   ]
 
   static let sidebarID: ID = "cui-console-sidebar"

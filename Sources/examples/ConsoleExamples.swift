@@ -850,6 +850,27 @@ let consoleExamples: [Example] = [
         ])
     ]
   },
+  Example(console: "play-button", id: "play-button") {
+    [
+      row([
+        ConsolePlayButton(ariaLabel: "Play the Opening"),
+        ConsolePlayButton(paused: "Play", playing: "Stop"),
+      ])
+    ]
+  },
+  Example(console: "play-button", id: "playing") {
+    let playing = [ConsoleButton.ScriptData(name: "state", value: "playing")]
+    return [
+      Div(
+        class: ["[--cui-console-play-button-progress:40%]"],
+        children: [
+          row([
+            ConsolePlayButton(ariaLabel: "Stop the Opening", scriptData: playing),
+            ConsolePlayButton(paused: "Play", playing: "Stop", scriptData: playing),
+          ])
+        ])
+    ]
+  },
   Example(console: "popover", id: "popover") {
     [Div(class: ["flex", "justify-center"], children: pausePopover())]
   },

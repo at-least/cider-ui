@@ -1818,6 +1818,114 @@ extension ConsolePage {
   }
 }
 
+extension ConsolePlayButton {
+  @available(*, unavailable, message: "ariaLabel takes Words, not a String: pass along the Words the text was made as, or write Words(text) ?? \"what shows when it is blank\"; where a blank is a fault of the data, guard let words = Words(text) else { throw … } before the page is made, with an error of your own that names the text")
+  public init(
+    ariaLabel: String,
+    id: ID? = nil,
+    class: [Class] = [],
+    scriptData: [ConsoleButton.ScriptData] = [],
+    fileID: StaticString = #fileID,
+    line: UInt = #line
+  ) {
+    fatalError("unavailable")
+  }
+
+  @available(*, unavailable, message: "id takes an ID, not a String: pass along the ID the value was made as, or write \"\\(text)\" for a String known to be one token; an id made of a row's key is (\"row-\" as ID).extended(byKey: key); for a String?, text.map { \"\\($0)\" }")
+  public init(
+    ariaLabel: Words,
+    id: String?,
+    class: [Class] = [],
+    scriptData: [ConsoleButton.ScriptData] = [],
+    fileID: StaticString = #fileID,
+    line: UInt = #line
+  ) {
+    fatalError("unavailable")
+  }
+
+  @available(*, unavailable, message: "each of these that is given a String or a Substring takes another type (of a Substring, write String(text) where text stands here, and of a Substring?, text.map { String($0) } where it stands after \"for a String?\"): ariaLabel takes Words, not a String: pass along the Words the text was made as, or write Words(text) ?? \"what shows when it is blank\"; where a blank is a fault of the data, guard let words = Words(text) else { throw … } before the page is made, with an error of your own that names the text; id takes an ID, not a String: pass along the ID the value was made as, or write \"\\(text)\" for a String known to be one token; an id made of a row's key is (\"row-\" as ID).extended(byKey: key); for a String?, text.map { \"\\($0)\" }")
+  @_disfavoredOverload
+  public init(
+    ariaLabel: any ConsoleTextInPlaceOfWords,
+    id: (any StringProtocol)?,
+    class: [Class] = [],
+    scriptData: [ConsoleButton.ScriptData] = [],
+    fileID: StaticString = #fileID,
+    line: UInt = #line
+  ) {
+    fatalError("unavailable")
+  }
+}
+
+extension ConsolePlayButton {
+  @available(*, unavailable, message: "paused takes Words, not a String: pass along the Words the text was made as, or write Words(text) ?? \"what shows when it is blank\"; where a blank is a fault of the data, guard let words = Words(text) else { throw … } before the page is made, with an error of your own that names the text")
+  public init(
+    paused: String,
+    playing: Words,
+    id: ID? = nil,
+    class: [Class] = [],
+    scriptData: [ConsoleButton.ScriptData] = [],
+    fileID: StaticString = #fileID,
+    line: UInt = #line
+  ) {
+    fatalError("unavailable")
+  }
+
+  @available(*, unavailable, message: "playing takes Words, not a String: pass along the Words the text was made as, or write Words(text) ?? \"what shows when it is blank\"; where a blank is a fault of the data, guard let words = Words(text) else { throw … } before the page is made, with an error of your own that names the text")
+  public init(
+    paused: Words,
+    playing: String,
+    id: ID? = nil,
+    class: [Class] = [],
+    scriptData: [ConsoleButton.ScriptData] = [],
+    fileID: StaticString = #fileID,
+    line: UInt = #line
+  ) {
+    fatalError("unavailable")
+  }
+
+  @available(*, unavailable, message: "id takes an ID, not a String: pass along the ID the value was made as, or write \"\\(text)\" for a String known to be one token; an id made of a row's key is (\"row-\" as ID).extended(byKey: key); for a String?, text.map { \"\\($0)\" }")
+  public init(
+    paused: Words,
+    playing: Words,
+    id: String?,
+    class: [Class] = [],
+    scriptData: [ConsoleButton.ScriptData] = [],
+    fileID: StaticString = #fileID,
+    line: UInt = #line
+  ) {
+    fatalError("unavailable")
+  }
+
+  @available(*, unavailable, message: "each of these that is given a String or a Substring takes another type (of a Substring, write String(text) where text stands here, and of a Substring?, text.map { String($0) } where it stands after \"for a String?\"): each of paused, playing takes Words, not a String: pass along the Words the text was made as, or write Words(text) ?? \"what shows when it is blank\"; where a blank is a fault of the data, guard let words = Words(text) else { throw … } before the page is made, with an error of your own that names the text; id takes an ID, not a String: pass along the ID the value was made as, or write \"\\(text)\" for a String known to be one token; an id made of a row's key is (\"row-\" as ID).extended(byKey: key); for a String?, text.map { \"\\($0)\" }")
+  @_disfavoredOverload
+  public init(
+    paused: any ConsoleTextInPlaceOfWords,
+    playing: any ConsoleTextInPlaceOfWords,
+    id: ID? = nil,
+    class: [Class] = [],
+    scriptData: [ConsoleButton.ScriptData] = [],
+    fileID: StaticString = #fileID,
+    line: UInt = #line
+  ) {
+    fatalError("unavailable")
+  }
+
+  @available(*, unavailable, message: "each of these that is given a String or a Substring takes another type (of a Substring, write String(text) where text stands here, and of a Substring?, text.map { String($0) } where it stands after \"for a String?\"): each of paused, playing takes Words, not a String: pass along the Words the text was made as, or write Words(text) ?? \"what shows when it is blank\"; where a blank is a fault of the data, guard let words = Words(text) else { throw … } before the page is made, with an error of your own that names the text; id takes an ID, not a String: pass along the ID the value was made as, or write \"\\(text)\" for a String known to be one token; an id made of a row's key is (\"row-\" as ID).extended(byKey: key); for a String?, text.map { \"\\($0)\" }")
+  @_disfavoredOverload
+  public init(
+    paused: any ConsoleTextInPlaceOfWords,
+    playing: any ConsoleTextInPlaceOfWords,
+    id: (any StringProtocol)?,
+    class: [Class] = [],
+    scriptData: [ConsoleButton.ScriptData] = [],
+    fileID: StaticString = #fileID,
+    line: UInt = #line
+  ) {
+    fatalError("unavailable")
+  }
+}
+
 extension ConsolePopover {
   @available(*, unavailable, message: "id takes an ID, not a String: pass along the ID the value was made as, or write \"\\(text)\" for a String known to be one token; an id made of a row's key is (\"row-\" as ID).extended(byKey: key)")
   public init(

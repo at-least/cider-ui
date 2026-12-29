@@ -47,6 +47,12 @@ private let pageClass: [Class] = ["page-class"]
       class: pageClass),
     want: #"class="cui-console-popover page-class""#),
   ConsoleClassCase(
+    testDescription: "a play button",
+    node: ConsolePlayButton(ariaLabel: "Play", class: pageClass),
+    want:
+      #"<button type="button" class="cui-console-button cui-console-play-button cui-console-button-icon page-class" "#
+  ),
+  ConsoleClassCase(
     testDescription: "a popover",
     node: ConsolePopover(id: "pause", children: [], class: pageClass),
     want: #"<div id="pause" class="cui-console-popover page-class" popover="auto"></div>"#),

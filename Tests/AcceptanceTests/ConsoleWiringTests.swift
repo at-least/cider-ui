@@ -498,3 +498,25 @@ private func menuItem(_ item: ConsoleMenu.Item) throws -> String {
       == #"<button command="show-modal" commandfor="delete" type="button" id="ask" class="cui-console-menu-item" data-row="12"><span class="cui-console-menu-label" lang="de">Löschen…</span></button>"#,
     "got: \(got)")
 }
+
+@Test func aPlayButtonOfAnAriaLabelIsItsMarkAloneAndOneOfWordsHoldsBoth() {
+  let mark = ConsolePlayButton(
+    ariaLabel: "Play the opening", scriptData: [ConsoleButton.ScriptData(name: "clip", value: "7")])
+  let gotMark = mark.render().html
+  #expect(
+    gotMark.contains(
+      #"aria-label="Play the opening" data-size="lg" data-clip="7"><span class="cui-console-play-button-glyph" aria-hidden="true"><svg"#
+    ),
+    "got: \(gotMark)")
+  #expect(gotMark.hasSuffix("</svg></span></button>"), "got: \(gotMark)")
+  let words = ConsolePlayButton(paused: "Play", playing: "Stop")
+  let gotWords = words.render().html
+  #expect(gotWords.contains(#" data-size="sm">"#), "got: \(gotWords)")
+  #expect(
+    gotWords.hasSuffix(
+      #"</span><span class="cui-console-play-button-paused">Play</span><span class="cui-console-play-button-playing">Stop</span></button>"#
+    ),
+    "got: \(gotWords)")
+  #expect(mark.check().isEmpty, "\(mark.check())")
+  #expect(words.check().isEmpty, "\(words.check())")
+}
