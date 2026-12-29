@@ -476,6 +476,21 @@ extension ConsoleButton {
   }
 }
 
+extension ConsoleCanvas {
+  @available(*, unavailable, message: "title takes Words, not a String: pass along the Words the text was made as, or write Words(text) ?? \"what shows when it is blank\"; where a blank is a fault of the data, guard let words = Words(text) else { throw … } before the page is made, with an error of your own that names the text")
+  public init(
+    back: ConsoleContent.Back? = nil,
+    title: String,
+    tabs: ConsoleTabs? = nil,
+    actions: [any Flow] = [],
+    children: [any Flow] = [],
+    fileID: StaticString = #fileID,
+    line: UInt = #line
+  ) {
+    fatalError("unavailable")
+  }
+}
+
 extension ConsoleChart {
   @available(*, unavailable, message: "ariaLabel takes Words, not a String: pass along the Words the text was made as, or write Words(text) ?? \"what shows when it is blank\"; where a blank is a fault of the data, guard let words = Words(text) else { throw … } before the page is made, with an error of your own that names the text")
   public init(
@@ -1766,7 +1781,7 @@ extension ConsolePage {
     lang: String,
     head: [any Metadata] = [],
     scheme: ConsoleScheme? = nil,
-    content: ConsoleContent,
+    content: any ConsolePageContent,
     overlays: [any Flow] = [],
     confirmDialog: ConsoleConfirmDialog? = nil,
     fileID: StaticString = #fileID,

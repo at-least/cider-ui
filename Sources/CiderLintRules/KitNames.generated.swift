@@ -22,6 +22,8 @@ let kitNames: Set<String> = [
   "cui-console-body-emph",
   "cui-console-button",
   "cui-console-button-icon",
+  "cui-console-canvas-actions",
+  "cui-console-canvas-bar",
   "cui-console-card",
   "cui-console-card-header",
   "cui-console-card-title",

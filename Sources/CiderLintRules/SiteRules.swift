@@ -137,7 +137,7 @@ let partsOfPrefix: [String: [String]] = [
   "cui-console-select": ["ConsoleField"],
   "cui-console-header": ["ConsoleContent", "ConsoleSection"],
   "cui-console-link": ["ConsoleLink"],
-  "cui-console-link-back": ["ConsoleContent"],
+  "cui-console-link-back": ["ConsoleCanvas", "ConsoleContent"],
   "cui-console-list": ["ConsoleList"],
   "cui-console-sidebar-menu": ["ConsoleSidebar"],
   "cui-console-message": ["ConsoleMessage"],
@@ -155,6 +155,7 @@ let partsOfPrefix: [String: [String]] = [
   "cui-console-menu": ["ConsoleMenu"],
   "cui-console-play": ["ConsolePlayButton"],
   "cui-console-strip": ["ConsoleStrip"],
+  "cui-console-canvas": ["ConsoleCanvas"],
 ]
 
 let styleOfClass: [String: String] = Dictionary(

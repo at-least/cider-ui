@@ -135,6 +135,11 @@ private func everyPart(of record: Record) -> [BlankPart] {
         children: [record.name]),
       refused: ["ConsoleCode id: \(emptyID)"]),
     BlankPart(
+      part: ConsoleCanvas(
+        back: ConsoleContent.Back(label: words, href: href), title: words,
+        actions: [P(children: [record.name])]),
+      refused: ["ConsoleContent.Back href \(blankURL)"]),
+    BlankPart(
       part: ConsoleContent(
         sidebar: sidebar, back: ConsoleContent.Back(label: words, href: href), title: words,
         detail: Words(record.name)),

@@ -391,6 +391,28 @@ let consoleExamples: [Example] = [
         ])
     ]
   },
+  Example(console: "canvas", id: "canvas") {
+    [
+      ConsoleCanvas(
+        back: ConsoleContent.Back(label: "Jobs", href: "#jobs"), title: "nightly-backup",
+        actions: [ConsoleButton(label: "Run Now", action: .button(), size: .small)],
+        children: [P(children: ["The page’s own layout, to the window’s edges."])])
+    ]
+  },
+  Example(console: "canvas", id: "tabs") {
+    [
+      ConsoleCanvas(
+        back: ConsoleContent.Back(label: "Jobs", href: "#jobs"), title: "nightly-backup",
+        tabs: ConsoleTabs(
+          ariaLabel: "nightly-backup", tab: ConsoleTabs.Tab(label: "Runs", href: "#runs"),
+          otherTabs: [
+            ConsoleTabs.Tab(label: "Settings", href: "#settings"),
+            ConsoleTabs.Tab(label: "Log", href: "#log"),
+          ], current: "#runs"),
+        actions: [ConsoleButton(label: "Run Now", action: .button(), size: .small)],
+        children: [P(children: ["The page’s own layout, to the window’s edges."])])
+    ]
+  },
   Example(console: "content", id: "content") {
     [
       Div(

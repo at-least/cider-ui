@@ -1,6 +1,13 @@
 import CiderKit
 public import TypedHTML
 
+/// What a `ConsolePage` holds: a `ConsoleContent`, or a `ConsoleCanvas` where the page lays out the whole window. Each
+/// writes the page's one `<main>` and its one `<h1>`.
+public protocol ConsolePageContent: FlowPart {
+  /// The page's `<title>`.
+  var pageTitle: Words { get }
+}
+
 public struct ConsolePage: Sendable {
   public let document: Document
 
@@ -9,7 +16,7 @@ public struct ConsolePage: Sendable {
   public init(
     lang: LanguageTag, head: [any Metadata] = [],
     scheme: ConsoleScheme? = nil,
-    content: ConsoleContent, overlays: [any Flow] = [],
+    content: any ConsolePageContent, overlays: [any Flow] = [],
     confirmDialog: ConsoleConfirmDialog? = nil, fileID: StaticString = #fileID,
     line: UInt = #line
   ) {

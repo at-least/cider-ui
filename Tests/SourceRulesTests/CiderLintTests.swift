@@ -33,7 +33,7 @@ import Testing
     ),
     (
       "let c = \"cui-console-link-back\"",
-      "1: \"cui-console-link-back\": ciderui's class or id, written by its parts alone: use ConsoleContent"
+      "1: \"cui-console-link-back\": ciderui's class or id, written by its parts alone: use ConsoleCanvas or ConsoleContent"
     ),
     (
       "let c = \"cui-console-header\"",

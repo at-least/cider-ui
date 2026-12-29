@@ -33,7 +33,7 @@ import TypedHTML
 }
 
 /// Decision 101.
-@Test func onlyConsoleContentWritesAnH1() throws {
+@Test func onlyAPagesContentWritesAnH1() throws {
   var writers: [String] = []
   for module in ["CiderConsole", "CiderKit"] {
     for path in try files(under: "Sources/\(module)", suffix: ".swift")
@@ -42,7 +42,9 @@ import TypedHTML
     }
   }
   #expect(
-    writers == ["Sources/CiderConsole/ConsoleContent.swift"],
+    writers.sorted() == [
+      "Sources/CiderConsole/ConsoleCanvas.swift", "Sources/CiderConsole/ConsoleContent.swift",
+    ],
     "write a heading below the page's title as an H2 or lower")
 }
 

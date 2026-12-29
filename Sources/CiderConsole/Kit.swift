@@ -99,6 +99,8 @@ package enum Kit {
   static let stripDetail: Class = "cui-console-strip-detail"
   static let stripTip: Class = "cui-console-strip-tip"
   static let stripMark: Class = "cui-console-strip-mark"
+  static let canvasBar: Class = "cui-console-canvas-bar"
+  static let canvasActions: Class = "cui-console-canvas-actions"
   static let table: Class = "cui-console-table"
   static let tableLink: Class = "cui-console-table-link"
   static let tableDetail: Class = "cui-console-table-detail"
@@ -128,6 +130,7 @@ package enum Kit {
     playButton, playButtonGlyph, playButtonPaused, playButtonPlaying,
     strip, stripGroup, stripHeader, stripTitle, stripItem, stripPicture, stripLabel, stripDetail,
     stripTip, stripMark,
+    canvasBar, canvasActions,
   ]
 
   static let sidebarID: ID = "cui-console-sidebar"

@@ -4,7 +4,8 @@
     flex-wrap: wrap;
     align-items: center;
     gap: 12px;
-    border-bottom: 0.5px solid var(--cui-c-console-neutral-border-secondary);
+    /* the width is the canvas's bar's where the tabs stand in it (console-canvas.css) */
+    border-bottom: var(--cui-console-tabs-line, 0.5px) solid var(--cui-c-console-neutral-border-secondary);
 
     @media (width <= 640px) {
       flex-wrap: nowrap;

@@ -2,11 +2,11 @@ import CiderIcons
 import CiderKit
 public import TypedHTML
 
-public struct ConsoleContent: FlowPart {
+public struct ConsoleContent: ConsolePageContent {
   public let content: [any Flow]
   /// `package` for the examples that show it alone (decision 78).
   package let header: ConsoleHeader
-  let pageTitle: Words
+  public let pageTitle: Words
 
   /// `title:` is the page's `<h1>` and its `<title>`, which with a `sidebar:` of another `wordmark:` is
   /// "title - wordmark".
@@ -26,11 +26,7 @@ public struct ConsoleContent: FlowPart {
     }
     var heading: [any Flow] = []
     if let back {
-      heading.append(
-        A(
-          href: back.href, class: [Kit.link, Kit.linkBack],
-          children: [Lucide.chevronLeft(fileID: fileID, line: line), back.label],
-          fileID: back.site.fileID, line: back.site.line))
+      heading.append(back.link)
     }
     heading.append(
       H1(class: [ConsoleTypeStyle.h2.class], children: [title], fileID: fileID, line: line))
@@ -64,6 +60,13 @@ public struct ConsoleContent: FlowPart {
       self.label = label.named("ConsoleContent.Back label", at: site)
       self.site = site
       self.refused = refused
+    }
+
+    var link: A {
+      A(
+        href: href, class: [Kit.link, Kit.linkBack],
+        children: [Lucide.chevronLeft(fileID: site.fileID, line: site.line), label],
+        fileID: site.fileID, line: site.line)
     }
   }
 }

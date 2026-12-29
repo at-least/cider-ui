@@ -26,6 +26,34 @@ private func content(title: Words, wordmark: Words) -> ConsoleContent {
   #expect(page.document.check() == [])
 }
 
+@Test func aCanvasHoldsTheBackLinkTheTabsTheTitleAndTheActionsInOneBarOverItsMain() {
+  let page = ConsolePage(
+    lang: "en",
+    content: ConsoleCanvas(
+      back: ConsoleContent.Back(label: "Jobs", href: "/jobs"), title: "Backup",
+      tabs: ConsoleTabs(
+        ariaLabel: "Backup", tab: ConsoleTabs.Tab(label: "Runs", href: "/runs"), current: "/runs"),
+      actions: [ConsoleButton(label: "Run", action: .button())],
+      children: [P(children: ["Laid out by the page."])]))
+  let html = page.document.render().html
+  let chevron = Lucide.chevronLeft().render().html
+  let button = ConsoleButton(label: "Run", action: .button()).render().html
+  #expect(html.contains("<title>Backup</title>"))
+  #expect(
+    html.contains(
+      #"<body class="cui-console-page"><header class="cui-console-canvas-bar"><a href="/jobs" class="cui-console-link cui-console-link-back">\#(chevron)Jobs</a><nav class="cui-console-tabs" aria-label="Backup"><a href="/runs" class="cui-console-tab" aria-current="page">Runs</a></nav><h1 class="cui-console-h6-emph">Backup</h1><div class="cui-console-canvas-actions">\#(button)</div></header><main id="main" tabindex="-1"><p>Laid out by the page.</p></main></body>"#
+    ), "\(html)")
+  #expect(page.document.check() == [])
+}
+
+@Test func aCanvasOfATitleAloneWritesNoEmptyActions() {
+  let html = ConsoleCanvas(title: "Backup").render().html
+  #expect(
+    html
+      == #"<header class="cui-console-canvas-bar"><h1 class="cui-console-h6-emph">Backup</h1></header><main id="main" tabindex="-1"></main>"#
+  )
+}
+
 @Test func aConsolePagesTitleNamesTheSiteAfterThePage() {
   let jobs = ConsolePage(
     lang: "en", content: content(title: "Jobs", wordmark: "Acme"))
