@@ -121,6 +121,24 @@ private func shots(size: ConsoleStrip.Size? = nil) -> ConsoleStrip {
     ], current: "#shot-2-1", size: size)
 }
 
+private let playerLabels = ConsolePlayer.Labels(
+  play: "Play", pause: "Pause", scrubber: "Position", fullScreen: "Full screen",
+  exitFullScreen: "Exit full screen")
+
+private func film(scriptData: [ConsoleButton.ScriptData] = [])
+  -> ConsolePlayer
+{
+  ConsolePlayer(
+    id: "film", title: "The boat leaves the harbor", src: "/boat.mp4", poster: picture("5b8def"),
+    labels: playerLabels,
+    captions: ConsolePlayer.Captions(
+      ariaLabel: "Captions", off: "Off",
+      track: ConsolePlayer.Track(label: "English", srclang: "en", src: "/boat.en.vtt"),
+      otherTracks: [ConsolePlayer.Track(label: "Deutsch", srclang: "de", src: "/boat.de.vtt")],
+      shown: 0),
+    scriptData: scriptData)
+}
+
 let consoleExamples: [Example] = [
   Example(console: "artwork", id: "artwork") {
     [
@@ -923,6 +941,24 @@ let consoleExamples: [Example] = [
           ])
         ])
     ]
+  },
+  Example(console: "player", id: "player") {
+    film().markup
+  },
+  Example(console: "player", id: "playing") {
+    [
+      Div(
+        class: ["[--cui-console-player-value:40%]"],
+        children: film(
+          scriptData: [ConsoleButton.ScriptData(name: "state", value: "playing")]
+        ).markup)
+    ]
+  },
+  Example(console: "player", id: "untitled") {
+    ConsolePlayer(
+      id: "clip", ariaLabel: "The opening", src: "/opening.mp4", poster: picture("ffffff"),
+      labels: playerLabels
+    ).markup
   },
   Example(console: "popover", id: "popover") {
     [Div(class: ["flex", "justify-center"], children: pausePopover())]

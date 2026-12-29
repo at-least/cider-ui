@@ -1,0 +1,342 @@
+@layer components {
+  .cui-console-player {
+    --cui-console-player-inset: 20px;
+    --cui-console-player-side: 30px;
+    /* how far up the buttons of the bar reach, which is as far as the bottom is darkened for them */
+    --cui-console-player-bar: calc(var(--cui-console-player-inset) + 64px);
+    /* the captions' menu opens over the picture, its end at its button's */
+    --cui-console-popover-area: top span-left;
+
+    position: relative;
+    display: grid;
+    aspect-ratio: 16 / 9;
+    background-color: var(--cui-console-video);
+    color: var(--cui-console-on-video);
+    letter-spacing: normal;
+
+    &:fullscreen {
+      aspect-ratio: auto;
+    }
+
+    @media (width <= 640px) {
+      --cui-console-player-inset: 8px;
+      --cui-console-player-side: 16px;
+    }
+
+    @media (pointer: coarse) {
+      --cui-console-player-bar: calc(var(--cui-console-player-inset) + 102px);
+    }
+  }
+
+  .cui-console-player-video {
+    grid-area: 1 / 1;
+    display: block;
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    object-fit: contain;
+  }
+
+  .cui-console-player-overlay {
+    grid-area: 1 / 1;
+    position: relative;
+    display: grid;
+    grid-template-columns: var(--cui-console-player-side) minmax(0, 1fr) var(--cui-console-player-side);
+    grid-template-rows: var(--cui-console-player-inset) auto minmax(0, 1fr) auto var(--cui-console-player-inset);
+
+    /* the top and the bottom alone are darkened, so that the picture between them keeps its colors */
+    &::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(
+          to bottom,
+          var(--cui-console-video-edge),
+          var(--cui-console-video-inner) calc(var(--cui-console-player-inset) + 26px),
+          var(--cui-console-video-clear) calc(var(--cui-console-player-inset) + 66px)
+        ),
+        linear-gradient(
+          to top,
+          var(--cui-console-video-edge),
+          var(--cui-console-video-inner) var(--cui-console-player-bar),
+          var(--cui-console-video-clear) calc(var(--cui-console-player-bar) + 40px)
+        );
+      transition: opacity 0.4s ease;
+      pointer-events: none;
+
+      @media (forced-colors: active) {
+        display: none;
+      }
+    }
+
+    & > :where(*) {
+      position: relative;
+      grid-column: 2;
+      transition: opacity 0.4s ease;
+    }
+  }
+
+  .cui-console-player-title {
+    grid-row: 2;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-size: 15px;
+    line-height: 26px;
+    font-weight: 600;
+    text-shadow: var(--cui-console-shadow-video-text);
+    pointer-events: none;
+  }
+
+  .cui-console-player-play {
+    grid-row: 3;
+    place-self: center;
+    display: grid;
+    place-items: center;
+    width: 66px;
+    height: 66px;
+    border-radius: 50%;
+    background-color: var(--cui-console-video-disc);
+    color: var(--cui-console-on-video);
+    cursor: pointer;
+
+    &:active {
+      transform: scale(0.9);
+    }
+
+    & > :where(svg) {
+      width: 34px;
+      height: 34px;
+      fill: currentColor;
+      stroke: none;
+    }
+
+    @media (forced-colors: active) {
+      border: 1px solid ButtonText;
+      background-color: ButtonFace;
+      color: ButtonText;
+    }
+  }
+
+  .cui-console-player-words {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .cui-console-player-playing,
+  .cui-console-player-exit {
+    display: none;
+  }
+
+  .cui-console-player[data-state="playing"] .cui-console-player-paused,
+  .cui-console-player:fullscreen .cui-console-player-enter {
+    display: none;
+  }
+
+  .cui-console-player[data-state="playing"] .cui-console-player-playing,
+  .cui-console-player:fullscreen .cui-console-player-exit {
+    display: block;
+  }
+
+  .cui-console-player-captions {
+    grid-row: 4;
+    container-type: size;
+    display: flex;
+    flex-direction: column;
+    justify-content: end;
+    align-items: center;
+    translate: 0 calc(-100% - 12px);
+    pointer-events: none;
+  }
+
+  .cui-console-player-cue {
+    max-width: 42em;
+    font-size: max(15px, 2.4cqw);
+    line-height: 1.6;
+    font-weight: 500;
+    text-align: center;
+    text-wrap: balance;
+    white-space: pre-line;
+    text-shadow: var(--cui-console-shadow-video-text);
+
+    @media (forced-colors: active) {
+      background-color: Canvas;
+      color: CanvasText;
+    }
+  }
+
+  .cui-console-player-bar {
+    grid-row: 4;
+    display: grid;
+    gap: 12px;
+
+    @media (pointer: coarse) {
+      gap: 0;
+    }
+
+    @media (forced-colors: active) {
+      background-color: Canvas;
+      color: CanvasText;
+    }
+  }
+
+  .cui-console-player-buttons {
+    position: relative;
+    z-index: 1;
+    justify-self: end;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .cui-console-player-button {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 24px;
+    height: 24px;
+    color: var(--cui-console-on-video-control);
+    cursor: pointer;
+
+    @media (hover: hover) {
+      &:hover {
+        color: var(--cui-console-on-video);
+      }
+    }
+
+    &:active {
+      color: var(--cui-console-on-video);
+    }
+
+    & > :where(svg) {
+      width: 20px;
+      height: 20px;
+    }
+
+    @media (pointer: coarse) {
+      width: 44px;
+      height: 44px;
+    }
+
+    @media (forced-colors: active) {
+      background-color: ButtonFace;
+      color: ButtonText;
+    }
+  }
+
+  .cui-console-player-progress {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    grid-template-rows: 13px 14px;
+    font-size: 11px;
+    line-height: 14px;
+    font-weight: 500;
+    font-variant-numeric: tabular-nums;
+    color: var(--cui-console-on-video-control);
+
+    @media (pointer: coarse) {
+      grid-template-rows: 44px 14px;
+    }
+
+    @media (forced-colors: active) {
+      color: CanvasText;
+    }
+  }
+
+  .cui-console-player-scrubber {
+    --cui-console-player-track: 5px;
+    --cui-console-player-thumb: 13px;
+    --cui-console-player-hit: 44px;
+    --cui-console-player-played: var(--cui-console-on-video);
+    --cui-console-player-rest: var(--cui-console-video-track);
+    --cui-console-player-fill: linear-gradient(
+      to right,
+      var(--cui-console-player-played) var(--cui-console-player-value, 0%),
+      var(--cui-console-player-rest) var(--cui-console-player-value, 0%)
+    );
+
+    grid-column: 1 / -1;
+    position: relative;
+    display: block;
+    width: 100%;
+    height: var(--cui-console-player-hit);
+    margin: calc((var(--cui-console-player-thumb) - var(--cui-console-player-hit)) / 2) 0;
+    appearance: none;
+    background: none;
+    cursor: pointer;
+
+    &::-webkit-slider-runnable-track {
+      height: var(--cui-console-player-track);
+      border-radius: var(--cui-console-player-track);
+      background-image: var(--cui-console-player-fill);
+    }
+
+    &::-moz-range-track {
+      height: var(--cui-console-player-track);
+      border-radius: var(--cui-console-player-track);
+      background-image: var(--cui-console-player-fill);
+    }
+
+    &::-webkit-slider-thumb {
+      width: 24px;
+      height: var(--cui-console-player-thumb);
+      margin-top: calc((var(--cui-console-player-track) - var(--cui-console-player-thumb)) / 2);
+      border: 0;
+      border-radius: calc(var(--cui-console-player-thumb) / 2);
+      background-color: var(--cui-console-player-played);
+      box-shadow: var(--cui-console-shadow-video-thumb);
+      appearance: none;
+    }
+
+    &::-moz-range-thumb {
+      width: 24px;
+      height: var(--cui-console-player-thumb);
+      border: 0;
+      border-radius: calc(var(--cui-console-player-thumb) / 2);
+      background-color: var(--cui-console-player-played);
+      box-shadow: var(--cui-console-shadow-video-thumb);
+    }
+
+    &:active {
+      --cui-console-player-track: 8px;
+    }
+
+    @media (pointer: coarse) {
+      margin: 0;
+    }
+
+    @media (forced-colors: active) {
+      --cui-console-player-played: CanvasText;
+      --cui-console-player-rest: GrayText;
+
+      forced-color-adjust: none;
+    }
+  }
+
+  /* hidden while it plays under a still pointer, and shown to whoever is at a control by the keyboard or in its menu */
+  .cui-console-player[data-controls="hidden"]:not(:has(:focus-visible, :popover-open)) {
+    & .cui-console-player-overlay {
+      cursor: none;
+
+      &::before {
+        opacity: 0;
+      }
+    }
+
+    & .cui-console-player-title,
+    & .cui-console-player-play,
+    & .cui-console-player-bar {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    & .cui-console-player-captions {
+      translate: none;
+    }
+  }
+}

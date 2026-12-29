@@ -101,6 +101,23 @@ package enum Kit {
   static let stripMark: Class = "cui-console-strip-mark"
   static let canvasBar: Class = "cui-console-canvas-bar"
   static let canvasActions: Class = "cui-console-canvas-actions"
+  static let player: Class = "cui-console-player"
+  static let playerVideo: Class = "cui-console-player-video"
+  static let playerOverlay: Class = "cui-console-player-overlay"
+  static let playerTitle: Class = "cui-console-player-title"
+  static let playerPlay: Class = "cui-console-player-play"
+  static let playerPaused: Class = "cui-console-player-paused"
+  static let playerPlaying: Class = "cui-console-player-playing"
+  static let playerWords: Class = "cui-console-player-words"
+  static let playerCaptions: Class = "cui-console-player-captions"
+  static let playerCue: Class = "cui-console-player-cue"
+  static let playerBar: Class = "cui-console-player-bar"
+  static let playerButtons: Class = "cui-console-player-buttons"
+  static let playerButton: Class = "cui-console-player-button"
+  static let playerEnter: Class = "cui-console-player-enter"
+  static let playerExit: Class = "cui-console-player-exit"
+  static let playerProgress: Class = "cui-console-player-progress"
+  static let playerScrubber: Class = "cui-console-player-scrubber"
   static let table: Class = "cui-console-table"
   static let tableLink: Class = "cui-console-table-link"
   static let tableDetail: Class = "cui-console-table-detail"
@@ -131,6 +148,9 @@ package enum Kit {
     strip, stripGroup, stripHeader, stripTitle, stripItem, stripPicture, stripLabel, stripDetail,
     stripTip, stripMark,
     canvasBar, canvasActions,
+    player, playerVideo, playerOverlay, playerTitle, playerPlay, playerPaused, playerPlaying,
+    playerWords, playerCaptions, playerCue, playerBar, playerButtons, playerButton, playerEnter,
+    playerExit, playerProgress, playerScrubber,
   ]
 
   static let sidebarID: ID = "cui-console-sidebar"

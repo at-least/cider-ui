@@ -1,0 +1,452 @@
+import CiderIcons
+import CiderKit
+public import TypedHTML
+
+/// A video with the kit's controls over it: play in the middle, a bar of the scrubber, the captions and the full screen.
+/// It has no volume of its own, as the system has one. It loads the kit's script by itself (decision 138), so a page gives
+/// it nothing but a route for `ConsolePlayerScript.servedFiles`, and a server of the video that answers a `Range` request,
+/// without which a browser cannot move in it.
+public struct ConsolePlayer: FlowPart {
+  /// The player and the tag that loads its script.
+  public var content: [any Flow] {
+    [
+      player(
+        scripts: [
+          Script(
+            src: URLValue(ConsolePlayerScript.path), type: "module", fileID: site.fileID,
+            line: site.line)
+        ])
+    ]
+  }
+  /// The player without the tag, whose address changes with the script, for the examples (decision 78).
+  package var markup: [any Flow] { [player(scripts: [])] }
+
+  private let id: ID
+  private let title: Words?
+  private let ariaLabel: Words?
+  private let video: Video
+  private let labels: Labels
+  private let captions: Captions?
+  private let classes: [Class]
+  private let scriptData: [ConsoleButton.ScriptData]
+  private let site: CallSite
+
+  /// `title` is drawn over the top of the picture and names the player.
+  public init(
+    id: ID, title: Words, src: URLValue, poster: URLValue? = nil, labels: Labels,
+    captions: Captions? = nil, class: [Class] = [], scriptData: [ConsoleButton.ScriptData] = [],
+    fileID: StaticString = #fileID, line: UInt = #line
+  ) {
+    let site = CallSite(fileID: fileID, line: line)
+    self.init(
+      id: id.named("ConsolePlayer id", at: site),
+      title: title.named("ConsolePlayer title", at: site), ariaLabel: nil,
+      src: src.named("ConsolePlayer src", at: site),
+      poster: poster?.named("ConsolePlayer poster", at: site), labels: labels, captions: captions,
+      classes: `class`.map { $0.named("ConsolePlayer class", at: site) }, scriptData: scriptData,
+      site: site)
+  }
+
+  /// A player whose title stands elsewhere on the page.
+  public init(
+    id: ID, ariaLabel: Words, src: URLValue, poster: URLValue? = nil, labels: Labels,
+    captions: Captions? = nil, class: [Class] = [], scriptData: [ConsoleButton.ScriptData] = [],
+    fileID: StaticString = #fileID, line: UInt = #line
+  ) {
+    let site = CallSite(fileID: fileID, line: line)
+    self.init(
+      id: id.named("ConsolePlayer id", at: site), title: nil,
+      ariaLabel: ariaLabel.named("ConsolePlayer ariaLabel", at: site),
+      src: src.named("ConsolePlayer src", at: site),
+      poster: poster?.named("ConsolePlayer poster", at: site), labels: labels, captions: captions,
+      classes: `class`.map { $0.named("ConsolePlayer class", at: site) }, scriptData: scriptData,
+      site: site)
+  }
+
+  private init(
+    id: ID, title: Words?, ariaLabel: Words?, src: URLValue, poster: URLValue?, labels: Labels,
+    captions: Captions?, classes: [Class], scriptData: [ConsoleButton.ScriptData], site: CallSite
+  ) {
+    self.id = id
+    self.title = title
+    self.ariaLabel = ariaLabel
+    // Firefox makes a video a stop of the keyboard though it has no controls of its own
+    video = Video(
+      poster: poster, preload: .metadata,
+      playsinline: true, class: [Kit.playerVideo], tabindex: -1,
+      resource: .src(src),
+      tracks: captions?.tracks.map(\.markup) ?? [], fileID: site.fileID, line: site.line)
+    self.labels = labels
+    self.captions = captions
+    self.classes = classes
+    self.scriptData = scriptData
+    self.site = site
+  }
+
+  /// What a control's press does, or the scrubber's name, for whoever cannot see the glyph.
+  public struct Labels: Sendable {
+    let play: Words
+    let pause: Words
+    let scrubber: Words
+    let fullScreen: Words
+    let exitFullScreen: Words
+
+    public init(
+      play: Words, pause: Words, scrubber: Words, fullScreen: Words, exitFullScreen: Words,
+      fileID: StaticString = #fileID, line: UInt = #line
+    ) {
+      let site = CallSite(fileID: fileID, line: line)
+      self.play = play.named("ConsolePlayer.Labels play", at: site)
+      self.pause = pause.named("ConsolePlayer.Labels pause", at: site)
+      self.scrubber = scrubber.named("ConsolePlayer.Labels scrubber", at: site)
+      self.fullScreen = fullScreen.named("ConsolePlayer.Labels fullScreen", at: site)
+      self.exitFullScreen = exitFullScreen.named("ConsolePlayer.Labels exitFullScreen", at: site)
+    }
+  }
+
+  /// The video's captions and the menu that chooses one of them, or none.
+  public struct Captions: Sendable {
+    let ariaLabel: Words
+    let off: Words
+    let tracks: [Track]
+    let shown: Int?
+    let refused: [KitRefusal]
+    let site: CallSite
+
+    /// `ariaLabel` names the button that opens the menu, and `off` is the menu's item for no captions, the one chosen
+    /// where `shown:` is nil. `shown` is the place among the tracks, from 0, of the one shown from the start.
+    public init(
+      ariaLabel: Words, off: Words, track: Track, otherTracks: [Track] = [], shown: Int? = nil,
+      fileID: StaticString = #fileID, line: UInt = #line
+    ) {
+      let site = CallSite(fileID: fileID, line: line)
+      self.ariaLabel = ariaLabel.named("ConsolePlayer.Captions ariaLabel", at: site)
+      self.off = off.named("ConsolePlayer.Captions off", at: site)
+      self.tracks = [track] + otherTracks
+      self.shown = shown
+      var refused: [KitRefusal] = []
+      if let shown, !tracks.indices.contains(shown) {
+        site.refuse(
+          "ConsolePlayer.Captions shown \(shown): no track is at that place; the first of the \(tracks.count) is 0, and nil shows none",
+          into: &refused)
+      }
+      self.refused = refused
+      self.site = site
+    }
+
+    fileprivate func menu(id: ID) -> ConsoleMenu {
+      let (fileID, line) = (site.fileID, site.line)
+      func item(_ label: Words, place: Int?, lang: LanguageTag? = nil) -> ConsoleMenu.Item {
+        ConsoleMenu.Item(
+          named: label, action: .button(), checked: place == shown, lang: lang,
+          scriptData: [
+            ConsoleButton.ScriptData(
+              name: ConsolePlayer.track, value: place.map { "\($0)" } ?? "", fileID: fileID,
+              line: line)
+          ], site: site)
+      }
+      return ConsoleMenu(
+        id: id,
+        column: ConsoleMenu.Column(
+          item: item(off, place: nil),
+          otherItems: tracks.enumerated().map { place, track in
+            item(track.label, place: place, lang: track.lang)
+          }, fileID: fileID, line: line), fileID: fileID, line: line)
+    }
+  }
+
+  /// One WebVTT file. Its `label` is written in its own language, `srclang`, a language tag.
+  public struct Track: Sendable {
+    let label: Words
+    let lang: LanguageTag
+    let markup: TypedHTML.Track
+
+    public init(
+      label: Words, srclang: String, src: URLValue, fileID: StaticString = #fileID,
+      line: UInt = #line
+    ) {
+      let site = CallSite(fileID: fileID, line: line)
+      self.label = label.named("ConsolePlayer.Track label", at: site)
+      lang = LanguageTag("\(srclang)").named("ConsolePlayer.Track srclang", at: site)
+      markup = TypedHTML.Track(
+        label: self.label, src: src.named("ConsolePlayer.Track src", at: site),
+        attributes: [Attribute(name: "srclang", value: srclang, fileID: fileID, line: line)],
+        fileID: fileID, line: line)
+    }
+  }
+
+  private func player(scripts: [any Flow]) -> Div {
+    let (fileID, line) = (site.fileID, site.line)
+    let titleID = id.extended(by: "-title", fileID: fileID, line: line)
+    let captionsID = id.extended(by: "-captions", fileID: fileID, line: line)
+    var overlay: [any Flow] = []
+    if let title {
+      overlay.append(
+        P(id: titleID, class: [Kit.playerTitle], children: [title], fileID: fileID, line: line))
+    }
+    overlay += [
+      Button(
+        type: .button, class: [Kit.playerPlay],
+        children: [
+          Lucide.play(class: [Kit.playerPaused], fileID: fileID, line: line),
+          Lucide.pause(class: [Kit.playerPlaying], fileID: fileID, line: line),
+          words(labels.play, when: Kit.playerPaused), words(labels.pause, when: Kit.playerPlaying),
+        ], fileID: fileID, line: line),
+      Div(
+        class: [Kit.playerCaptions],
+        children: [P(class: [Kit.playerCue], children: [], fileID: fileID, line: line)],
+        fileID: fileID, line: line),
+      bar(captionsID: captionsID),
+    ]
+    var children: [any Flow] = [
+      video, Div(class: [Kit.playerOverlay], children: overlay, fileID: fileID, line: line),
+    ]
+    if let captions { children.append(captions.menu(id: captionsID)) }
+    return Div(
+      id: id, class: [Kit.player] + classes, role: .group,
+      aria: ariaLabel.map { ARIA(label: $0, fileID: fileID, line: line) }
+        ?? ARIA(labelledby: [titleID], fileID: fileID, line: line),
+      dataset: scriptData.compactMap(\.attribute),
+      children: children + scripts + (captions?.refused ?? []) + scriptData.flatMap(\.refused),
+      fileID: fileID, line: line)
+  }
+
+  private func bar(captionsID: ID) -> Div {
+    let (fileID, line) = (site.fileID, site.line)
+    var buttons: [any Phrasing] = []
+    if let captions {
+      buttons.append(
+        Button(
+          popovertarget: captionsID, type: .button, class: [Kit.playerButton],
+          aria: ARIA(label: captions.ariaLabel, fileID: fileID, line: line),
+          children: [Lucide.captions(fileID: fileID, line: line)], fileID: fileID, line: line))
+    }
+    buttons.append(
+      Button(
+        type: .button, class: [Kit.playerButton], dataset: [part(Self.fullScreen)],
+        children: [
+          Lucide.maximize2(class: [Kit.playerEnter], fileID: fileID, line: line),
+          Lucide.minimize2(class: [Kit.playerExit], fileID: fileID, line: line),
+          words(labels.fullScreen, when: Kit.playerEnter),
+          words(labels.exitFullScreen, when: Kit.playerExit),
+        ], fileID: fileID, line: line))
+    return Div(
+      class: [Kit.playerBar],
+      children: [
+        Div(class: [Kit.playerButtons], children: buttons, fileID: fileID, line: line),
+        Div(
+          class: [Kit.playerProgress],
+          children: [
+            Input(
+              max: "0", min: "0", step: "any", type: .range, value: "0",
+              class: [Kit.playerScrubber],
+              aria: ARIA(
+                label: labels.scrubber, valuetext: "0:00", fileID: fileID, line: line),
+              fileID: fileID, line: line),
+            Span(
+              dataset: [part(Self.elapsed)], children: ["0:00"], fileID: fileID, line: line),
+            Span(
+              dataset: [part(Self.remaining)], children: ["-0:00"], fileID: fileID, line: line),
+          ], fileID: fileID, line: line),
+      ], fileID: fileID, line: line)
+  }
+
+  /// A button's name is its words for the state it is in, so the script changes no label.
+  private func words(_ label: Words, when state: Class) -> Span {
+    Span(
+      class: [Kit.playerWords, state], children: [label], fileID: site.fileID, line: site.line)
+  }
+
+  private func part(_ name: StaticString) -> DataAttribute {
+    DataAttribute(name: Self.part, value: "\(name)", fileID: site.fileID, line: site.line)
+  }
+
+  /// What the script finds the parts by that no rule draws.
+  static let part: StaticString = "player-part"
+  static let fullScreen: StaticString = "full-screen"
+  static let elapsed: StaticString = "elapsed"
+  static let remaining: StaticString = "remaining"
+  /// The data the script writes on the player, and reads on the captions' items.
+  static let state: StaticString = "state"
+  static let playing: StaticString = "playing"
+  static let controls: StaticString = "controls"
+  static let hidden: StaticString = "hidden"
+  static let track: StaticString = "player-track"
+
+  /// Decision 138: `swift run examples` writes it to dist/console-player.js, which `swift run generate` serves as
+  /// `ConsolePlayerScript`. It holds no state but the timers: `draw` reads the video and the captions' menu and writes the
+  /// player as they stand, after each of their events. It listens on the document, where a media event passes on its way
+  /// down though it does not bubble, so a player that a request swaps in works as one of the page's first markup.
+  package static let script = """
+    // Code generated by `swift run examples` from Sources/CiderConsole/ConsolePlayer.swift (decision 138). DO NOT EDIT.
+    const stillFor = 3000;
+    const timers = new WeakMap();
+
+    function playerOf(event) {
+      return event.target instanceof Element ? event.target.closest(".\(Kit.player.name)") : null;
+    }
+
+    function clock(seconds) {
+      const [hours, minutes] = [Math.floor(seconds / 3600), Math.floor(seconds / 60) % 60];
+      const left = String(Math.floor(seconds) % 60).padStart(2, "0");
+      return hours > 0 ? `${hours}:${String(minutes).padStart(2, "0")}:${left}` : `${minutes}:${left}`;
+    }
+
+    function draw(player) {
+      const video = player.querySelector(".\(Kit.playerVideo.name)");
+      const length = Number.isFinite(video.duration) ? video.duration : 0;
+      if (video.paused) {
+        player.removeAttribute("data-\(state)");
+      } else {
+        player.setAttribute("data-\(state)", "\(playing)");
+      }
+      const scrubber = player.querySelector(".\(Kit.playerScrubber.name)");
+      scrubber.max = String(length);
+      scrubber.value = String(video.currentTime);
+      scrubber.setAttribute("aria-valuetext", clock(video.currentTime));
+      const played = length > 0 ? (100 * video.currentTime) / length : 0;
+      scrubber.style.setProperty("--\(Kit.player.name)-value", `${played}%`);
+      player.querySelector("[data-\(part)=\(elapsed)]").textContent = clock(video.currentTime);
+      const left = Math.max(0, Math.floor(length) - Math.floor(video.currentTime));
+      player.querySelector("[data-\(part)=\(remaining)]").textContent = `-${clock(left)}`;
+      player.querySelector("[data-\(part)=\(fullScreen)]").hidden = !document.fullscreenEnabled;
+      drawCaptions(player, video);
+    }
+
+    // a track is hidden to the browser, which then reads its cues and draws none: the player draws them
+    function drawCaptions(player, video) {
+      const chosen = player.querySelector('[data-\(track)][aria-pressed="true"]')?.getAttribute("data-\(track)");
+      const cue = player.querySelector(".\(Kit.playerCue.name)");
+      const lines = [];
+      for (const [place, element] of video.querySelectorAll("track").entries()) {
+        const mode = String(place) === chosen ? "hidden" : "disabled";
+        if (element.track.mode !== mode) {
+          element.track.mode = mode;
+        }
+        if (mode === "hidden") {
+          cue.lang = element.srclang;
+          for (const active of element.track.activeCues ?? []) {
+            lines.push(...(lines.length > 0 ? ["\\n"] : []), active.getCueAsHTML());
+          }
+        }
+      }
+      cue.replaceChildren(...lines);
+    }
+
+    function wake(player) {
+      clearTimeout(timers.get(player));
+      player.removeAttribute("data-\(controls)");
+      if (player.hasAttribute("data-\(state)")) {
+        timers.set(
+          player,
+          setTimeout(() => hide(player), stillFor),
+        );
+      }
+    }
+
+    function hide(player) {
+      if (player.hasAttribute("data-\(state)")) {
+        player.setAttribute("data-\(controls)", "\(hidden)");
+      }
+    }
+
+    function toggle(video) {
+      if (video.paused) {
+        video.play();
+      } else {
+        video.pause();
+      }
+    }
+
+    // a finger has no still pointer to wait for: its tap on the picture shows the controls, or hides them while it plays.
+    // The click that may follow is stopped, as it could fall on the control that the tap has just shown; the end of a
+    // scroll cannot be stopped, and is no tap
+    document.addEventListener("touchend", (event) => {
+      const player = playerOf(event);
+      if (player === null || !event.cancelable || !event.target.matches(".\(Kit.playerOverlay.name)")) {
+        return;
+      }
+      event.preventDefault();
+      if (player.hasAttribute("data-\(controls)")) {
+        wake(player);
+      } else {
+        hide(player);
+      }
+    });
+
+    document.addEventListener("click", (event) => {
+      const player = playerOf(event);
+      if (player === null) {
+        return;
+      }
+      const video = player.querySelector(".\(Kit.playerVideo.name)");
+      const chosen = event.target.closest("[data-\(track)]");
+      if (event.target.matches(".\(Kit.playerOverlay.name)")) {
+        toggle(video);
+      } else if (event.target.closest(".\(Kit.playerPlay.name)")) {
+        toggle(video);
+      } else if (event.target.closest("[data-\(part)=\(fullScreen)]")) {
+        if (document.fullscreenElement === player) {
+          document.exitFullscreen();
+        } else {
+          player.requestFullscreen();
+        }
+      } else if (chosen) {
+        for (const item of player.querySelectorAll("[data-\(track)]")) {
+          item.setAttribute("aria-pressed", String(item === chosen));
+        }
+        draw(player);
+      }
+    });
+
+    document.addEventListener("input", (event) => {
+      const player = playerOf(event);
+      if (player !== null && event.target.matches(".\(Kit.playerScrubber.name)")) {
+        player.querySelector(".\(Kit.playerVideo.name)").currentTime = Number(event.target.value);
+        draw(player);
+        wake(player);
+      }
+    });
+
+    for (const type of ["pointermove", "pointerdown", "keydown"]) {
+      document.addEventListener(type, (event) => {
+        const player = playerOf(event);
+        if (player !== null && event.pointerType !== "touch") {
+          wake(player);
+        }
+      });
+    }
+
+    for (const type of ["play", "pause"]) {
+      document.addEventListener(
+        type,
+        (event) => {
+          const player = playerOf(event);
+          if (player !== null) {
+            draw(player);
+            wake(player);
+          }
+        },
+        true,
+      );
+    }
+
+    for (const type of ["loadedmetadata", "durationchange", "timeupdate", "seeked", "emptied", "cuechange"]) {
+      document.addEventListener(
+        type,
+        (event) => {
+          const player = playerOf(event);
+          if (player !== null) {
+            draw(player);
+          }
+        },
+        true,
+      );
+    }
+
+    for (const player of document.querySelectorAll(".\(Kit.player.name)")) {
+      draw(player);
+    }
+
+    """
+}

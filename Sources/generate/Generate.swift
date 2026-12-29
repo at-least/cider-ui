@@ -28,7 +28,9 @@ struct GeneratedFile: Sendable {
 
 /// Every file `swift run generate` writes. `theListHoldsEachFileThatNamesTheGenerator` holds it to the tree.
 let generatedFiles: [GeneratedFile] =
-  [lucideFile] + stylesheets.map(\.generatedFile) + [confirmScriptFile, fontsFile]
+  [lucideFile] + stylesheets.map(\.generatedFile) + [
+    confirmScriptFile, playerScriptFile, fontsFile,
+  ]
   + refusals.map(\.generatedFile)
 
 private let lucideFile = GeneratedFile(path: "Sources/CiderIcons/Lucide.generated.swift") {
@@ -39,6 +41,11 @@ private let lucideFile = GeneratedFile(path: "Sources/CiderIcons/Lucide.generate
 private let confirmScriptFile = GeneratedFile(path: ConfirmScript.generatedPath) {
   let js = try repositoryFile(ConfirmScript.distPath)
   return (ConfirmScript.source(js: js), " from \(ConfirmScript.distPath)")
+}
+
+private let playerScriptFile = GeneratedFile(path: PlayerScript.generatedPath) {
+  let js = try repositoryFile(PlayerScript.distPath)
+  return (PlayerScript.source(js: js), " from \(PlayerScript.distPath)")
 }
 
 private let fontsFile = GeneratedFile(path: "Sources/CiderFonts/Font.generated.swift") {

@@ -18,7 +18,7 @@ enum WriteExamples {
     let directory = arguments.first.map { URL(fileURLWithPath: $0) } ?? repositoryRoot
     // Every example is made before any is written, so a throw leaves the directory as it was.
     let markups =
-      try everyExample.map { (path: $0.path, text: try $0.markup()) } + [confirmScript]
+      try everyExample.map { (path: $0.path, text: try $0.markup()) } + scripts
     var written = 0
     for markup in markups {
       let file = directory.appending(path: markup.path)
@@ -27,13 +27,18 @@ enum WriteExamples {
       if try writeIfChanged(markup.text, to: file) { written += 1 }
     }
     print(
-      "wrote \(written) of \(markups.count) files, the \(everyExample.count) examples under \(directory.path)/components/ and \(confirmScript.path); each other one held its text already"
+      "wrote \(written) of \(markups.count) files, the \(everyExample.count) examples under \(directory.path)/components/ and \(scripts.map(\.path).joined(separator: " and ")); each other one held its text already"
     )
   }
 }
 
 /// Decision 135: the console's confirm script, which `swift run generate` serves and the browser test loads.
 let confirmScript = (path: "dist/console-confirm.js", text: ConsoleConfirmDialog.script)
+
+/// Decision 138: the console player's.
+let playerScript = (path: "dist/console-player.js", text: ConsolePlayer.script)
+
+private let scripts = [confirmScript, playerScript]
 
 let everyExample = siteExamples + consoleExamples
 

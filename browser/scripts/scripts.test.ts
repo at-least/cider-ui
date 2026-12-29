@@ -662,6 +662,7 @@ test("the commits a push to main would publish are read for their lines, and non
   for (const path of [
     "components/site/pill-button/pill-button.look.ts",
     "dist/console-confirm.js",
+    "dist/console-player.js",
     "README.md",
     "styles/index.css",
   ]) {

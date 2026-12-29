@@ -86,6 +86,8 @@ private func everyPart(of record: Record) -> [BlankPart] {
       part: TextLink(href: href, id: id, children: [record.name]),
       refused: ["TextLink id: \(emptyID)"], pageRules: ["with no accessible name"]),
   ]
+  let playerLabels = ConsolePlayer.Labels(
+    play: words, pause: words, scrubber: words, fullScreen: words, exitFullScreen: words)
   let confirm = ConsoleConfirm(question: words, action: words, detail: words)
   let sidebar = ConsoleSidebar(
     wordmark: words, home: href,
@@ -198,6 +200,24 @@ private func everyPart(of record: Record) -> [BlankPart] {
       part: ConsolePlayButton(ariaLabel: words, id: id),
       refused: ["ConsolePlayButton id: \(emptyID)"]),
     BlankPart(part: ConsolePlayButton(paused: words, playing: words), refused: []),
+    BlankPart(
+      part: ConsolePlayer(
+        id: id, title: words, src: href, poster: href, labels: playerLabels,
+        captions: ConsolePlayer.Captions(
+          ariaLabel: words, off: words,
+          track: ConsolePlayer.Track(label: words, srclang: record.name, src: href)),
+        scriptData: []),
+      refused: [
+        "ConsolePlayer id: \(emptyID)", "ConsolePlayer poster: Video poster: it is blank",
+        "ConsolePlayer src: Video src: it is blank",
+        "ConsolePlayer.Track src: Track src: it is blank",
+        "ConsolePlayer.Track srclang: LanguageTag: a language tag is",
+      ]),
+    BlankPart(
+      part: ConsolePlayer(id: id, ariaLabel: words, src: href, labels: playerLabels),
+      refused: [
+        "ConsolePlayer id: \(emptyID)", "ConsolePlayer src: Video src: it is blank",
+      ]),
     BlankPart(
       part: ConsolePopover(id: id, children: [P(children: [record.name])]),
       refused: ["ConsolePopover id: \(emptyID)"]),

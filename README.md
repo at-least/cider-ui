@@ -4,7 +4,7 @@ Agents write ciderui entirely, and it is fully optimized for agent vibe coding a
 
 ## What it is
 
-apple.com's look for websites, as one dependency: a small contract of CSS variables (`--cui-*`) — the colors, the type, the focus ring, the shadows —, the type as classes, apple.com's parts as classes (`cui-pill-button`, `cui-global-nav`, `cui-text-field`, …), Inter where the system font is not SF, and a Swift package that writes the parts' markup, each part a typed value on [TypedHTML](https://github.com/at-least/typed-html), carries the stylesheets and fonts, and draws every [Lucide](https://lucide.dev) icon; and a [Zola](https://www.getzola.org) theme in the same look. No part needs JavaScript: behavior comes from HTML's own elements. The one script it ships fills the console's confirm dialog, and a console page loads it only when it has that dialog. Its values are measured on Apple's own pages; where one departs, its test says why.
+apple.com's look for websites, as one dependency: a small contract of CSS variables (`--cui-*`) — the colors, the type, the focus ring, the shadows —, the type as classes, apple.com's parts as classes (`cui-pill-button`, `cui-global-nav`, `cui-text-field`, …), Inter where the system font is not SF, and a Swift package that writes the parts' markup, each part a typed value on [TypedHTML](https://github.com/at-least/typed-html), carries the stylesheets and fonts, and draws every [Lucide](https://lucide.dev) icon; and a [Zola](https://www.getzola.org) theme in the same look. Behavior comes from HTML's own elements, and two parts of the console alone bring a script of the kit's: its confirm dialog and its video player. A page loads each only when it has that part. Its values are measured on Apple's own pages; where one departs, its test says why.
 
 ## How it fits together
 
@@ -21,7 +21,8 @@ dist/site.css, dist/console.css — generated into the Swift package
         │  CiderSite, CiderConsole write the markup, CiderIcons the icons
         ▼
 a site: its pages in Swift (Sources/), or a Zola site on zola/; no script of ciderui's but
-        │  the console's confirm dialog's, ConsoleConfirmScript.servedFiles
+        │  the console's confirm dialog's, ConsoleConfirmScript.servedFiles,
+        │  and its video player's, ConsolePlayerScript.servedFiles
         │
         ▼
 one-gate test: every part, in headless Chromium, WebKit and Firefox, against reference/'s values;
@@ -61,9 +62,9 @@ let html = page.document.render().html
 
 The page writes the `<main id="main">` the global nav's skip link goes to, around `main:`, between `beforeMain:` and `afterMain:`. A part writes its own classes, ids and ARIA, so a page cannot misspell one: the field's input is `id="email"`, its error line `id="email-error"`, wired by `aria-describedby`, and the field takes no `aria:` to undo it. A pill is a link or a button by its `action`, so `.link("/store", disabled: true)` does not compile; a nav with no link, or a field given a `name:` apart from its `id:`, does not either. Words a part requires (a label, an accessible name) are TypedHTML's `Words`: a literal, or `Words(text) ?? "…"` for text made at run time, which is `nil` when the text is blank. A mistake the compiler cannot see (blank words, an id that is not one token, a blank URL where a part draws a way to another page) never stops the server, but for a number field's range whose lower bound is above its upper (`.number(9...1)`), at which Swift itself stops it. After any other the page is still written, and `page.document.render().refusals` lists each refusal at the line where the part was written, for the server to log: a refusal's description (`"\(refusal)"`) holds no value it refused, which a row of data may have given (a name, an email), and `refusal.value` holds that value apart, for a log that keeps it elsewhere or not at all; `refusal.withValue` writes it in place, for a test. A site's test calls `page.document.check()`, which returns the same refusals and the page's own rules.
 
-### Serving the stylesheets, fonts and the confirm script
+### Serving the stylesheets, fonts and scripts
 
-The page links its set's stylesheet itself, at `SiteStylesheet.path` (or `ConsoleStylesheet.path`), which changes with the stylesheet. The site serves the files: each set's `servedFiles`, `CiderFonts`'s `Font.servedFiles`, the faces the stylesheets name, and, on a console that asks before a request, `ConsoleConfirmScript.servedFiles`, the script of its confirm dialog. A served file is the `path` to route and a `response` function. The function takes the request's `Accept-Encoding` header, or `nil` when the request has none, and gives everything to send: the headers, in order, and the body. A route sends them as they are.
+The page links its set's stylesheet itself, at `SiteStylesheet.path` (or `ConsoleStylesheet.path`), which changes with the stylesheet. The site serves the files: each set's `servedFiles`, `CiderFonts`'s `Font.servedFiles`, the faces the stylesheets name, and, on a console that asks before a request, `ConsoleConfirmScript.servedFiles`, the script of its confirm dialog, and, on one that plays a video, `ConsolePlayerScript.servedFiles`, the script of its `ConsolePlayer`, which the player itself loads; the server of the video answers a `Range` request, as a browser cannot move in the video without it. A served file is the `path` to route and a `response` function. The function takes the request's `Accept-Encoding` header, or `nil` when the request has none, and gives everything to send: the headers, in order, and the body. A route sends them as they are.
 
 ```swift
 import CiderConsole
@@ -72,7 +73,7 @@ import CiderSite
 
 let servedFiles =
   SiteStylesheet.servedFiles + ConsoleStylesheet.servedFiles + ConsoleConfirmScript.servedFiles
-  + Font.servedFiles
+  + ConsolePlayerScript.servedFiles + Font.servedFiles
 
 func response(path: String, acceptEncoding: String?) -> (
   headers: [(name: String, value: String)], body: [UInt8]
@@ -81,7 +82,7 @@ func response(path: String, acceptEncoding: String?) -> (
 }
 ```
 
-Call `response(path:acceptEncoding:)` from your server's handler, or register one route per file in a loop over `servedFiles`; leave out the set your site does not use. A stylesheet's or the script's response is gzip when the request accepts it and plain otherwise, cached for a year because its path carries a hash, and it always says `Vary: Accept-Encoding`. A font's response is cached for a day, because its path carries no hash.
+Call `response(path:acceptEncoding:)` from your server's handler, or register one route per file in a loop over `servedFiles`; leave out the set your site does not use. A stylesheet's or a script's response is gzip when the request accepts it and plain otherwise, cached for a year because its path carries a hash, and it always says `Vary: Accept-Encoding`. A font's response is cached for a day, because its path carries no hash.
 
 ### A console page
 

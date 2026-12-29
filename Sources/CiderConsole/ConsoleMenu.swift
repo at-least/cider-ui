@@ -82,17 +82,29 @@ public struct ConsoleMenu: FlowPart {
       line: UInt = #line
     ) {
       let site = CallSite(fileID: fileID, line: line)
+      self.init(
+        named: label.named("ConsoleMenu.Item label", at: site), action: action, checked: checked,
+        lang: lang?.named("ConsoleMenu.Item lang", at: site),
+        id: id?.named("ConsoleMenu.Item id", at: site), scriptData: scriptData, site: site)
+    }
+
+    /// An item whose values have their names already: a part's that writes a menu of its own names them for its own
+    /// parameters, which are what the page gave.
+    init(
+      named label: Words, action: Action, checked: Bool?, lang: LanguageTag?, id: ID? = nil,
+      scriptData: [ConsoleButton.ScriptData], site: CallSite
+    ) {
       var refused = scriptData.flatMap(\.refused)
       if case .link(let href) = action {
         self.href = site.linkTarget(href, named: "ConsoleMenu.Item link", refusing: &refused)
       } else {
         self.href = nil
       }
-      self.label = label.named("ConsoleMenu.Item label", at: site)
+      self.label = label
       self.action = action
       self.checked = checked
-      self.lang = lang?.named("ConsoleMenu.Item lang", at: site)
-      self.id = id?.named("ConsoleMenu.Item id", at: site)
+      self.lang = lang
+      self.id = id
       self.dataset = scriptData.compactMap(\.attribute)
       self.site = site
       self.refused = refused

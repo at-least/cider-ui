@@ -339,6 +339,10 @@ let refusals = [
         "the first ConsoleMenu.Item(label:action:), otherItems: the rest",
       "ConsoleMenu.Item.action":
         ".link(\"/path\"), .button(hx:), .command(.showModal, for: id) or .closed(because: \"why\")",
+      "ConsolePlayer.labels":
+        "ConsolePlayer.Labels(play:pause:scrubber:fullScreen:exitFullScreen:), what each control is called",
+      "ConsolePlayer.Captions.track":
+        "the first ConsolePlayer.Track(label:srclang:src:), otherTracks: the rest",
       "ConsoleStrip.group":
         "the first ConsoleStrip.Group(cell:), otherGroups: the rest",
       "ConsoleStrip.Group.cell":

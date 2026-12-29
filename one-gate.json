@@ -45,6 +45,7 @@
               "browser/look/look.spec.ts",
               "browser/page/page.spec.ts",
               "browser/pictures/pictures.spec.ts",
+              "browser/player/player.spec.ts",
               "browser/rules/outline.spec.ts",
               "browser/rules/rules.spec.ts",
               "browser/settings/settings.spec.ts",
@@ -220,8 +221,8 @@
           "step": "examples",
           "run": ["swift", "run", "--skip-build", "examples"],
           "tested-by": ["console", "site"],
-          "prints": ["/components/ and dist/console-confirm.js"],
-          "leaves-unchanged": ["components", "dist/console-confirm.js"],
+          "prints": ["/components/ and dist/console-confirm.js and dist/console-player.js"],
+          "leaves-unchanged": ["components", "dist/console-confirm.js", "dist/console-player.js"],
           "reads": [
             "Sources",
             "Plugins",

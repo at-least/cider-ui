@@ -91,8 +91,10 @@ async function shortOf7(browser: Browser, example: Example, planted = ""): Promi
   await page.context().close();
   return {
     found: found.filter(
-      ({ finding: { rule, colors } }) =>
-        rule !== "color-contrast-enhanced" || colors === undefined || !(hue(colors.fg) || hue(colors.bg)),
+      ({ finding: { rule, colors, undecided } }) =>
+        rule !== "color-contrast-enhanced" ||
+        // a ground axe cannot read, which color-contrast says of the same text
+        (undecided === undefined && (colors === undefined || !(hue(colors.fg) || hue(colors.bg)))),
     ),
     unread,
   };

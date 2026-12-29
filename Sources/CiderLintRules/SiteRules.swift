@@ -156,6 +156,7 @@ let partsOfPrefix: [String: [String]] = [
   "cui-console-play": ["ConsolePlayButton"],
   "cui-console-strip": ["ConsoleStrip"],
   "cui-console-canvas": ["ConsoleCanvas"],
+  "cui-console-player": ["ConsolePlayer"],
 ]
 
 let styleOfClass: [String: String] = Dictionary(

@@ -53,6 +53,14 @@ private let pageClass: [Class] = ["page-class"]
       #"<button type="button" class="cui-console-button cui-console-play-button cui-console-button-icon page-class" "#
   ),
   ConsoleClassCase(
+    testDescription: "a player",
+    node: ConsolePlayer(
+      id: "film", ariaLabel: "The boat", src: "/boat.mp4",
+      labels: ConsolePlayer.Labels(
+        play: "Play", pause: "Pause", scrubber: "Position", fullScreen: "Full screen",
+        exitFullScreen: "Exit full screen"), class: pageClass),
+    want: #"<div id="film" class="cui-console-player page-class" role="group""#),
+  ConsoleClassCase(
     testDescription: "a popover",
     node: ConsolePopover(id: "pause", children: [], class: pageClass),
     want: #"<div id="pause" class="cui-console-popover page-class" popover="auto"></div>"#),

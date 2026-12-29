@@ -436,6 +436,53 @@ private func owner(of axis: ConsoleChart.Axis) -> ConsoleChart {
   #expect(part.check().isEmpty, "\(part.check())")
 }
 
+private let playerLabels = ConsolePlayer.Labels(
+  play: "Play", pause: "Pause", scrubber: "Position", fullScreen: "Full screen",
+  exitFullScreen: "Exit full screen")
+
+/// Decision 138.
+@Test func aPlayerIsItsVideoItsControlsAndTheTagOfItsScript() throws {
+  let player = ConsolePlayer(
+    id: "film", title: "The boat", src: "/boat.mp4", poster: "/boat.jpg", labels: playerLabels)
+  let got = player.render().html
+  let path = try #require(ConsolePlayerScript.servedFiles.first?.path)
+  for want in [
+    #"<div id="film" class="cui-console-player" role="group" aria-labelledby="film-title"><video poster="/boat.jpg" preload="metadata" playsinline class="cui-console-player-video" tabindex="-1" src="/boat.mp4"></video>"#,
+    #"<p id="film-title" class="cui-console-player-title">The boat</p>"#,
+    #"<span class="cui-console-player-words cui-console-player-paused">Play</span><span class="cui-console-player-words cui-console-player-playing">Pause</span></button>"#,
+    #"type="range" value="0" class="cui-console-player-scrubber" aria-label="Position" aria-valuetext="0:00">"#,
+  ] {
+    #expect(got.contains(want), "wanted \(want) in: \(got)")
+  }
+  #expect(
+    got.hasSuffix(#"</div><script src="\#(path)" type="module"></script></div>"#), "got: \(got)")
+  #expect(!got.contains("popover"), "no captions, and so no menu of them, got: \(got)")
+  #expect(player.check().isEmpty, "\(player.check())")
+}
+
+@Test func aPlayersCaptionsAreTracksOfTheVideoAndItemsOfItsMenu() {
+  let player = ConsolePlayer(
+    id: "film", ariaLabel: "The boat", src: "/boat.mp4", labels: playerLabels,
+    captions: ConsolePlayer.Captions(
+      ariaLabel: "Captions", off: "Off",
+      track: ConsolePlayer.Track(label: "English", srclang: "en", src: "/en.vtt"),
+      otherTracks: [ConsolePlayer.Track(label: "Deutsch", srclang: "de", src: "/de.vtt")],
+      shown: 1))
+  let got = player.render().html
+  for want in [
+    #"<div id="film" class="cui-console-player" role="group" aria-label="The boat">"#,
+    #"<track label="English" src="/en.vtt" srclang="en"><track label="Deutsch" src="/de.vtt" srclang="de"></video>"#,
+    #"<button popovertarget="film-captions" type="button" class="cui-console-player-button" aria-label="Captions">"#,
+    #"<div id="film-captions" class="cui-console-popover" popover="auto">"#,
+    #"aria-pressed="false" data-player-track="">"#, #"aria-pressed="false" data-player-track="0">"#,
+    #"aria-pressed="true" data-player-track="1">"#,
+    #"<span class="cui-console-menu-label" lang="de">Deutsch</span>"#,
+  ] {
+    #expect(got.contains(want), "wanted \(want) in: \(got)")
+  }
+  #expect(player.check().isEmpty, "\(player.check())")
+}
+
 @Test func aMenusColumnIsAGroupNamedByItsTitle() {
   let menu = ConsoleMenu(
     id: "display",

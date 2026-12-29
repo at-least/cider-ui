@@ -123,6 +123,18 @@
     0px 16px 35px oklch(0.0% 0 0 / 0.04), 0px 0px 0px 0.5px oklch(0.0% 0 0 / 0.15),
     inset 0px 1px 1px -1px oklch(100.0% 0 0 / 0.24);
   --cui-console-shadow-switch-knob: 0px 2px 1px 0px oklch(57.5% 0.012 286 / 0.16);
+
+  /* over a video, whose colors are the same on light and dark */
+  --cui-console-video: #000;
+  --cui-console-on-video: #fff;
+  --cui-console-on-video-control: rgb(255 255 255 / 0.9);
+  --cui-console-video-track: rgb(255 255 255 / 0.3);
+  --cui-console-video-disc: rgb(0 0 0 / 0.48);
+  --cui-console-video-edge: rgb(0 0 0 / 0.7);
+  --cui-console-video-inner: rgb(0 0 0 / 0.55);
+  --cui-console-video-clear: rgb(0 0 0 / 0);
+  --cui-console-shadow-video-text: 0 0 2px rgb(0 0 0 / 0.9), 0 1px 6px rgb(0 0 0 / 0.8);
+  --cui-console-shadow-video-thumb: inset 0 0 0.5px 0 rgb(0 0 0 / 0.15), 1px 1px 1px 0 rgb(0 0 0 / 0.1);
 }
 
 /* apple.com/tw's (store-tw), a guess where others fit SF's

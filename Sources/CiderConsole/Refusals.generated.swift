@@ -1941,6 +1941,589 @@ extension ConsolePlayButton {
   }
 }
 
+extension ConsolePlayer {
+  @available(*, unavailable, message: "id takes an ID, not a String: pass along the ID the value was made as, or write \"\\(text)\" for a String known to be one token; an id made of a row's key is (\"row-\" as ID).extended(byKey: key)")
+  public init(
+    id: String,
+    title: Words,
+    src: URLValue,
+    poster: URLValue? = nil,
+    labels: Labels,
+    captions: Captions? = nil,
+    class: [Class] = [],
+    scriptData: [ConsoleButton.ScriptData] = [],
+    fileID: StaticString = #fileID,
+    line: UInt = #line
+  ) {
+    fatalError("unavailable")
+  }
+
+  @available(*, unavailable, message: "title takes Words, not a String: pass along the Words the text was made as, or write Words(text) ?? \"what shows when it is blank\"; where a blank is a fault of the data, guard let words = Words(text) else { throw … } before the page is made, with an error of your own that names the text")
+  public init(
+    id: ID,
+    title: String,
+    src: URLValue,
+    poster: URLValue? = nil,
+    labels: Labels,
+    captions: Captions? = nil,
+    class: [Class] = [],
+    scriptData: [ConsoleButton.ScriptData] = [],
+    fileID: StaticString = #fileID,
+    line: UInt = #line
+  ) {
+    fatalError("unavailable")
+  }
+
+  @available(*, unavailable, message: "src takes a URLValue, not a String: write URLValue(text) for a URL made at run time")
+  public init(
+    id: ID,
+    title: Words,
+    src: String,
+    poster: URLValue? = nil,
+    labels: Labels,
+    captions: Captions? = nil,
+    class: [Class] = [],
+    scriptData: [ConsoleButton.ScriptData] = [],
+    fileID: StaticString = #fileID,
+    line: UInt = #line
+  ) {
+    fatalError("unavailable")
+  }
+
+  @available(*, unavailable, message: "poster takes a URLValue, not a String: write URLValue(text) for a URL made at run time; for a String?, text.map { URLValue($0) }")
+  public init(
+    id: ID,
+    title: Words,
+    src: URLValue,
+    poster: String?,
+    labels: Labels,
+    captions: Captions? = nil,
+    class: [Class] = [],
+    scriptData: [ConsoleButton.ScriptData] = [],
+    fileID: StaticString = #fileID,
+    line: UInt = #line
+  ) {
+    fatalError("unavailable")
+  }
+
+  @available(*, unavailable, message: "each of these that is given a String or a Substring takes another type (of a Substring, write String(text) where text stands here, and of a Substring?, text.map { String($0) } where it stands after \"for a String?\"): id takes an ID, not a String: pass along the ID the value was made as, or write \"\\(text)\" for a String known to be one token; an id made of a row's key is (\"row-\" as ID).extended(byKey: key); title takes Words, not a String: pass along the Words the text was made as, or write Words(text) ?? \"what shows when it is blank\"; where a blank is a fault of the data, guard let words = Words(text) else { throw … } before the page is made, with an error of your own that names the text; src takes a URLValue, not a String: write URLValue(text) for a URL made at run time; poster takes a URLValue, not a String: write URLValue(text) for a URL made at run time; for a String?, text.map { URLValue($0) }")
+  @_disfavoredOverload
+  public init(
+    id: any StringProtocol,
+    title: any ConsoleTextInPlaceOfWords,
+    src: URLValue,
+    poster: URLValue? = nil,
+    labels: Labels,
+    captions: Captions? = nil,
+    class: [Class] = [],
+    scriptData: [ConsoleButton.ScriptData] = [],
+    fileID: StaticString = #fileID,
+    line: UInt = #line
+  ) {
+    fatalError("unavailable")
+  }
+
+  @available(*, unavailable, message: "each of these that is given a String or a Substring takes another type (of a Substring, write String(text) where text stands here, and of a Substring?, text.map { String($0) } where it stands after \"for a String?\"): id takes an ID, not a String: pass along the ID the value was made as, or write \"\\(text)\" for a String known to be one token; an id made of a row's key is (\"row-\" as ID).extended(byKey: key); title takes Words, not a String: pass along the Words the text was made as, or write Words(text) ?? \"what shows when it is blank\"; where a blank is a fault of the data, guard let words = Words(text) else { throw … } before the page is made, with an error of your own that names the text; src takes a URLValue, not a String: write URLValue(text) for a URL made at run time; poster takes a URLValue, not a String: write URLValue(text) for a URL made at run time; for a String?, text.map { URLValue($0) }")
+  @_disfavoredOverload
+  public init(
+    id: ID,
+    title: any ConsoleTextInPlaceOfWords,
+    src: any StringProtocol,
+    poster: URLValue? = nil,
+    labels: Labels,
+    captions: Captions? = nil,
+    class: [Class] = [],
+    scriptData: [ConsoleButton.ScriptData] = [],
+    fileID: StaticString = #fileID,
+    line: UInt = #line
+  ) {
+    fatalError("unavailable")
+  }
+
+  @available(*, unavailable, message: "each of these that is given a String or a Substring takes another type (of a Substring, write String(text) where text stands here, and of a Substring?, text.map { String($0) } where it stands after \"for a String?\"): id takes an ID, not a String: pass along the ID the value was made as, or write \"\\(text)\" for a String known to be one token; an id made of a row's key is (\"row-\" as ID).extended(byKey: key); title takes Words, not a String: pass along the Words the text was made as, or write Words(text) ?? \"what shows when it is blank\"; where a blank is a fault of the data, guard let words = Words(text) else { throw … } before the page is made, with an error of your own that names the text; src takes a URLValue, not a String: write URLValue(text) for a URL made at run time; poster takes a URLValue, not a String: write URLValue(text) for a URL made at run time; for a String?, text.map { URLValue($0) }")
+  @_disfavoredOverload
+  public init(
+    id: any StringProtocol,
+    title: any ConsoleTextInPlaceOfWords,
+    src: any StringProtocol,
+    poster: URLValue? = nil,
+    labels: Labels,
+    captions: Captions? = nil,
+    class: [Class] = [],
+    scriptData: [ConsoleButton.ScriptData] = [],
+    fileID: StaticString = #fileID,
+    line: UInt = #line
+  ) {
+    fatalError("unavailable")
+  }
+
+  @available(*, unavailable, message: "each of these that is given a String or a Substring takes another type (of a Substring, write String(text) where text stands here, and of a Substring?, text.map { String($0) } where it stands after \"for a String?\"): id takes an ID, not a String: pass along the ID the value was made as, or write \"\\(text)\" for a String known to be one token; an id made of a row's key is (\"row-\" as ID).extended(byKey: key); title takes Words, not a String: pass along the Words the text was made as, or write Words(text) ?? \"what shows when it is blank\"; where a blank is a fault of the data, guard let words = Words(text) else { throw … } before the page is made, with an error of your own that names the text; src takes a URLValue, not a String: write URLValue(text) for a URL made at run time; poster takes a URLValue, not a String: write URLValue(text) for a URL made at run time; for a String?, text.map { URLValue($0) }")
+  @_disfavoredOverload
+  public init(
+    id: ID,
+    title: any ConsoleTextInPlaceOfWords,
+    src: URLValue,
+    poster: (any StringProtocol)?,
+    labels: Labels,
+    captions: Captions? = nil,
+    class: [Class] = [],
+    scriptData: [ConsoleButton.ScriptData] = [],
+    fileID: StaticString = #fileID,
+    line: UInt = #line
+  ) {
+    fatalError("unavailable")
+  }
+
+  @available(*, unavailable, message: "each of these that is given a String or a Substring takes another type (of a Substring, write String(text) where text stands here, and of a Substring?, text.map { String($0) } where it stands after \"for a String?\"): id takes an ID, not a String: pass along the ID the value was made as, or write \"\\(text)\" for a String known to be one token; an id made of a row's key is (\"row-\" as ID).extended(byKey: key); title takes Words, not a String: pass along the Words the text was made as, or write Words(text) ?? \"what shows when it is blank\"; where a blank is a fault of the data, guard let words = Words(text) else { throw … } before the page is made, with an error of your own that names the text; src takes a URLValue, not a String: write URLValue(text) for a URL made at run time; poster takes a URLValue, not a String: write URLValue(text) for a URL made at run time; for a String?, text.map { URLValue($0) }")
+  @_disfavoredOverload
+  public init(
+    id: any StringProtocol,
+    title: any ConsoleTextInPlaceOfWords,
+    src: URLValue,
+    poster: (any StringProtocol)?,
+    labels: Labels,
+    captions: Captions? = nil,
+    class: [Class] = [],
+    scriptData: [ConsoleButton.ScriptData] = [],
+    fileID: StaticString = #fileID,
+    line: UInt = #line
+  ) {
+    fatalError("unavailable")
+  }
+
+  @available(*, unavailable, message: "each of these that is given a String or a Substring takes another type (of a Substring, write String(text) where text stands here, and of a Substring?, text.map { String($0) } where it stands after \"for a String?\"): id takes an ID, not a String: pass along the ID the value was made as, or write \"\\(text)\" for a String known to be one token; an id made of a row's key is (\"row-\" as ID).extended(byKey: key); title takes Words, not a String: pass along the Words the text was made as, or write Words(text) ?? \"what shows when it is blank\"; where a blank is a fault of the data, guard let words = Words(text) else { throw … } before the page is made, with an error of your own that names the text; src takes a URLValue, not a String: write URLValue(text) for a URL made at run time; poster takes a URLValue, not a String: write URLValue(text) for a URL made at run time; for a String?, text.map { URLValue($0) }")
+  @_disfavoredOverload
+  public init(
+    id: ID,
+    title: any ConsoleTextInPlaceOfWords,
+    src: any StringProtocol,
+    poster: (any StringProtocol)?,
+    labels: Labels,
+    captions: Captions? = nil,
+    class: [Class] = [],
+    scriptData: [ConsoleButton.ScriptData] = [],
+    fileID: StaticString = #fileID,
+    line: UInt = #line
+  ) {
+    fatalError("unavailable")
+  }
+
+  @available(*, unavailable, message: "each of these that is given a String or a Substring takes another type (of a Substring, write String(text) where text stands here, and of a Substring?, text.map { String($0) } where it stands after \"for a String?\"): id takes an ID, not a String: pass along the ID the value was made as, or write \"\\(text)\" for a String known to be one token; an id made of a row's key is (\"row-\" as ID).extended(byKey: key); title takes Words, not a String: pass along the Words the text was made as, or write Words(text) ?? \"what shows when it is blank\"; where a blank is a fault of the data, guard let words = Words(text) else { throw … } before the page is made, with an error of your own that names the text; src takes a URLValue, not a String: write URLValue(text) for a URL made at run time; poster takes a URLValue, not a String: write URLValue(text) for a URL made at run time; for a String?, text.map { URLValue($0) }")
+  @_disfavoredOverload
+  public init(
+    id: any StringProtocol,
+    title: any ConsoleTextInPlaceOfWords,
+    src: any StringProtocol,
+    poster: (any StringProtocol)?,
+    labels: Labels,
+    captions: Captions? = nil,
+    class: [Class] = [],
+    scriptData: [ConsoleButton.ScriptData] = [],
+    fileID: StaticString = #fileID,
+    line: UInt = #line
+  ) {
+    fatalError("unavailable")
+  }
+
+  @available(*, unavailable, message: "ConsolePlayer requires labels: ConsolePlayer.Labels(play:pause:scrubber:fullScreen:exitFullScreen:), what each control is called")
+  public init(
+    id: ID,
+    title: Words,
+    src: URLValue,
+    poster: URLValue? = nil,
+    captions: Captions? = nil,
+    class: [Class] = [],
+    scriptData: [ConsoleButton.ScriptData] = [],
+    fileID: StaticString = #fileID,
+    line: UInt = #line
+  ) {
+    fatalError("unavailable")
+  }
+}
+
+extension ConsolePlayer {
+  @available(*, unavailable, message: "id takes an ID, not a String: pass along the ID the value was made as, or write \"\\(text)\" for a String known to be one token; an id made of a row's key is (\"row-\" as ID).extended(byKey: key)")
+  public init(
+    id: String,
+    ariaLabel: Words,
+    src: URLValue,
+    poster: URLValue? = nil,
+    labels: Labels,
+    captions: Captions? = nil,
+    class: [Class] = [],
+    scriptData: [ConsoleButton.ScriptData] = [],
+    fileID: StaticString = #fileID,
+    line: UInt = #line
+  ) {
+    fatalError("unavailable")
+  }
+
+  @available(*, unavailable, message: "ariaLabel takes Words, not a String: pass along the Words the text was made as, or write Words(text) ?? \"what shows when it is blank\"; where a blank is a fault of the data, guard let words = Words(text) else { throw … } before the page is made, with an error of your own that names the text")
+  public init(
+    id: ID,
+    ariaLabel: String,
+    src: URLValue,
+    poster: URLValue? = nil,
+    labels: Labels,
+    captions: Captions? = nil,
+    class: [Class] = [],
+    scriptData: [ConsoleButton.ScriptData] = [],
+    fileID: StaticString = #fileID,
+    line: UInt = #line
+  ) {
+    fatalError("unavailable")
+  }
+
+  @available(*, unavailable, message: "src takes a URLValue, not a String: write URLValue(text) for a URL made at run time")
+  public init(
+    id: ID,
+    ariaLabel: Words,
+    src: String,
+    poster: URLValue? = nil,
+    labels: Labels,
+    captions: Captions? = nil,
+    class: [Class] = [],
+    scriptData: [ConsoleButton.ScriptData] = [],
+    fileID: StaticString = #fileID,
+    line: UInt = #line
+  ) {
+    fatalError("unavailable")
+  }
+
+  @available(*, unavailable, message: "poster takes a URLValue, not a String: write URLValue(text) for a URL made at run time; for a String?, text.map { URLValue($0) }")
+  public init(
+    id: ID,
+    ariaLabel: Words,
+    src: URLValue,
+    poster: String?,
+    labels: Labels,
+    captions: Captions? = nil,
+    class: [Class] = [],
+    scriptData: [ConsoleButton.ScriptData] = [],
+    fileID: StaticString = #fileID,
+    line: UInt = #line
+  ) {
+    fatalError("unavailable")
+  }
+
+  @available(*, unavailable, message: "each of these that is given a String or a Substring takes another type (of a Substring, write String(text) where text stands here, and of a Substring?, text.map { String($0) } where it stands after \"for a String?\"): id takes an ID, not a String: pass along the ID the value was made as, or write \"\\(text)\" for a String known to be one token; an id made of a row's key is (\"row-\" as ID).extended(byKey: key); ariaLabel takes Words, not a String: pass along the Words the text was made as, or write Words(text) ?? \"what shows when it is blank\"; where a blank is a fault of the data, guard let words = Words(text) else { throw … } before the page is made, with an error of your own that names the text; src takes a URLValue, not a String: write URLValue(text) for a URL made at run time; poster takes a URLValue, not a String: write URLValue(text) for a URL made at run time; for a String?, text.map { URLValue($0) }")
+  @_disfavoredOverload
+  public init(
+    id: any StringProtocol,
+    ariaLabel: any ConsoleTextInPlaceOfWords,
+    src: URLValue,
+    poster: URLValue? = nil,
+    labels: Labels,
+    captions: Captions? = nil,
+    class: [Class] = [],
+    scriptData: [ConsoleButton.ScriptData] = [],
+    fileID: StaticString = #fileID,
+    line: UInt = #line
+  ) {
+    fatalError("unavailable")
+  }
+
+  @available(*, unavailable, message: "each of these that is given a String or a Substring takes another type (of a Substring, write String(text) where text stands here, and of a Substring?, text.map { String($0) } where it stands after \"for a String?\"): id takes an ID, not a String: pass along the ID the value was made as, or write \"\\(text)\" for a String known to be one token; an id made of a row's key is (\"row-\" as ID).extended(byKey: key); ariaLabel takes Words, not a String: pass along the Words the text was made as, or write Words(text) ?? \"what shows when it is blank\"; where a blank is a fault of the data, guard let words = Words(text) else { throw … } before the page is made, with an error of your own that names the text; src takes a URLValue, not a String: write URLValue(text) for a URL made at run time; poster takes a URLValue, not a String: write URLValue(text) for a URL made at run time; for a String?, text.map { URLValue($0) }")
+  @_disfavoredOverload
+  public init(
+    id: ID,
+    ariaLabel: any ConsoleTextInPlaceOfWords,
+    src: any StringProtocol,
+    poster: URLValue? = nil,
+    labels: Labels,
+    captions: Captions? = nil,
+    class: [Class] = [],
+    scriptData: [ConsoleButton.ScriptData] = [],
+    fileID: StaticString = #fileID,
+    line: UInt = #line
+  ) {
+    fatalError("unavailable")
+  }
+
+  @available(*, unavailable, message: "each of these that is given a String or a Substring takes another type (of a Substring, write String(text) where text stands here, and of a Substring?, text.map { String($0) } where it stands after \"for a String?\"): id takes an ID, not a String: pass along the ID the value was made as, or write \"\\(text)\" for a String known to be one token; an id made of a row's key is (\"row-\" as ID).extended(byKey: key); ariaLabel takes Words, not a String: pass along the Words the text was made as, or write Words(text) ?? \"what shows when it is blank\"; where a blank is a fault of the data, guard let words = Words(text) else { throw … } before the page is made, with an error of your own that names the text; src takes a URLValue, not a String: write URLValue(text) for a URL made at run time; poster takes a URLValue, not a String: write URLValue(text) for a URL made at run time; for a String?, text.map { URLValue($0) }")
+  @_disfavoredOverload
+  public init(
+    id: any StringProtocol,
+    ariaLabel: any ConsoleTextInPlaceOfWords,
+    src: any StringProtocol,
+    poster: URLValue? = nil,
+    labels: Labels,
+    captions: Captions? = nil,
+    class: [Class] = [],
+    scriptData: [ConsoleButton.ScriptData] = [],
+    fileID: StaticString = #fileID,
+    line: UInt = #line
+  ) {
+    fatalError("unavailable")
+  }
+
+  @available(*, unavailable, message: "each of these that is given a String or a Substring takes another type (of a Substring, write String(text) where text stands here, and of a Substring?, text.map { String($0) } where it stands after \"for a String?\"): id takes an ID, not a String: pass along the ID the value was made as, or write \"\\(text)\" for a String known to be one token; an id made of a row's key is (\"row-\" as ID).extended(byKey: key); ariaLabel takes Words, not a String: pass along the Words the text was made as, or write Words(text) ?? \"what shows when it is blank\"; where a blank is a fault of the data, guard let words = Words(text) else { throw … } before the page is made, with an error of your own that names the text; src takes a URLValue, not a String: write URLValue(text) for a URL made at run time; poster takes a URLValue, not a String: write URLValue(text) for a URL made at run time; for a String?, text.map { URLValue($0) }")
+  @_disfavoredOverload
+  public init(
+    id: ID,
+    ariaLabel: any ConsoleTextInPlaceOfWords,
+    src: URLValue,
+    poster: (any StringProtocol)?,
+    labels: Labels,
+    captions: Captions? = nil,
+    class: [Class] = [],
+    scriptData: [ConsoleButton.ScriptData] = [],
+    fileID: StaticString = #fileID,
+    line: UInt = #line
+  ) {
+    fatalError("unavailable")
+  }
+
+  @available(*, unavailable, message: "each of these that is given a String or a Substring takes another type (of a Substring, write String(text) where text stands here, and of a Substring?, text.map { String($0) } where it stands after \"for a String?\"): id takes an ID, not a String: pass along the ID the value was made as, or write \"\\(text)\" for a String known to be one token; an id made of a row's key is (\"row-\" as ID).extended(byKey: key); ariaLabel takes Words, not a String: pass along the Words the text was made as, or write Words(text) ?? \"what shows when it is blank\"; where a blank is a fault of the data, guard let words = Words(text) else { throw … } before the page is made, with an error of your own that names the text; src takes a URLValue, not a String: write URLValue(text) for a URL made at run time; poster takes a URLValue, not a String: write URLValue(text) for a URL made at run time; for a String?, text.map { URLValue($0) }")
+  @_disfavoredOverload
+  public init(
+    id: any StringProtocol,
+    ariaLabel: any ConsoleTextInPlaceOfWords,
+    src: URLValue,
+    poster: (any StringProtocol)?,
+    labels: Labels,
+    captions: Captions? = nil,
+    class: [Class] = [],
+    scriptData: [ConsoleButton.ScriptData] = [],
+    fileID: StaticString = #fileID,
+    line: UInt = #line
+  ) {
+    fatalError("unavailable")
+  }
+
+  @available(*, unavailable, message: "each of these that is given a String or a Substring takes another type (of a Substring, write String(text) where text stands here, and of a Substring?, text.map { String($0) } where it stands after \"for a String?\"): id takes an ID, not a String: pass along the ID the value was made as, or write \"\\(text)\" for a String known to be one token; an id made of a row's key is (\"row-\" as ID).extended(byKey: key); ariaLabel takes Words, not a String: pass along the Words the text was made as, or write Words(text) ?? \"what shows when it is blank\"; where a blank is a fault of the data, guard let words = Words(text) else { throw … } before the page is made, with an error of your own that names the text; src takes a URLValue, not a String: write URLValue(text) for a URL made at run time; poster takes a URLValue, not a String: write URLValue(text) for a URL made at run time; for a String?, text.map { URLValue($0) }")
+  @_disfavoredOverload
+  public init(
+    id: ID,
+    ariaLabel: any ConsoleTextInPlaceOfWords,
+    src: any StringProtocol,
+    poster: (any StringProtocol)?,
+    labels: Labels,
+    captions: Captions? = nil,
+    class: [Class] = [],
+    scriptData: [ConsoleButton.ScriptData] = [],
+    fileID: StaticString = #fileID,
+    line: UInt = #line
+  ) {
+    fatalError("unavailable")
+  }
+
+  @available(*, unavailable, message: "each of these that is given a String or a Substring takes another type (of a Substring, write String(text) where text stands here, and of a Substring?, text.map { String($0) } where it stands after \"for a String?\"): id takes an ID, not a String: pass along the ID the value was made as, or write \"\\(text)\" for a String known to be one token; an id made of a row's key is (\"row-\" as ID).extended(byKey: key); ariaLabel takes Words, not a String: pass along the Words the text was made as, or write Words(text) ?? \"what shows when it is blank\"; where a blank is a fault of the data, guard let words = Words(text) else { throw … } before the page is made, with an error of your own that names the text; src takes a URLValue, not a String: write URLValue(text) for a URL made at run time; poster takes a URLValue, not a String: write URLValue(text) for a URL made at run time; for a String?, text.map { URLValue($0) }")
+  @_disfavoredOverload
+  public init(
+    id: any StringProtocol,
+    ariaLabel: any ConsoleTextInPlaceOfWords,
+    src: any StringProtocol,
+    poster: (any StringProtocol)?,
+    labels: Labels,
+    captions: Captions? = nil,
+    class: [Class] = [],
+    scriptData: [ConsoleButton.ScriptData] = [],
+    fileID: StaticString = #fileID,
+    line: UInt = #line
+  ) {
+    fatalError("unavailable")
+  }
+
+  @available(*, unavailable, message: "ConsolePlayer requires labels: ConsolePlayer.Labels(play:pause:scrubber:fullScreen:exitFullScreen:), what each control is called")
+  public init(
+    id: ID,
+    ariaLabel: Words,
+    src: URLValue,
+    poster: URLValue? = nil,
+    captions: Captions? = nil,
+    class: [Class] = [],
+    scriptData: [ConsoleButton.ScriptData] = [],
+    fileID: StaticString = #fileID,
+    line: UInt = #line
+  ) {
+    fatalError("unavailable")
+  }
+}
+
+extension ConsolePlayer.Labels {
+  @available(*, unavailable, message: "play takes Words, not a String: pass along the Words the text was made as, or write Words(text) ?? \"what shows when it is blank\"; where a blank is a fault of the data, guard let words = Words(text) else { throw … } before the page is made, with an error of your own that names the text")
+  public init(
+    play: String,
+    pause: Words,
+    scrubber: Words,
+    fullScreen: Words,
+    exitFullScreen: Words,
+    fileID: StaticString = #fileID,
+    line: UInt = #line
+  ) {
+    fatalError("unavailable")
+  }
+
+  @available(*, unavailable, message: "pause takes Words, not a String: pass along the Words the text was made as, or write Words(text) ?? \"what shows when it is blank\"; where a blank is a fault of the data, guard let words = Words(text) else { throw … } before the page is made, with an error of your own that names the text")
+  public init(
+    play: Words,
+    pause: String,
+    scrubber: Words,
+    fullScreen: Words,
+    exitFullScreen: Words,
+    fileID: StaticString = #fileID,
+    line: UInt = #line
+  ) {
+    fatalError("unavailable")
+  }
+
+  @available(*, unavailable, message: "scrubber takes Words, not a String: pass along the Words the text was made as, or write Words(text) ?? \"what shows when it is blank\"; where a blank is a fault of the data, guard let words = Words(text) else { throw … } before the page is made, with an error of your own that names the text")
+  public init(
+    play: Words,
+    pause: Words,
+    scrubber: String,
+    fullScreen: Words,
+    exitFullScreen: Words,
+    fileID: StaticString = #fileID,
+    line: UInt = #line
+  ) {
+    fatalError("unavailable")
+  }
+
+  @available(*, unavailable, message: "fullScreen takes Words, not a String: pass along the Words the text was made as, or write Words(text) ?? \"what shows when it is blank\"; where a blank is a fault of the data, guard let words = Words(text) else { throw … } before the page is made, with an error of your own that names the text")
+  public init(
+    play: Words,
+    pause: Words,
+    scrubber: Words,
+    fullScreen: String,
+    exitFullScreen: Words,
+    fileID: StaticString = #fileID,
+    line: UInt = #line
+  ) {
+    fatalError("unavailable")
+  }
+
+  @available(*, unavailable, message: "exitFullScreen takes Words, not a String: pass along the Words the text was made as, or write Words(text) ?? \"what shows when it is blank\"; where a blank is a fault of the data, guard let words = Words(text) else { throw … } before the page is made, with an error of your own that names the text")
+  public init(
+    play: Words,
+    pause: Words,
+    scrubber: Words,
+    fullScreen: Words,
+    exitFullScreen: String,
+    fileID: StaticString = #fileID,
+    line: UInt = #line
+  ) {
+    fatalError("unavailable")
+  }
+
+  @available(*, unavailable, message: "each of these that is given a String or a Substring takes another type (of a Substring, write String(text) where text stands here): each of play, pause, scrubber, fullScreen, exitFullScreen takes Words, not a String: pass along the Words the text was made as, or write Words(text) ?? \"what shows when it is blank\"; where a blank is a fault of the data, guard let words = Words(text) else { throw … } before the page is made, with an error of your own that names the text")
+  @_disfavoredOverload
+  public init(
+    play: any ConsoleTextInPlaceOfWords,
+    pause: any ConsoleTextInPlaceOfWords,
+    scrubber: any ConsoleTextInPlaceOfWords,
+    fullScreen: any ConsoleTextInPlaceOfWords,
+    exitFullScreen: any ConsoleTextInPlaceOfWords,
+    fileID: StaticString = #fileID,
+    line: UInt = #line
+  ) {
+    fatalError("unavailable")
+  }
+}
+
+extension ConsolePlayer.Captions {
+  @available(*, unavailable, message: "ariaLabel takes Words, not a String: pass along the Words the text was made as, or write Words(text) ?? \"what shows when it is blank\"; where a blank is a fault of the data, guard let words = Words(text) else { throw … } before the page is made, with an error of your own that names the text")
+  public init(
+    ariaLabel: String,
+    off: Words,
+    track: ConsolePlayer.Track,
+    otherTracks: [ConsolePlayer.Track] = [],
+    shown: Int? = nil,
+    fileID: StaticString = #fileID,
+    line: UInt = #line
+  ) {
+    fatalError("unavailable")
+  }
+
+  @available(*, unavailable, message: "off takes Words, not a String: pass along the Words the text was made as, or write Words(text) ?? \"what shows when it is blank\"; where a blank is a fault of the data, guard let words = Words(text) else { throw … } before the page is made, with an error of your own that names the text")
+  public init(
+    ariaLabel: Words,
+    off: String,
+    track: ConsolePlayer.Track,
+    otherTracks: [ConsolePlayer.Track] = [],
+    shown: Int? = nil,
+    fileID: StaticString = #fileID,
+    line: UInt = #line
+  ) {
+    fatalError("unavailable")
+  }
+
+  @available(*, unavailable, message: "each of these that is given a String or a Substring takes another type (of a Substring, write String(text) where text stands here): each of ariaLabel, off takes Words, not a String: pass along the Words the text was made as, or write Words(text) ?? \"what shows when it is blank\"; where a blank is a fault of the data, guard let words = Words(text) else { throw … } before the page is made, with an error of your own that names the text")
+  @_disfavoredOverload
+  public init(
+    ariaLabel: any ConsoleTextInPlaceOfWords,
+    off: any ConsoleTextInPlaceOfWords,
+    track: ConsolePlayer.Track,
+    otherTracks: [ConsolePlayer.Track] = [],
+    shown: Int? = nil,
+    fileID: StaticString = #fileID,
+    line: UInt = #line
+  ) {
+    fatalError("unavailable")
+  }
+
+  @available(*, unavailable, message: "ConsolePlayer.Captions takes track: the first and otherTracks: the rest, so it has one at least")
+  public init(
+    ariaLabel: Words,
+    off: Words,
+    tracks: [ConsolePlayer.Track],
+    shown: Int? = nil,
+    fileID: StaticString = #fileID,
+    line: UInt = #line
+  ) {
+    fatalError("unavailable")
+  }
+
+  @available(*, unavailable, message: "ConsolePlayer.Captions requires track: the first ConsolePlayer.Track(label:srclang:src:), otherTracks: the rest")
+  public init(
+    ariaLabel: Words,
+    off: Words,
+    otherTracks: [ConsolePlayer.Track] = [],
+    shown: Int? = nil,
+    fileID: StaticString = #fileID,
+    line: UInt = #line
+  ) {
+    fatalError("unavailable")
+  }
+}
+
+extension ConsolePlayer.Track {
+  @available(*, unavailable, message: "label takes Words, not a String: pass along the Words the text was made as, or write Words(text) ?? \"what shows when it is blank\"; where a blank is a fault of the data, guard let words = Words(text) else { throw … } before the page is made, with an error of your own that names the text")
+  public init(
+    label: String,
+    srclang: String,
+    src: URLValue,
+    fileID: StaticString = #fileID,
+    line: UInt = #line
+  ) {
+    fatalError("unavailable")
+  }
+
+  @available(*, unavailable, message: "src takes a URLValue, not a String: write URLValue(text) for a URL made at run time")
+  public init(
+    label: Words,
+    srclang: String,
+    src: String,
+    fileID: StaticString = #fileID,
+    line: UInt = #line
+  ) {
+    fatalError("unavailable")
+  }
+
+  @available(*, unavailable, message: "each of these that is given a String or a Substring takes another type (of a Substring, write String(text) where text stands here): label takes Words, not a String: pass along the Words the text was made as, or write Words(text) ?? \"what shows when it is blank\"; where a blank is a fault of the data, guard let words = Words(text) else { throw … } before the page is made, with an error of your own that names the text; src takes a URLValue, not a String: write URLValue(text) for a URL made at run time")
+  @_disfavoredOverload
+  public init(
+    label: any ConsoleTextInPlaceOfWords,
+    srclang: String,
+    src: any StringProtocol,
+    fileID: StaticString = #fileID,
+    line: UInt = #line
+  ) {
+    fatalError("unavailable")
+  }
+}
+
 extension ConsolePopover {
   @available(*, unavailable, message: "id takes an ID, not a String: pass along the ID the value was made as, or write \"\\(text)\" for a String known to be one token; an id made of a row's key is (\"row-\" as ID).extended(byKey: key)")
   public init(

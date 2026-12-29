@@ -39,7 +39,7 @@
     .cui-console-popover {
       inset: auto;
       margin: 8px 16px;
-      position-area: bottom;
+      position-area: var(--cui-console-popover-area, bottom);
       position-try-fallbacks: flip-block;
     }
   }

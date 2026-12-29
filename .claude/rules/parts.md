@@ -18,7 +18,7 @@ that writes it (`PillButton`: `pill-button`, `cui-pill-button`, `pill-button.loo
   (rule 7); what is inside sits behind `:where()` (rule 4); hover inside
   `@media (hover: hover)` (rule 5).
 - `examples/<id>.html` — the **one copy** of the markup, written by `swift run examples` from the
-  fixtures in `Sources/examples` (decision 78; and the confirm dialog's script, decision 135); never edited by hand.
+  fixtures in `Sources/examples` (decision 78; and the scripts of the confirm dialog, decision 135, and of the player, decision 138); never edited by hand.
 - `<name>.look.ts` — `export const table = look(import.meta.dirname, [...])`: the cases, each check's wants a `record` (apple.com's, `reference/apple.com/records/`, or a
   live TypeScript probe's, `reference/<probe>/records.ts`), an `asc` (App Store Connect's,
   `reference/asc/records/`), a `tb` (its toolkit's tokens, `reference/asc/records/tokens.ts`) or a `kit`
@@ -37,7 +37,8 @@ that writes it (`PillButton`: `pill-button`, `cui-pill-button`, `pill-button.loo
    A failure's table names the stylesheet to mend, or the want's source when the look moved on
    purpose. A change to the confirm contract (`ConsoleConfirm`, `ConsoleConfirmDialog`, the
    dialog's or the button's names the script reads, decision 135) also runs
-   `npm run pw -- browser/confirm --project=chromium`, the script under htmx.
+   `npm run pw -- browser/confirm --project=chromium`, the script under htmx; one to `ConsolePlayer`'s markup or script runs
+   `npm run pw -- browser/player --project=chromium`.
 5. A new or changed example has no value yet: its look table's is written in it, with its reason
    or its record; its pictures are compared at integration by `npm run pictures` (AGENTS.md).
 6. `one-gate test`, then one commit for the step (rule 14).

@@ -26,6 +26,16 @@ interface Undecidable extends LetOff {
 
 const fieldUnderItsLabel = "the field is empty and its label, which axe judges, lies over its middle";
 
+const overThePicture =
+  "white over the darkened edge of a picture, a gradient of a pseudo-element, which axe reads no color of; it is black at 55 to 70% where the text stands (console-player.look.ts), on which white is 4.7:1 over a white picture";
+const playerText = (example: string, target: string): Undecidable => ({
+  example: `console-player/${example}`,
+  rule: "color-contrast",
+  target,
+  undecided: "pseudoContent",
+  reason: overThePicture,
+});
+
 export const undecidable: LetOffList<Undecidable> = {
   place: "browser/harness/undecided.ts's undecidable",
   said: ({ rule, undecided, target }) => `${rule} (undecided: ${undecided}) ${target}`,
@@ -44,6 +54,10 @@ export const undecidable: LetOffList<Undecidable> = {
       undecided: "emptyValue",
       reason: fieldUnderItsLabel,
     },
+    ...["player", "playing"].map((example) => playerText(example, "#film-title")),
+    ...["player", "playing", "untitled"].flatMap((example) =>
+      ["elapsed", "remaining"].map((part) => playerText(example, `span[data-player-part="${part}"]`)),
+    ),
   ],
 };
 

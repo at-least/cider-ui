@@ -21,7 +21,8 @@ function throughGround({ field }: { field: string }): string[] {
         /, ([\d.]+)\)$/.exec(cs.backgroundColor)?.[1] ?? /\/ ([\d.]+)\)$/.exec(cs.backgroundColor)?.[1] ?? 1,
       );
       return [
-        ...(cs.backdropFilter !== "none" ? [`${name} blurs`] : []),
+        // a <track> is never drawn, and its style reads empty
+        ...(cs.backdropFilter !== "none" && cs.backdropFilter !== "" ? [`${name} blurs`] : []),
         ...(alpha > tint &&
         alpha < 1 &&
         e.getBoundingClientRect().height >= mark &&

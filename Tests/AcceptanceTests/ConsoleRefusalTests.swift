@@ -1313,6 +1313,26 @@ func aSwitchOfABlankLabelIsRefusedNamingAriaLabel(label: Words) {
   #expect(got.html.hasSuffix("</span></label>"), "got: \(got.html)")
 }
 
+@Test(arguments: [-1, 1])
+func aPlayersCaptionsShownAtNoTrackAreRefusedSayingWhichThereAre(shown: Int) {
+  let line = #line + 1
+  let captions = ConsolePlayer.Captions(
+    ariaLabel: "Captions", off: "Off",
+    track: ConsolePlayer.Track(label: "English", srclang: "en", src: "/en.vtt"), shown: shown)
+  let player = ConsolePlayer(
+    id: "film", ariaLabel: "The boat", src: "/boat.mp4",
+    labels: ConsolePlayer.Labels(
+      play: "Play", pause: "Pause", scrubber: "Position", fullScreen: "Full screen",
+      exitFullScreen: "Exit full screen"), captions: captions)
+  let got = written(player)
+  let rule =
+    "ConsolePlayer.Captions shown \(shown): no track is at that place; the first of the 1 is 0, and nil shows none"
+  for refusals in [got.checked, got.rendered] {
+    #expect(refusals.count == 1, "\(refusals)")
+    #expect(refusals.first?.isAt(#fileID, line, rule: rule) == true, "\(refusals)")
+  }
+}
+
 @Test func twoCellsOfAStripWithOneHrefAreRefusedInWhicheverGroupTheyStand() {
   let line = #line + 1
   let strip = ConsoleStrip(
