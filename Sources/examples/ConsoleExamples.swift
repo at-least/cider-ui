@@ -806,6 +806,50 @@ let consoleExamples: [Example] = [
         ])
     ]
   },
+  Example(console: "menu", id: "actions") {
+    [
+      Div(
+        class: ["flex", "justify-center"],
+        children: [
+          ConsoleButton(label: "Actions", action: .command(.togglePopover, for: "actions")),
+          ConsoleMenu(
+            id: "actions",
+            column: ConsoleMenu.Column(
+              item: ConsoleMenu.Item(label: "View Runs", action: .link("#runs")),
+              otherItems: [
+                ConsoleMenu.Item(
+                  label: "Run Now", action: .button(hx: Hx(request: .post("#run")))),
+                ConsoleMenu.Item(
+                  label: "Delete", action: .closed(because: "A run is under way until 12:40.")),
+              ])),
+        ])
+    ]
+  },
+  Example(console: "menu", id: "choices") {
+    [
+      Div(
+        class: ["flex", "justify-center"],
+        children: [
+          ConsoleButton(label: "Display", action: .command(.togglePopover, for: "display")),
+          ConsoleMenu(
+            id: "display",
+            column: ConsoleMenu.Column(
+              title: "Order",
+              item: ConsoleMenu.Item(label: "Newest", action: .link("#newest"), checked: true),
+              otherItems: [
+                ConsoleMenu.Item(label: "Oldest", action: .link("#oldest"), checked: false)
+              ]),
+            otherColumns: [
+              ConsoleMenu.Column(
+                title: "Density",
+                item: ConsoleMenu.Item(label: "Regular", action: .button(), checked: false),
+                otherItems: [
+                  ConsoleMenu.Item(label: "Compact", action: .button(), checked: true)
+                ])
+            ]),
+        ])
+    ]
+  },
   Example(console: "popover", id: "popover") {
     [Div(class: ["flex", "justify-center"], children: pausePopover())]
   },

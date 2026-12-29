@@ -12,6 +12,10 @@ private func field(error: Words? = nil, name: FormName? = nil) -> ConsoleField {
   ConsoleField(label: "Title", error: error, id: "title", control: .input(), name: name)
 }
 
+private func menu(_ item: ConsoleMenu.Item) -> ConsoleMenu {
+  ConsoleMenu(id: "voices", column: ConsoleMenu.Column(item: item))
+}
+
 private func parts(of text: String?) -> [any Flow] {
   [
     ConsoleField(
@@ -19,6 +23,7 @@ private func parts(of text: String?) -> [any Flow] {
     ConsoleField(label: "Title", id: "title", control: .input(), name: text.map { "\($0)" }),
     ConsoleButton(label: "Save", action: .submit(), id: text.map { "\($0)" }),
     GlobalFooter(copyright: "Copyright", href: text.map { URLValue($0) }),
+    menu(ConsoleMenu.Item(label: "Deutsch", action: .button(), lang: text.map { "\($0)" })),
     TextField(
       id: "email", label: "Email",
       autocomplete: text.flatMap { AutofillField(rawValue: $0) }.map { .field($0) }),
@@ -36,6 +41,9 @@ private func parts(of text: Substring?) -> [any Flow] {
     ConsoleButton(
       label: "Save", action: .submit(), id: text.map { String($0) }.map { "\($0)" }),
     GlobalFooter(copyright: "Copyright", href: text.map { String($0) }.map { URLValue($0) }),
+    menu(
+      ConsoleMenu.Item(
+        label: "Deutsch", action: .button(), lang: text.map { String($0) }.map { "\($0)" })),
   ]
 }
 
@@ -43,12 +51,15 @@ private let withTheText: [any Flow] = [
   field(error: "email"), field(name: "email"),
   ConsoleButton(label: "Save", action: .submit(), id: "email"),
   GlobalFooter(copyright: "Copyright", href: "email"),
+  menu(ConsoleMenu.Item(label: "Deutsch", action: .button(), lang: "email")),
   TextField(id: "email", label: "Email", autocomplete: .field(.email)),
 ]
 
 private let withNone: [any Flow] = [
   field(), field(), ConsoleButton(label: "Save", action: .submit()),
-  GlobalFooter(copyright: "Copyright", href: nil), TextField(id: "email", label: "Email"),
+  GlobalFooter(copyright: "Copyright", href: nil),
+  menu(ConsoleMenu.Item(label: "Deutsch", action: .button())),
+  TextField(id: "email", label: "Email"),
 ]
 
 private func html(_ parts: [any Flow]) -> [String] { parts.map { $0.render().html } }

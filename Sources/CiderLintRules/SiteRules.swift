@@ -151,6 +151,7 @@ let partsOfPrefix: [String: [String]] = [
   "cui-console-tab": ["ConsoleTabs"],
   "cui-console-switch": ["ConsoleSwitch"],
   "cui-console-popover": ["ConsolePopover"],
+  "cui-console-menu": ["ConsoleMenu"],
 ]
 
 let styleOfClass: [String: String] = Dictionary(
@@ -276,6 +277,5 @@ let renamedPrefixes: [String: String] = [
   "cui-console-btn": "cui-console-button",
   "cui-console-dl": "cui-console-description-list",
   "cui-console-empty": "cui-console-empty-state",
-  "cui-console-menu": "cui-console-sidebar-menu",
   "cui-console-skip": "cui-console-sidebar-skip",
 ]

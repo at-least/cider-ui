@@ -435,3 +435,66 @@ private func owner(of axis: ConsoleChart.Axis) -> ConsoleChart {
     "got: \(got)")
   #expect(part.check().isEmpty, "\(part.check())")
 }
+
+@Test func aMenusColumnIsAGroupNamedByItsTitle() {
+  let menu = ConsoleMenu(
+    id: "display",
+    column: ConsoleMenu.Column(
+      title: "Order", item: ConsoleMenu.Item(label: "Newest", action: .link("/newest"))),
+    otherColumns: [
+      ConsoleMenu.Column(item: ConsoleMenu.Item(label: "Oldest", action: .link("/oldest")))
+    ])
+  let got = menu.render().html
+  #expect(
+    got
+      == #"<div id="display" class="cui-console-popover" popover="auto"><div class="cui-console-menu-columns"><div class="cui-console-menu" role="group" aria-labelledby="display-title-1"><p id="display-title-1" class="cui-console-menu-title">Order</p><a href="/newest" class="cui-console-menu-item"><span class="cui-console-menu-label">Newest</span></a></div><div class="cui-console-menu"><a href="/oldest" class="cui-console-menu-item"><span class="cui-console-menu-label">Oldest</span></a></div></div></div>"#,
+    "got: \(got)")
+  #expect(menu.check().isEmpty, "\(menu.check())")
+}
+
+/// The markup of a menu's one item.
+private func menuItem(_ item: ConsoleMenu.Item) throws -> String {
+  let html = ConsoleMenu(id: "menu", column: ConsoleMenu.Column(item: item)).render().html
+  let before =
+    #"<div id="menu" class="cui-console-popover" popover="auto"><div class="cui-console-menu-columns"><div class="cui-console-menu">"#
+  let after = "</div></div></div>"
+  try #require(html.hasPrefix(before), "got: \(html)")
+  try #require(html.hasSuffix(after), "got: \(html)")
+  return String(html.dropFirst(before.count).dropLast(after.count))
+}
+
+@Test func aMenusCheckedItemSaysSoAndKeepsRoomForItsMarkWhereItIsNot() throws {
+  let on = try menuItem(ConsoleMenu.Item(label: "Compact", action: .button(), checked: true))
+  #expect(
+    on.hasPrefix(
+      #"<button popovertarget="menu" popovertargetaction="hide" type="button" class="cui-console-menu-item" aria-pressed="true"><svg"#
+    ), "got: \(on)")
+  let off = try menuItem(ConsoleMenu.Item(label: "Compact", action: .button(), checked: false))
+  #expect(off.contains(#"aria-pressed="false"><svg"#), "got: \(off)")
+  let link = try menuItem(ConsoleMenu.Item(label: "Newest", action: .link("/n"), checked: true))
+  #expect(
+    link.hasPrefix(#"<a href="/n" class="cui-console-menu-item" aria-current="true"><svg"#),
+    "got: \(link)")
+  let other = try menuItem(ConsoleMenu.Item(label: "Oldest", action: .link("/o"), checked: false))
+  #expect(other.hasPrefix(#"<a href="/o" class="cui-console-menu-item"><svg"#), "got: \(other)")
+}
+
+@Test func aMenusClosedItemTakesTheFocusDoesNothingAndSaysWhy() throws {
+  let got = try menuItem(
+    ConsoleMenu.Item(label: "Delete", action: .closed(because: "A run is under way.")))
+  #expect(
+    got
+      == #"<button type="button" class="cui-console-menu-item" aria-disabled="true"><span class="cui-console-menu-label">Delete<span class="cui-console-menu-reason">A run is under way.</span></span></button>"#,
+    "got: \(got)")
+}
+
+@Test func aMenusItemOpensADialogAndSaysItsLanguage() throws {
+  let got = try menuItem(
+    ConsoleMenu.Item(
+      label: "Löschen…", action: .command(.showModal, for: "delete"), lang: "de", id: "ask",
+      scriptData: [ConsoleButton.ScriptData(name: "row", value: "12")]))
+  #expect(
+    got
+      == #"<button command="show-modal" commandfor="delete" type="button" id="ask" class="cui-console-menu-item" data-row="12"><span class="cui-console-menu-label" lang="de">Löschen…</span></button>"#,
+    "got: \(got)")
+}

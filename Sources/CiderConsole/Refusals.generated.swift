@@ -1426,6 +1426,177 @@ extension ConsoleList.Row {
   }
 }
 
+extension ConsoleMenu {
+  @available(*, unavailable, message: "id takes an ID, not a String: pass along the ID the value was made as, or write \"\\(text)\" for a String known to be one token; an id made of a row's key is (\"row-\" as ID).extended(byKey: key)")
+  public init(
+    id: String,
+    column: Column,
+    otherColumns: [Column] = [],
+    class: [Class] = [],
+    fileID: StaticString = #fileID,
+    line: UInt = #line
+  ) {
+    fatalError("unavailable")
+  }
+
+  @available(*, unavailable, message: "ConsoleMenu takes column: the first and otherColumns: the rest, so it has one at least")
+  public init(
+    id: ID,
+    columns: [Column],
+    class: [Class] = [],
+    fileID: StaticString = #fileID,
+    line: UInt = #line
+  ) {
+    fatalError("unavailable")
+  }
+
+  @available(*, unavailable, message: "ConsoleMenu requires column: the first ConsoleMenu.Column(title:item:), otherColumns: the rest")
+  public init(
+    id: ID,
+    otherColumns: [Column] = [],
+    class: [Class] = [],
+    fileID: StaticString = #fileID,
+    line: UInt = #line
+  ) {
+    fatalError("unavailable")
+  }
+}
+
+extension ConsoleMenu.Column {
+  @available(*, unavailable, message: "title takes Words, not a String: write Words(text), nil when the text is blank, which writes none; for a String?, text.flatMap { Words($0) }")
+  public init(
+    title: String?,
+    item: ConsoleMenu.Item,
+    otherItems: [ConsoleMenu.Item] = [],
+    fileID: StaticString = #fileID,
+    line: UInt = #line
+  ) {
+    fatalError("unavailable")
+  }
+
+  @available(*, unavailable, message: "ConsoleMenu.Column takes item: the first and otherItems: the rest, so it has one at least")
+  public init(
+    title: Words? = nil,
+    items: [ConsoleMenu.Item],
+    fileID: StaticString = #fileID,
+    line: UInt = #line
+  ) {
+    fatalError("unavailable")
+  }
+
+  @available(*, unavailable, message: "ConsoleMenu.Column requires item: the first ConsoleMenu.Item(label:action:), otherItems: the rest")
+  public init(
+    title: Words? = nil,
+    otherItems: [ConsoleMenu.Item] = [],
+    fileID: StaticString = #fileID,
+    line: UInt = #line
+  ) {
+    fatalError("unavailable")
+  }
+}
+
+extension ConsoleMenu.Item {
+  @available(*, unavailable, message: "label takes Words, not a String: pass along the Words the text was made as, or write Words(text) ?? \"what shows when it is blank\"; where a blank is a fault of the data, guard let words = Words(text) else { throw … } before the page is made, with an error of your own that names the text")
+  public init(
+    label: String,
+    action: ConsoleMenu.Action,
+    checked: Bool? = nil,
+    lang: LanguageTag? = nil,
+    id: ID? = nil,
+    scriptData: [ConsoleButton.ScriptData] = [],
+    fileID: StaticString = #fileID,
+    line: UInt = #line
+  ) {
+    fatalError("unavailable")
+  }
+
+  @available(*, unavailable, message: "lang takes a LanguageTag, not a String: write it as a literal, as \"en\", or \"\\(text)\" for a String known to be a language tag; for a String?, text.map { \"\\($0)\" }")
+  public init(
+    label: Words,
+    action: ConsoleMenu.Action,
+    checked: Bool? = nil,
+    lang: String?,
+    id: ID? = nil,
+    scriptData: [ConsoleButton.ScriptData] = [],
+    fileID: StaticString = #fileID,
+    line: UInt = #line
+  ) {
+    fatalError("unavailable")
+  }
+
+  @available(*, unavailable, message: "id takes an ID, not a String: pass along the ID the value was made as, or write \"\\(text)\" for a String known to be one token; an id made of a row's key is (\"row-\" as ID).extended(byKey: key); for a String?, text.map { \"\\($0)\" }")
+  public init(
+    label: Words,
+    action: ConsoleMenu.Action,
+    checked: Bool? = nil,
+    lang: LanguageTag? = nil,
+    id: String?,
+    scriptData: [ConsoleButton.ScriptData] = [],
+    fileID: StaticString = #fileID,
+    line: UInt = #line
+  ) {
+    fatalError("unavailable")
+  }
+
+  @available(*, unavailable, message: "each of these that is given a String or a Substring takes another type (of a Substring, write String(text) where text stands here, and of a Substring?, text.map { String($0) } where it stands after \"for a String?\"): label takes Words, not a String: pass along the Words the text was made as, or write Words(text) ?? \"what shows when it is blank\"; where a blank is a fault of the data, guard let words = Words(text) else { throw … } before the page is made, with an error of your own that names the text; lang takes a LanguageTag, not a String: write it as a literal, as \"en\", or \"\\(text)\" for a String known to be a language tag; for a String?, text.map { \"\\($0)\" }; id takes an ID, not a String: pass along the ID the value was made as, or write \"\\(text)\" for a String known to be one token; an id made of a row's key is (\"row-\" as ID).extended(byKey: key); for a String?, text.map { \"\\($0)\" }")
+  @_disfavoredOverload
+  public init(
+    label: any ConsoleTextInPlaceOfWords,
+    action: ConsoleMenu.Action,
+    checked: Bool? = nil,
+    lang: (any StringProtocol)?,
+    id: ID? = nil,
+    scriptData: [ConsoleButton.ScriptData] = [],
+    fileID: StaticString = #fileID,
+    line: UInt = #line
+  ) {
+    fatalError("unavailable")
+  }
+
+  @available(*, unavailable, message: "each of these that is given a String or a Substring takes another type (of a Substring, write String(text) where text stands here, and of a Substring?, text.map { String($0) } where it stands after \"for a String?\"): label takes Words, not a String: pass along the Words the text was made as, or write Words(text) ?? \"what shows when it is blank\"; where a blank is a fault of the data, guard let words = Words(text) else { throw … } before the page is made, with an error of your own that names the text; lang takes a LanguageTag, not a String: write it as a literal, as \"en\", or \"\\(text)\" for a String known to be a language tag; for a String?, text.map { \"\\($0)\" }; id takes an ID, not a String: pass along the ID the value was made as, or write \"\\(text)\" for a String known to be one token; an id made of a row's key is (\"row-\" as ID).extended(byKey: key); for a String?, text.map { \"\\($0)\" }")
+  @_disfavoredOverload
+  public init(
+    label: any ConsoleTextInPlaceOfWords,
+    action: ConsoleMenu.Action,
+    checked: Bool? = nil,
+    lang: LanguageTag? = nil,
+    id: (any StringProtocol)?,
+    scriptData: [ConsoleButton.ScriptData] = [],
+    fileID: StaticString = #fileID,
+    line: UInt = #line
+  ) {
+    fatalError("unavailable")
+  }
+
+  @available(*, unavailable, message: "each of these that is given a String or a Substring takes another type (of a Substring, write String(text) where text stands here, and of a Substring?, text.map { String($0) } where it stands after \"for a String?\"): label takes Words, not a String: pass along the Words the text was made as, or write Words(text) ?? \"what shows when it is blank\"; where a blank is a fault of the data, guard let words = Words(text) else { throw … } before the page is made, with an error of your own that names the text; lang takes a LanguageTag, not a String: write it as a literal, as \"en\", or \"\\(text)\" for a String known to be a language tag; for a String?, text.map { \"\\($0)\" }; id takes an ID, not a String: pass along the ID the value was made as, or write \"\\(text)\" for a String known to be one token; an id made of a row's key is (\"row-\" as ID).extended(byKey: key); for a String?, text.map { \"\\($0)\" }")
+  @_disfavoredOverload
+  public init(
+    label: any ConsoleTextInPlaceOfWords,
+    action: ConsoleMenu.Action,
+    checked: Bool? = nil,
+    lang: (any StringProtocol)?,
+    id: (any StringProtocol)?,
+    scriptData: [ConsoleButton.ScriptData] = [],
+    fileID: StaticString = #fileID,
+    line: UInt = #line
+  ) {
+    fatalError("unavailable")
+  }
+
+  @available(*, unavailable, message: "ConsoleMenu.Item requires action: .link(\"/path\"), .button(hx:), .command(.showModal, for: id) or .closed(because: \"why\")")
+  public init(
+    label: Words,
+    checked: Bool? = nil,
+    lang: LanguageTag? = nil,
+    id: ID? = nil,
+    scriptData: [ConsoleButton.ScriptData] = [],
+    fileID: StaticString = #fileID,
+    line: UInt = #line
+  ) {
+    fatalError("unavailable")
+  }
+}
+
 extension ConsoleMessage {
   @available(*, unavailable, message: "id takes an ID, not a String: pass along the ID the value was made as, or write \"\\(text)\" for a String known to be one token; an id made of a row's key is (\"row-\" as ID).extended(byKey: key); for a String?, text.map { \"\\($0)\" }")
   public init(
@@ -2453,6 +2624,13 @@ extension ConsoleTabs.Tab {
     fileID: StaticString = #fileID,
     line: UInt = #line
   ) {
+    fatalError("unavailable")
+  }
+}
+
+extension ConsoleMenu.Action {
+  @available(*, unavailable, message: "because takes Words, not a String: pass along the Words the text was made as, or write Words(text) ?? \"what shows when it is blank\"; where a blank is a fault of the data, guard let words = Words(text) else { throw … } before the page is made, with an error of your own that names the text")
+  public static func closed(because text: String) -> Self {
     fatalError("unavailable")
   }
 }

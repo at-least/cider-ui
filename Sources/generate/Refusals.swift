@@ -205,12 +205,14 @@ func stringForWordsMessage(label: String) -> String {
 struct WordsCase: Sendable {
   let type: String
   let name: String
+  /// The label of its text, where it has one.
+  var label: String?
 
   var refusal: String {
     """
     extension \(type) {
-      @available(*, unavailable, message: \(swiftLiteral(stringForWordsMessage(label: name))))
-      public static func \(name)(_ text: String) -> Self {
+      @available(*, unavailable, message: \(swiftLiteral(stringForWordsMessage(label: label ?? name))))
+      public static func \(name)(\(label ?? "_") text: String) -> Self {
         fatalError("unavailable")
       }
     }
@@ -331,6 +333,12 @@ let refusals = [
       "ConsoleEmptyState.size": ".small or .large",
       "ConsoleField.control": ".input(), .number(1...100), .textarea() or .select(options: [...])",
       "ConsoleDialog.action": "the first ConsoleButton(label:action:), otherActions: the rest",
+      "ConsoleMenu.column":
+        "the first ConsoleMenu.Column(title:item:), otherColumns: the rest",
+      "ConsoleMenu.Column.item":
+        "the first ConsoleMenu.Item(label:action:), otherItems: the rest",
+      "ConsoleMenu.Item.action":
+        ".link(\"/path\"), .button(hx:), .command(.showModal, for: id) or .closed(because: \"why\")",
       "ConsolePage.content": "ConsoleContent(title:children:), the page's title and its children",
       "ConsoleSidebar.section":
         "the first ConsoleSidebar.Section(title:item:), otherSections: the rest",
@@ -479,7 +487,9 @@ let refusals = [
         written: [Parameter(label: "content", type: "[any Flow]")],
         message: "content is ConsoleContent(title:children:): the page's title, then its children"
       ),
-    ], textInPlaceOfWords: "ConsoleTextInPlaceOfWords"),
+    ],
+    wordsCases: [WordsCase(type: "ConsoleMenu.Action", name: "closed", label: "because")],
+    textInPlaceOfWords: "ConsoleTextInPlaceOfWords"),
 ]
 
 struct SourceFile: Sendable {

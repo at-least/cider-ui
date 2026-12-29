@@ -169,8 +169,8 @@ func ciderLintTellsATargetWithoutTheKitWhatItCanWrite(source: String, want: Stri
       "1: \"cui-btn-full-width\": the kit renamed cui-btn cui-pill-button: write cui-pill-button-full-width"
     ),
     (
-      "let c = \"cui-console-menu\"",
-      "1: \"cui-console-menu\": the kit renamed cui-console-menu cui-console-sidebar-menu: write cui-console-sidebar-menu"
+      "let c = \"cui-console-skip\"",
+      "1: \"cui-console-skip\": the kit renamed cui-console-skip cui-console-sidebar-skip: write cui-console-sidebar-skip"
     ),
     (
       "let c = \"cui-btn-nonesuch\"",

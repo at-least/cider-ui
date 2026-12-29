@@ -170,6 +170,17 @@ private func everyPart(of record: Record) -> [BlankPart] {
       part: ConsoleList(rows: [ConsoleList.Row(title: record.name, detail: Words(record.name))]),
       refused: []),
     BlankPart(
+      part: ConsoleMenu(
+        id: id,
+        column: ConsoleMenu.Column(
+          title: words,
+          item: ConsoleMenu.Item(label: words, action: .link(href), checked: true, lang: lang),
+          otherItems: [ConsoleMenu.Item(label: words, action: .closed(because: words))])),
+      refused: [
+        "ConsoleMenu id: \(emptyID)", "ConsoleMenu.Item link \(blankURL)",
+        "ConsoleMenu.Item lang: LanguageTag: a language tag is",
+      ]),
+    BlankPart(
       part: ConsoleMessage(content: .line([record.name]), preservedID: id),
       refused: ["ConsoleMessage preservedID: \(emptyID)"]),
     BlankPart(

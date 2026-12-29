@@ -144,6 +144,8 @@ A new mistake gets a fixture and a row here, its refusal added before the code t
 | console-link-download-bool | extra argument 'download' in call | no → yes |
 | console-link-href-from-id | same | yes → yes |
 | console-list-row-detail-from-string | compiled: detail: took a String, an empty one left out and a blank one an empty line | no → yes |
+| console-menu-closed-from-string | cannot convert value of type 'String' to expected argument type 'Words' | no → yes |
+| console-menu-without-column | missing argument for parameter 'column' in call | no → yes |
 | console-message-blocks-in-line | cannot convert value of type 'Div' to expected element type 'Array<any Phrasing>.ArrayLiteralElement' (aka 'any Phrasing') | no → yes |
 | console-message-class-hx-preserve | argument 'hx' must precede argument 'class' | no → yes |
 | console-message-dataset | same | yes → yes |

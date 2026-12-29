@@ -334,7 +334,7 @@ private func optionalTextFixes(in refusals: String) -> [(labels: Set<String>, fi
   let calls = try repositoryFile(path)
   let generated = try refusals.map { try repositoryFile($0.generatedPath) }.joined()
   let fixes = optionalTextFixes(in: generated)
-  #expect(fixes.count == 5, "read \(fixes)")
+  #expect(fixes.count == 6, "read \(fixes)")
   for (labels, fix) in fixes {
     // an autocomplete's refusal is of a String alone, and no Substring has its words
     let ofASubstring = fix.replacing("text.", with: "text.map { String($0) }.", maxReplacements: 1)

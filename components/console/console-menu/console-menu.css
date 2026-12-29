@@ -1,0 +1,118 @@
+@layer components {
+  .cui-console-menu {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .cui-console-menu-columns {
+    display: flex;
+    align-items: stretch;
+
+    > .cui-console-menu {
+      flex: 1 0 auto;
+      min-width: 0;
+      max-width: calc(350px - 32px);
+    }
+
+    > .cui-console-menu + .cui-console-menu {
+      margin-inline-start: 8px;
+      padding-inline-start: 8px;
+      border-inline-start: 0.5px solid var(--cui-c-console-neutral-border-secondary);
+    }
+  }
+
+  .cui-console-popover:has(> .cui-console-menu-columns > .cui-console-menu + .cui-console-menu) {
+    max-width: 85vw;
+  }
+
+  .cui-console-menu-item {
+    display: flex;
+    align-items: center;
+    gap: 0.5625rem;
+    width: 100%;
+    min-width: 0;
+    padding: 0.5rem 0.625rem;
+    border-radius: 18.5px;
+    color: var(--cui-c-console-neutral-label-primary);
+    font-size: 16px;
+    line-height: 21px;
+    font-weight: 500;
+    letter-spacing: normal;
+    text-align: start;
+    text-decoration: none;
+    cursor: pointer;
+
+    @media (width > 640px) {
+      gap: 0.5rem;
+      padding: 0.5625rem 0.9375rem;
+      border-radius: 18px;
+      font-size: 13px;
+      line-height: 18px;
+    }
+
+    @media (pointer: coarse) {
+      min-height: 2.75rem;
+      border-radius: 22px;
+    }
+
+    @media (hover: hover) {
+      &:hover {
+        background-color: var(--cui-c-console-neutral-fill-quaternary);
+      }
+    }
+
+    &:active {
+      background-color: var(--cui-c-console-neutral-fill-quaternary);
+    }
+
+    /* it takes the focus still, so that the keyboard reaches the line that says why it is closed */
+    &[aria-disabled="true"] {
+      background-color: transparent;
+      color: var(--cui-c-console-neutral-label-disabled);
+      cursor: default;
+
+      @media (forced-colors: active) {
+        color: GrayText;
+      }
+    }
+  }
+
+  .cui-console-menu-check {
+    flex: none;
+    width: 1em;
+    height: 1em;
+
+    :where(.cui-console-menu-item:not([aria-pressed="true"], [aria-current="true"])) > & {
+      visibility: hidden;
+    }
+  }
+
+  .cui-console-menu-label {
+    flex: 1;
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .cui-console-menu-reason {
+    display: block;
+    color: var(--cui-c-console-neutral-label-secondary);
+    font-size: 12px;
+    line-height: 16px;
+    font-weight: 400;
+  }
+
+  .cui-console-menu-title {
+    padding: 4.5px 0.625rem 6.5px;
+    color: var(--cui-c-console-neutral-label-secondary);
+    font-size: 14px;
+    line-height: 19px;
+    font-weight: 500;
+    letter-spacing: normal;
+
+    @media (width > 640px) {
+      padding: 6.5px 0.9375rem 4.5px;
+      font-size: 13px;
+      line-height: 18px;
+    }
+  }
+}
