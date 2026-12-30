@@ -1,0 +1,3 @@
+-- macOS
+one-gate test --all --note --unattended, OneGate 0.59.0, ended 2026-12-30T18:01:28Z
+gate: failed at ciderui/audit
