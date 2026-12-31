@@ -1518,7 +1518,7 @@ extension ConsoleMenu.Item {
     checked: Bool? = nil,
     lang: LanguageTag? = nil,
     id: ID? = nil,
-    scriptData: [ConsoleButton.ScriptData] = [],
+    scriptData: [ScriptData] = [],
     fileID: StaticString = #fileID,
     line: UInt = #line
   ) {
@@ -1532,7 +1532,7 @@ extension ConsoleMenu.Item {
     checked: Bool? = nil,
     lang: String?,
     id: ID? = nil,
-    scriptData: [ConsoleButton.ScriptData] = [],
+    scriptData: [ScriptData] = [],
     fileID: StaticString = #fileID,
     line: UInt = #line
   ) {
@@ -1546,7 +1546,7 @@ extension ConsoleMenu.Item {
     checked: Bool? = nil,
     lang: LanguageTag? = nil,
     id: String?,
-    scriptData: [ConsoleButton.ScriptData] = [],
+    scriptData: [ScriptData] = [],
     fileID: StaticString = #fileID,
     line: UInt = #line
   ) {
@@ -1561,7 +1561,7 @@ extension ConsoleMenu.Item {
     checked: Bool? = nil,
     lang: (any StringProtocol)?,
     id: ID? = nil,
-    scriptData: [ConsoleButton.ScriptData] = [],
+    scriptData: [ScriptData] = [],
     fileID: StaticString = #fileID,
     line: UInt = #line
   ) {
@@ -1576,7 +1576,7 @@ extension ConsoleMenu.Item {
     checked: Bool? = nil,
     lang: LanguageTag? = nil,
     id: (any StringProtocol)?,
-    scriptData: [ConsoleButton.ScriptData] = [],
+    scriptData: [ScriptData] = [],
     fileID: StaticString = #fileID,
     line: UInt = #line
   ) {
@@ -1591,7 +1591,7 @@ extension ConsoleMenu.Item {
     checked: Bool? = nil,
     lang: (any StringProtocol)?,
     id: (any StringProtocol)?,
-    scriptData: [ConsoleButton.ScriptData] = [],
+    scriptData: [ScriptData] = [],
     fileID: StaticString = #fileID,
     line: UInt = #line
   ) {
@@ -1604,7 +1604,7 @@ extension ConsoleMenu.Item {
     checked: Bool? = nil,
     lang: LanguageTag? = nil,
     id: ID? = nil,
-    scriptData: [ConsoleButton.ScriptData] = [],
+    scriptData: [ScriptData] = [],
     fileID: StaticString = #fileID,
     line: UInt = #line
   ) {
@@ -1839,7 +1839,7 @@ extension ConsolePlayButton {
     ariaLabel: String,
     id: ID? = nil,
     class: [Class] = [],
-    scriptData: [ConsoleButton.ScriptData] = [],
+    scriptData: [ScriptData] = [],
     fileID: StaticString = #fileID,
     line: UInt = #line
   ) {
@@ -1851,7 +1851,7 @@ extension ConsolePlayButton {
     ariaLabel: Words,
     id: String?,
     class: [Class] = [],
-    scriptData: [ConsoleButton.ScriptData] = [],
+    scriptData: [ScriptData] = [],
     fileID: StaticString = #fileID,
     line: UInt = #line
   ) {
@@ -1864,7 +1864,7 @@ extension ConsolePlayButton {
     ariaLabel: any ConsoleTextInPlaceOfWords,
     id: (any StringProtocol)?,
     class: [Class] = [],
-    scriptData: [ConsoleButton.ScriptData] = [],
+    scriptData: [ScriptData] = [],
     fileID: StaticString = #fileID,
     line: UInt = #line
   ) {
@@ -1879,7 +1879,7 @@ extension ConsolePlayButton {
     playing: Words,
     id: ID? = nil,
     class: [Class] = [],
-    scriptData: [ConsoleButton.ScriptData] = [],
+    scriptData: [ScriptData] = [],
     fileID: StaticString = #fileID,
     line: UInt = #line
   ) {
@@ -1892,7 +1892,7 @@ extension ConsolePlayButton {
     playing: String,
     id: ID? = nil,
     class: [Class] = [],
-    scriptData: [ConsoleButton.ScriptData] = [],
+    scriptData: [ScriptData] = [],
     fileID: StaticString = #fileID,
     line: UInt = #line
   ) {
@@ -1905,7 +1905,7 @@ extension ConsolePlayButton {
     playing: Words,
     id: String?,
     class: [Class] = [],
-    scriptData: [ConsoleButton.ScriptData] = [],
+    scriptData: [ScriptData] = [],
     fileID: StaticString = #fileID,
     line: UInt = #line
   ) {
@@ -1919,7 +1919,7 @@ extension ConsolePlayButton {
     playing: any ConsoleTextInPlaceOfWords,
     id: ID? = nil,
     class: [Class] = [],
-    scriptData: [ConsoleButton.ScriptData] = [],
+    scriptData: [ScriptData] = [],
     fileID: StaticString = #fileID,
     line: UInt = #line
   ) {
@@ -1933,7 +1933,7 @@ extension ConsolePlayButton {
     playing: any ConsoleTextInPlaceOfWords,
     id: (any StringProtocol)?,
     class: [Class] = [],
-    scriptData: [ConsoleButton.ScriptData] = [],
+    scriptData: [ScriptData] = [],
     fileID: StaticString = #fileID,
     line: UInt = #line
   ) {
@@ -1951,7 +1951,7 @@ extension ConsolePlayer {
     labels: Labels,
     captions: Captions? = nil,
     class: [Class] = [],
-    scriptData: [ConsoleButton.ScriptData] = [],
+    scriptData: [ScriptData] = [],
     fileID: StaticString = #fileID,
     line: UInt = #line
   ) {
@@ -1967,7 +1967,7 @@ extension ConsolePlayer {
     labels: Labels,
     captions: Captions? = nil,
     class: [Class] = [],
-    scriptData: [ConsoleButton.ScriptData] = [],
+    scriptData: [ScriptData] = [],
     fileID: StaticString = #fileID,
     line: UInt = #line
   ) {
@@ -1983,7 +1983,7 @@ extension ConsolePlayer {
     labels: Labels,
     captions: Captions? = nil,
     class: [Class] = [],
-    scriptData: [ConsoleButton.ScriptData] = [],
+    scriptData: [ScriptData] = [],
     fileID: StaticString = #fileID,
     line: UInt = #line
   ) {
@@ -1999,7 +1999,7 @@ extension ConsolePlayer {
     labels: Labels,
     captions: Captions? = nil,
     class: [Class] = [],
-    scriptData: [ConsoleButton.ScriptData] = [],
+    scriptData: [ScriptData] = [],
     fileID: StaticString = #fileID,
     line: UInt = #line
   ) {
@@ -2016,7 +2016,7 @@ extension ConsolePlayer {
     labels: Labels,
     captions: Captions? = nil,
     class: [Class] = [],
-    scriptData: [ConsoleButton.ScriptData] = [],
+    scriptData: [ScriptData] = [],
     fileID: StaticString = #fileID,
     line: UInt = #line
   ) {
@@ -2033,7 +2033,7 @@ extension ConsolePlayer {
     labels: Labels,
     captions: Captions? = nil,
     class: [Class] = [],
-    scriptData: [ConsoleButton.ScriptData] = [],
+    scriptData: [ScriptData] = [],
     fileID: StaticString = #fileID,
     line: UInt = #line
   ) {
@@ -2050,7 +2050,7 @@ extension ConsolePlayer {
     labels: Labels,
     captions: Captions? = nil,
     class: [Class] = [],
-    scriptData: [ConsoleButton.ScriptData] = [],
+    scriptData: [ScriptData] = [],
     fileID: StaticString = #fileID,
     line: UInt = #line
   ) {
@@ -2067,7 +2067,7 @@ extension ConsolePlayer {
     labels: Labels,
     captions: Captions? = nil,
     class: [Class] = [],
-    scriptData: [ConsoleButton.ScriptData] = [],
+    scriptData: [ScriptData] = [],
     fileID: StaticString = #fileID,
     line: UInt = #line
   ) {
@@ -2084,7 +2084,7 @@ extension ConsolePlayer {
     labels: Labels,
     captions: Captions? = nil,
     class: [Class] = [],
-    scriptData: [ConsoleButton.ScriptData] = [],
+    scriptData: [ScriptData] = [],
     fileID: StaticString = #fileID,
     line: UInt = #line
   ) {
@@ -2101,7 +2101,7 @@ extension ConsolePlayer {
     labels: Labels,
     captions: Captions? = nil,
     class: [Class] = [],
-    scriptData: [ConsoleButton.ScriptData] = [],
+    scriptData: [ScriptData] = [],
     fileID: StaticString = #fileID,
     line: UInt = #line
   ) {
@@ -2118,7 +2118,7 @@ extension ConsolePlayer {
     labels: Labels,
     captions: Captions? = nil,
     class: [Class] = [],
-    scriptData: [ConsoleButton.ScriptData] = [],
+    scriptData: [ScriptData] = [],
     fileID: StaticString = #fileID,
     line: UInt = #line
   ) {
@@ -2133,7 +2133,7 @@ extension ConsolePlayer {
     poster: URLValue? = nil,
     captions: Captions? = nil,
     class: [Class] = [],
-    scriptData: [ConsoleButton.ScriptData] = [],
+    scriptData: [ScriptData] = [],
     fileID: StaticString = #fileID,
     line: UInt = #line
   ) {
@@ -2151,7 +2151,7 @@ extension ConsolePlayer {
     labels: Labels,
     captions: Captions? = nil,
     class: [Class] = [],
-    scriptData: [ConsoleButton.ScriptData] = [],
+    scriptData: [ScriptData] = [],
     fileID: StaticString = #fileID,
     line: UInt = #line
   ) {
@@ -2167,7 +2167,7 @@ extension ConsolePlayer {
     labels: Labels,
     captions: Captions? = nil,
     class: [Class] = [],
-    scriptData: [ConsoleButton.ScriptData] = [],
+    scriptData: [ScriptData] = [],
     fileID: StaticString = #fileID,
     line: UInt = #line
   ) {
@@ -2183,7 +2183,7 @@ extension ConsolePlayer {
     labels: Labels,
     captions: Captions? = nil,
     class: [Class] = [],
-    scriptData: [ConsoleButton.ScriptData] = [],
+    scriptData: [ScriptData] = [],
     fileID: StaticString = #fileID,
     line: UInt = #line
   ) {
@@ -2199,7 +2199,7 @@ extension ConsolePlayer {
     labels: Labels,
     captions: Captions? = nil,
     class: [Class] = [],
-    scriptData: [ConsoleButton.ScriptData] = [],
+    scriptData: [ScriptData] = [],
     fileID: StaticString = #fileID,
     line: UInt = #line
   ) {
@@ -2216,7 +2216,7 @@ extension ConsolePlayer {
     labels: Labels,
     captions: Captions? = nil,
     class: [Class] = [],
-    scriptData: [ConsoleButton.ScriptData] = [],
+    scriptData: [ScriptData] = [],
     fileID: StaticString = #fileID,
     line: UInt = #line
   ) {
@@ -2233,7 +2233,7 @@ extension ConsolePlayer {
     labels: Labels,
     captions: Captions? = nil,
     class: [Class] = [],
-    scriptData: [ConsoleButton.ScriptData] = [],
+    scriptData: [ScriptData] = [],
     fileID: StaticString = #fileID,
     line: UInt = #line
   ) {
@@ -2250,7 +2250,7 @@ extension ConsolePlayer {
     labels: Labels,
     captions: Captions? = nil,
     class: [Class] = [],
-    scriptData: [ConsoleButton.ScriptData] = [],
+    scriptData: [ScriptData] = [],
     fileID: StaticString = #fileID,
     line: UInt = #line
   ) {
@@ -2267,7 +2267,7 @@ extension ConsolePlayer {
     labels: Labels,
     captions: Captions? = nil,
     class: [Class] = [],
-    scriptData: [ConsoleButton.ScriptData] = [],
+    scriptData: [ScriptData] = [],
     fileID: StaticString = #fileID,
     line: UInt = #line
   ) {
@@ -2284,7 +2284,7 @@ extension ConsolePlayer {
     labels: Labels,
     captions: Captions? = nil,
     class: [Class] = [],
-    scriptData: [ConsoleButton.ScriptData] = [],
+    scriptData: [ScriptData] = [],
     fileID: StaticString = #fileID,
     line: UInt = #line
   ) {
@@ -2301,7 +2301,7 @@ extension ConsolePlayer {
     labels: Labels,
     captions: Captions? = nil,
     class: [Class] = [],
-    scriptData: [ConsoleButton.ScriptData] = [],
+    scriptData: [ScriptData] = [],
     fileID: StaticString = #fileID,
     line: UInt = #line
   ) {
@@ -2318,7 +2318,7 @@ extension ConsolePlayer {
     labels: Labels,
     captions: Captions? = nil,
     class: [Class] = [],
-    scriptData: [ConsoleButton.ScriptData] = [],
+    scriptData: [ScriptData] = [],
     fileID: StaticString = #fileID,
     line: UInt = #line
   ) {
@@ -2333,7 +2333,7 @@ extension ConsolePlayer {
     poster: URLValue? = nil,
     captions: Captions? = nil,
     class: [Class] = [],
-    scriptData: [ConsoleButton.ScriptData] = [],
+    scriptData: [ScriptData] = [],
     fileID: StaticString = #fileID,
     line: UInt = #line
   ) {

@@ -539,7 +539,7 @@ private func menuItem(_ item: ConsoleMenu.Item) throws -> String {
   let got = try menuItem(
     ConsoleMenu.Item(
       label: "Löschen…", action: .command(.showModal, for: "delete"), lang: "de", id: "ask",
-      scriptData: [ConsoleButton.ScriptData(name: "row", value: "12")]))
+      scriptData: [ConsoleMenu.Item.ScriptData(name: "row", value: "12")]))
   #expect(
     got
       == #"<button command="show-modal" commandfor="delete" type="button" id="ask" class="cui-console-menu-item" data-row="12"><span class="cui-console-menu-label" lang="de">Löschen…</span></button>"#,
@@ -548,7 +548,8 @@ private func menuItem(_ item: ConsoleMenu.Item) throws -> String {
 
 @Test func aPlayButtonOfAnAriaLabelIsItsMarkAloneAndOneOfWordsHoldsBoth() {
   let mark = ConsolePlayButton(
-    ariaLabel: "Play the opening", scriptData: [ConsoleButton.ScriptData(name: "clip", value: "7")])
+    ariaLabel: "Play the opening",
+    scriptData: [ConsolePlayButton.ScriptData(name: "clip", value: "7")])
   let gotMark = mark.render().html
   #expect(
     gotMark.contains(

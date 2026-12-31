@@ -206,7 +206,7 @@ private func everyPart(of record: Record) -> [BlankPart] {
         captions: ConsolePlayer.Captions(
           ariaLabel: words, off: words,
           track: ConsolePlayer.Track(label: words, srclang: record.name, src: href)),
-        scriptData: []),
+        scriptData: [ConsolePlayer.ScriptData(name: "job", value: record.name)]),
       refused: [
         "ConsolePlayer id: \(emptyID)", "ConsolePlayer poster: Video poster: it is blank",
         "ConsolePlayer src: Video src: it is blank",

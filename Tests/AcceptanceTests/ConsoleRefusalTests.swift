@@ -123,6 +123,89 @@ import TypedHTML
   #expect(!got.html.isEmpty)
 }
 
+/// Decision 96: the player's script writes `data-state` and `data-controls` on the player, and console-player.css draws by
+/// them, so a page's script data of either name is refused, naming what sets it.
+@Test(arguments: [
+  ("state", "data-state is the player's own, set by its script, as the video plays"),
+  (
+    "controls",
+    "data-controls is the player's own, set by its script, as the controls hide and show"
+  ),
+])
+func aPlayersScriptDataOfANameItsScriptWritesIsRefused(name: StaticString, rule: String) {
+  let line = #line + 1
+  let part = owner(of: ConsolePlayer.ScriptData(name: name, value: "playing", line: UInt(line)))
+  let got = written(part)
+  let message =
+    "ConsolePlayer.ScriptData name \"\(name)\": \(rule); give the page's script a name of its own"
+  for refusals in [got.checked, got.rendered] {
+    #expect(refusals.contains { $0.isAt(#fileID, line, rule: message) }, "\(refusals)")
+  }
+  #expect(!got.html.contains("data-\(name)"), "got: \(got.html)")
+}
+
+/// The player has no `size:`, `variant:`, `destructive:` or `confirm:`, and console-player.css selects none of those, so a
+/// button's name on it is the page's own, as a button's `variant` is a code's.
+@Test(arguments: [("size", "lg"), ("variant", "plain"), ("confirm-action", "Delete")])
+func aPlayersScriptDataOfAButtonsNameIsThePages(name: StaticString, value: String) {
+  let player = ConsolePlayer(
+    id: "film", title: "Clip", src: "/boat.mp4", labels: playerLabels,
+    scriptData: [ConsolePlayer.ScriptData(name: name, value: value)])
+  let got = written(player)
+  #expect(got.checked.isEmpty, "\(got.checked)")
+  #expect(got.rendered.isEmpty, "\(got.rendered)")
+  #expect(got.html.contains("data-\(name)=\"\(value)\""), "got: \(got.html)")
+}
+
+/// The play button wears the console button's class, so console-button.css draws `data-size`, `data-variant` and
+/// `data-color` on it, and its page's script writes `data-state` as it plays: each is refused, naming what sets it, which
+/// for a variant and a color is no parameter, as a play button is always filled and never destructive.
+@Test(arguments: [
+  (
+    "size",
+    "data-size is the play button's own, set by which of its inits is called: the mark alone is large, the mark with words small"
+  ),
+  ("state", "data-state is the play button's own, set by the page's script, as it plays"),
+  (
+    "variant",
+    "data-variant is the play button's own, set by no parameter: a play button is always filled"
+  ),
+  (
+    "color",
+    "data-color is the play button's own, set by no parameter: a play button is never destructive"
+  ),
+])
+func aPlayButtonsScriptDataOfANameItsSheetDrawsIsRefused(name: StaticString, rule: String) {
+  let line = #line + 1
+  let part = owner(of: ConsolePlayButton.ScriptData(name: name, value: "x", line: UInt(line)))
+  let got = written(part)
+  let message =
+    "ConsolePlayButton.ScriptData name \"\(name)\": \(rule); give the page's script a name of its own"
+  for refusals in [got.checked, got.rendered] {
+    #expect(refusals.contains { $0.isAt(#fileID, line, rule: message) }, "\(refusals)")
+  }
+  #expect(!got.html.contains("data-\(name)=\"x\""), "got: \(got.html)")
+}
+
+/// console-menu.css selects no `data-*`, and the player's captions read `data-player-track` from inside the player, where
+/// a page places no menu: a menu item's script data refuses no name.
+@Test func aMenuItemsScriptDataRefusesNoName() {
+  let item = ConsoleMenu.Item(
+    label: "Open", action: .button(),
+    scriptData: [
+      ConsoleMenu.Item.ScriptData(name: "variant", value: "x"),
+      ConsoleMenu.Item.ScriptData(name: "player-track", value: "1"),
+    ])
+  let got = written(ConsoleMenu(id: "menu", column: ConsoleMenu.Column(item: item)))
+  #expect(got.checked.isEmpty, "\(got.checked)")
+  #expect(got.rendered.isEmpty, "\(got.rendered)")
+  #expect(got.html.contains(#"data-variant="x" data-player-track="1""#), "got: \(got.html)")
+}
+
+private let playerLabels = ConsolePlayer.Labels(
+  play: "Play", pause: "Pause", scrubber: "Position", fullScreen: "Full screen",
+  exitFullScreen: "Exit full screen")
+
 @Test func aTablesBodyOutOfBandWithNoIDIsRefusedOnItsLine() {
   let line = #line + 1
   let part = owner(of: ConsoleTableBody(hx: Hx(swapOOB: .replace)))
@@ -1128,6 +1211,15 @@ func aSidebarOfNoHomeIsRefused(home: URLValue) {
 
 private func owner(of data: ConsoleButton.ScriptData) -> ConsoleButton {
   ConsoleButton(label: "Run", action: .button(), scriptData: [data])
+}
+
+private func owner(of data: ConsolePlayer.ScriptData) -> ConsolePlayer {
+  ConsolePlayer(
+    id: "film", title: "Clip", src: "/boat.mp4", labels: playerLabels, scriptData: [data])
+}
+
+private func owner(of data: ConsolePlayButton.ScriptData) -> ConsolePlayButton {
+  ConsolePlayButton(ariaLabel: "Play", scriptData: [data])
 }
 
 private func owner(of confirm: ConsoleConfirm) -> ConsoleButton {

@@ -125,7 +125,7 @@ private let playerLabels = ConsolePlayer.Labels(
   play: "Play", pause: "Pause", scrubber: "Position", fullScreen: "Full screen",
   exitFullScreen: "Exit full screen")
 
-private func film(scriptData: [ConsoleButton.ScriptData] = [])
+private func film(scriptData: [ConsolePlayer.ScriptData] = [])
   -> ConsolePlayer
 {
   ConsolePlayer(
@@ -930,7 +930,7 @@ let consoleExamples: [Example] = [
     ]
   },
   Example(console: "play-button", id: "playing") {
-    let playing = [ConsoleButton.ScriptData(name: "state", value: "playing")]
+    let playing = [ConsolePlayButton.ScriptData.playing]
     return [
       Div(
         class: ["[--cui-console-play-button-progress:40%]"],
@@ -949,9 +949,7 @@ let consoleExamples: [Example] = [
     [
       Div(
         class: ["[--cui-console-player-value:40%]"],
-        children: film(
-          scriptData: [ConsoleButton.ScriptData(name: "state", value: "playing")]
-        ).markup)
+        children: film(scriptData: [.playing]).markup)
     ]
   },
   Example(console: "player", id: "untitled") {

@@ -15,7 +15,7 @@ public struct ConsolePlayer: FlowPart {
   /// `title` is drawn over the top of the picture and names the player.
   public init(
     id: ID, title: Words, src: URLValue, poster: URLValue? = nil, labels: Labels,
-    captions: Captions? = nil, class: [Class] = [], scriptData: [ConsoleButton.ScriptData] = [],
+    captions: Captions? = nil, class: [Class] = [], scriptData: [ScriptData] = [],
     fileID: StaticString = #fileID, line: UInt = #line
   ) {
     let site = CallSite(fileID: fileID, line: line)
@@ -31,7 +31,7 @@ public struct ConsolePlayer: FlowPart {
   /// A player whose title stands elsewhere on the page.
   public init(
     id: ID, ariaLabel: Words, src: URLValue, poster: URLValue? = nil, labels: Labels,
-    captions: Captions? = nil, class: [Class] = [], scriptData: [ConsoleButton.ScriptData] = [],
+    captions: Captions? = nil, class: [Class] = [], scriptData: [ScriptData] = [],
     fileID: StaticString = #fileID, line: UInt = #line
   ) {
     let site = CallSite(fileID: fileID, line: line)
@@ -46,7 +46,7 @@ public struct ConsolePlayer: FlowPart {
 
   private init(
     id: ID, title: Words?, ariaLabel: Words?, src: URLValue, poster: URLValue?, labels: Labels,
-    captions: Captions?, classes: [Class], scriptData: [ConsoleButton.ScriptData], site: CallSite
+    captions: Captions?, classes: [Class], scriptData: [ScriptData], site: CallSite
   ) {
     let (fileID, line) = (site.fileID, site.line)
     let titleID = id.extended(by: "-title", fileID: fileID, line: line)
@@ -140,8 +140,8 @@ public struct ConsolePlayer: FlowPart {
       func item(_ label: Words, place: Int?, lang: LanguageTag? = nil) -> ConsoleMenu.Item {
         ConsoleMenu.Item(
           named: label, action: .button(), checked: place == shown, lang: lang,
-          scriptData: [
-            ConsoleButton.ScriptData(
+          dataset: [
+            DataAttribute(
               name: ConsolePlayer.track, value: place.map { "\($0)" } ?? "", fileID: fileID,
               line: line)
           ], site: site)
@@ -174,6 +174,40 @@ public struct ConsolePlayer: FlowPart {
         attributes: [Attribute(name: "srclang", value: srclang, fileID: fileID, line: line)],
         fileID: fileID, line: line)
     }
+  }
+
+  /// A page's `data-*` on the player, for its own script (decision 96). Refused are the names the kit's script writes on
+  /// a player and console-player.css draws by: `data-state`, as the video plays, and `data-controls`, as the controls
+  /// still. The names the markup writes on the player's parts, `data-player-part` and `data-player-track`, are read
+  /// from the parts alone, so on the player they are the page's.
+  public struct ScriptData: Sendable {
+    let attribute: DataAttribute?
+    let refused: [KitRefusal]
+
+    public init(
+      name: StaticString, value: String, fileID: StaticString = #fileID, line: UInt = #line
+    ) {
+      var refused: [KitRefusal] = []
+      attribute = CallSite(fileID: fileID, line: line).scriptData(
+        name: name, value: value, typeName: "ConsolePlayer.ScriptData", owner: "the player",
+        setters: Self.setters, refusing: &refused)
+      self.refused = refused
+    }
+
+    /// The state the page's script writes as the player plays, for the example of it (decision 78): the public init
+    /// refuses the name.
+    package static let playing = ScriptData(
+      attribute: DataAttribute(name: ConsolePlayer.state, value: "\(ConsolePlayer.playing)"))
+
+    private init(attribute: DataAttribute?) {
+      self.attribute = attribute
+      self.refused = []
+    }
+
+    private static let setters = [
+      ConsolePlayer.state.description: "its script, as the video plays",
+      ConsolePlayer.controls.description: "its script, as the controls hide and show",
+    ]
   }
 
   /// The picture's own controls over it: the title, the play button, the cue and the bar.
