@@ -237,6 +237,30 @@ test("a finger on the player's picture hides and shows its controls, and does no
   await page.context().close();
 });
 
+test("a finger's press on a control keeps the controls in sight and starts their still again, while it plays", async ({
+  browser,
+}) => {
+  const { page, player } = await open(browser, "/", { touch: true, fakeClock: true });
+  await ready(player);
+  await player.getByRole("button", { name: "Play", exact: true }).tap();
+  await expect(player).toHaveAttribute("data-state", "playing");
+  await page.clock.runFor(2500);
+  await player.getByRole("button", { name: "Full screen", exact: true }).tap();
+  await page.clock.runFor(500);
+  await expect(player, "past the still, as the press began it again").not.toHaveAttribute("data-controls");
+  await page.clock.runFor(2500);
+  await expect(player, "and the new still ends").toHaveAttribute("data-controls", "hidden");
+  await player.locator(".cui-console-player-overlay").tap(picture);
+  await expect(player).not.toHaveAttribute("data-controls");
+  await page.clock.runFor(2500);
+  await player.getByRole("button", { name: "Captions" }).tap();
+  await page.clock.runFor(1000);
+  await player.getByRole("button", { name: "Deutsch", exact: true }).tap();
+  await expect(player.locator(".cui-console-popover"), "a choice closes the menu").toBeHidden();
+  await expect(player, "the choice keeps the controls in sight").not.toHaveAttribute("data-controls");
+  await page.context().close();
+});
+
 test("a player that comes into the page after the script works as one that was there", async ({ browser }) => {
   const { page, player } = await open(browser, "/swapped");
   await page.locator("#later").evaluate((it, html) => {

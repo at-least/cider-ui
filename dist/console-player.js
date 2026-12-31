@@ -94,11 +94,14 @@ document.addEventListener("touchend", (event) => {
   }
 });
 
+// a finger's press on a control is no pointer event the wake above hears, so a click in the player shows the controls
+// and starts their still again: the picture's tap under a finger is stopped above, and a mouse's press woke already
 document.addEventListener("click", (event) => {
   const player = playerOf(event);
   if (player === null) {
     return;
   }
+  wake(player);
   const video = player.querySelector(".cui-console-player-video");
   const chosen = event.target.closest("[data-player-track]");
   if (event.target.matches(".cui-console-player-overlay")) {

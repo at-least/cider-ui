@@ -405,11 +405,14 @@ public struct ConsolePlayer: FlowPart {
       }
     });
 
+    // a finger's press on a control is no pointer event the wake above hears, so a click in the player shows the controls
+    // and starts their still again: the picture's tap under a finger is stopped above, and a mouse's press woke already
     document.addEventListener("click", (event) => {
       const player = playerOf(event);
       if (player === null) {
         return;
       }
+      wake(player);
       const video = player.querySelector(".\(Kit.playerVideo.name)");
       const chosen = event.target.closest("[data-\(track)]");
       if (event.target.matches(".\(Kit.playerOverlay.name)")) {
