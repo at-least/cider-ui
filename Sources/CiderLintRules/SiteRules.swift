@@ -151,7 +151,7 @@ let partsOfPrefix: [String: [String]] = [
   "cui-console-tabs": ["ConsoleTabs"],
   "cui-console-tab": ["ConsoleTabs"],
   "cui-console-switch": ["ConsoleSwitch"],
-  "cui-console-popover": ["ConsolePopover"],
+  "cui-console-popover": ["ConsolePopover", "ConsoleMenu"],
   "cui-console-menu": ["ConsoleMenu"],
   "cui-console-play": ["ConsolePlayButton"],
   "cui-console-strip": ["ConsoleStrip"],
