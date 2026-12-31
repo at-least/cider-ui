@@ -1610,6 +1610,34 @@ extension ConsoleMenu.Item {
   ) {
     fatalError("unavailable")
   }
+
+  @available(*, unavailable, message: "a page's data-* on a menu item is its script's: scriptData: [ConsoleMenu.Item.ScriptData(name:value:)]")
+  public init(
+    label: Words,
+    action: ConsoleMenu.Action,
+    checked: Bool? = nil,
+    lang: LanguageTag? = nil,
+    id: ID? = nil,
+    dataset: [DataAttribute],
+    fileID: StaticString = #fileID,
+    line: UInt = #line
+  ) {
+    fatalError("unavailable")
+  }
+
+  @available(*, unavailable, message: "a menu item links by action: .link(\"/path\"); .button(hx:), .command(_:for:) and .closed(because:) are buttons")
+  public init(
+    label: Words,
+    href: URLValue,
+    checked: Bool? = nil,
+    lang: LanguageTag? = nil,
+    id: ID? = nil,
+    scriptData: [ScriptData] = [],
+    fileID: StaticString = #fileID,
+    line: UInt = #line
+  ) {
+    fatalError("unavailable")
+  }
 }
 
 extension ConsoleMessage {
@@ -1870,6 +1898,18 @@ extension ConsolePlayButton {
   ) {
     fatalError("unavailable")
   }
+
+  @available(*, unavailable, message: "a page's data-* on a play button is its script's: scriptData: [ConsolePlayButton.ScriptData(name:value:)]")
+  public init(
+    ariaLabel: Words,
+    id: ID? = nil,
+    class: [Class] = [],
+    dataset: [DataAttribute],
+    fileID: StaticString = #fileID,
+    line: UInt = #line
+  ) {
+    fatalError("unavailable")
+  }
 }
 
 extension ConsolePlayButton {
@@ -1934,6 +1974,19 @@ extension ConsolePlayButton {
     id: (any StringProtocol)?,
     class: [Class] = [],
     scriptData: [ScriptData] = [],
+    fileID: StaticString = #fileID,
+    line: UInt = #line
+  ) {
+    fatalError("unavailable")
+  }
+
+  @available(*, unavailable, message: "a page's data-* on a play button is its script's: scriptData: [ConsolePlayButton.ScriptData(name:value:)]")
+  public init(
+    paused: Words,
+    playing: Words,
+    id: ID? = nil,
+    class: [Class] = [],
+    dataset: [DataAttribute],
     fileID: StaticString = #fileID,
     line: UInt = #line
   ) {
@@ -2139,6 +2192,22 @@ extension ConsolePlayer {
   ) {
     fatalError("unavailable")
   }
+
+  @available(*, unavailable, message: "a page's data-* on a player is its script's: scriptData: [ConsolePlayer.ScriptData(name:value:)]")
+  public init(
+    id: ID,
+    title: Words,
+    src: URLValue,
+    poster: URLValue? = nil,
+    labels: Labels,
+    captions: Captions? = nil,
+    class: [Class] = [],
+    dataset: [DataAttribute],
+    fileID: StaticString = #fileID,
+    line: UInt = #line
+  ) {
+    fatalError("unavailable")
+  }
 }
 
 extension ConsolePlayer {
@@ -2334,6 +2403,22 @@ extension ConsolePlayer {
     captions: Captions? = nil,
     class: [Class] = [],
     scriptData: [ScriptData] = [],
+    fileID: StaticString = #fileID,
+    line: UInt = #line
+  ) {
+    fatalError("unavailable")
+  }
+
+  @available(*, unavailable, message: "a page's data-* on a player is its script's: scriptData: [ConsolePlayer.ScriptData(name:value:)]")
+  public init(
+    id: ID,
+    ariaLabel: Words,
+    src: URLValue,
+    poster: URLValue? = nil,
+    labels: Labels,
+    captions: Captions? = nil,
+    class: [Class] = [],
+    dataset: [DataAttribute],
     fileID: StaticString = #fileID,
     line: UInt = #line
   ) {

@@ -396,6 +396,30 @@ let refusals = [
           "a page's data-* on a console button is its script's: scriptData: [ConsoleButton.ScriptData(name:value:)]"
       ),
       Substitution(
+        type: "ConsoleMenu.Item", label: "scriptData",
+        written: [Parameter(label: "dataset", type: "[DataAttribute]")],
+        message:
+          "a page's data-* on a menu item is its script's: scriptData: [ConsoleMenu.Item.ScriptData(name:value:)]"
+      ),
+      Substitution(
+        type: "ConsoleMenu.Item", label: "action",
+        written: [Parameter(label: "href", type: "URLValue")],
+        message:
+          "a menu item links by action: .link(\"/path\"); .button(hx:), .command(_:for:) and .closed(because:) are buttons"
+      ),
+      Substitution(
+        type: "ConsolePlayButton", label: "scriptData",
+        written: [Parameter(label: "dataset", type: "[DataAttribute]")],
+        message:
+          "a page's data-* on a play button is its script's: scriptData: [ConsolePlayButton.ScriptData(name:value:)]"
+      ),
+      Substitution(
+        type: "ConsolePlayer", label: "scriptData",
+        written: [Parameter(label: "dataset", type: "[DataAttribute]")],
+        message:
+          "a page's data-* on a player is its script's: scriptData: [ConsolePlayer.ScriptData(name:value:)]"
+      ),
+      Substitution(
         type: "ConsoleBanner", label: "actions",
         written: [Parameter(label: "actions", type: "[any Phrasing]")],
         message:
