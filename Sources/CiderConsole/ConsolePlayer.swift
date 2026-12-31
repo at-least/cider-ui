@@ -162,6 +162,9 @@ public struct ConsolePlayer: FlowPart {
     let lang: LanguageTag
     let markup: TypedHTML.Track
 
+    /// `srclang` is a `String` and not a `LanguageTag`, as TypedHTML's `Track` takes no srclang and its `LanguageTag`
+    /// keeps its text (decision 92): the tag is made here for the menu item's `lang:`, which refuses an ill-formed one at
+    /// this line (decision 131), and the `<track>` is written the text as given.
     public init(
       label: Words, srclang: String, src: URLValue, fileID: StaticString = #fileID,
       line: UInt = #line
