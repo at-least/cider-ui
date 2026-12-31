@@ -56,7 +56,8 @@ wanted() { # <target>: each line its build is to refuse, as <path>:<line>: error
         "$fixture/Sources/Spelt/Spelt.swift:16: error: \"cui-message\": $parts: use Message" \
         "$fixture/Sources/Spelt/Spelt.swift:17: error: \"cui-accordion\": $parts: use Accordion" \
         "$fixture/Sources/Spelt/Spelt.swift:18: error: \"cui-text-link\": $parts: use TextLink" \
-        "$fixture/Sources/Spelt/Spelt.swift:24: error: \"cui-global-footer\": $parts: use GlobalFooter"
+        "$fixture/Sources/Spelt/Spelt.swift:24: error: \"cui-global-footer\": $parts: use GlobalFooter" \
+        "$fixture/Sources/Spelt/Spelt.swift:25: error: \"cui-console-popover\": $parts: use ConsolePopover or ConsoleMenu"
       ;;
     Made)
       printf '%s\n' \

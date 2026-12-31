@@ -7,34 +7,15 @@ public import TypedHTML
 /// it nothing but a route for `ConsolePlayerScript.servedFiles`, and a server of the video that answers a `Range` request,
 /// without which a browser cannot move in it.
 public struct ConsolePlayer: FlowPart {
-  /// The player and the tag that loads its script.
-  public var content: [any Flow] {
-    [
-      player(
-        scripts: [
-          Script(
-            src: URLValue(ConsolePlayerScript.path), type: "module", fileID: site.fileID,
-            line: site.line)
-        ])
-    ]
-  }
+  /// The player and the tag that loads its script, built in the init (decision 85).
+  public let content: [any Flow]
   /// The player without the tag, whose address changes with the script, for the examples (decision 78).
-  package var markup: [any Flow] { [player(scripts: [])] }
-
-  private let id: ID
-  private let title: Words?
-  private let ariaLabel: Words?
-  private let video: Video
-  private let labels: Labels
-  private let captions: Captions?
-  private let classes: [Class]
-  private let scriptData: [ConsoleButton.ScriptData]
-  private let site: CallSite
+  package let markup: [any Flow]
 
   /// `title` is drawn over the top of the picture and names the player.
   public init(
     id: ID, title: Words, src: URLValue, poster: URLValue? = nil, labels: Labels,
-    captions: Captions? = nil, class: [Class] = [], scriptData: [ConsoleButton.ScriptData] = [],
+    captions: Captions? = nil, class: [Class] = [], scriptData: [ScriptData] = [],
     fileID: StaticString = #fileID, line: UInt = #line
   ) {
     let site = CallSite(fileID: fileID, line: line)
@@ -50,7 +31,7 @@ public struct ConsolePlayer: FlowPart {
   /// A player whose title stands elsewhere on the page.
   public init(
     id: ID, ariaLabel: Words, src: URLValue, poster: URLValue? = nil, labels: Labels,
-    captions: Captions? = nil, class: [Class] = [], scriptData: [ConsoleButton.ScriptData] = [],
+    captions: Captions? = nil, class: [Class] = [], scriptData: [ScriptData] = [],
     fileID: StaticString = #fileID, line: UInt = #line
   ) {
     let site = CallSite(fileID: fileID, line: line)
@@ -65,22 +46,42 @@ public struct ConsolePlayer: FlowPart {
 
   private init(
     id: ID, title: Words?, ariaLabel: Words?, src: URLValue, poster: URLValue?, labels: Labels,
-    captions: Captions?, classes: [Class], scriptData: [ConsoleButton.ScriptData], site: CallSite
+    captions: Captions?, classes: [Class], scriptData: [ScriptData], site: CallSite
   ) {
-    self.id = id
-    self.title = title
-    self.ariaLabel = ariaLabel
+    let (fileID, line) = (site.fileID, site.line)
+    let titleID = id.extended(by: "-title", fileID: fileID, line: line)
+    let captionsID = id.extended(by: "-captions", fileID: fileID, line: line)
     // Firefox makes a video a stop of the keyboard though it has no controls of its own
-    video = Video(
+    let video = Video(
       poster: poster, preload: .metadata,
       playsinline: true, class: [Kit.playerVideo], tabindex: -1,
       resource: .src(src),
-      tracks: captions?.tracks.map(\.markup) ?? [], fileID: site.fileID, line: site.line)
-    self.labels = labels
-    self.captions = captions
-    self.classes = classes
-    self.scriptData = scriptData
-    self.site = site
+      tracks: captions?.tracks.map(\.markup) ?? [], fileID: fileID, line: line)
+    let children: [any Flow] =
+      [
+        video,
+        Self.overlay(
+          title: title, titleID: titleID, captionsID: captionsID, labels: labels,
+          captions: captions,
+          site: site),
+      ]
+      + (captions.map { [$0.menu(id: captionsID)] } ?? [])
+      + (captions?.refused ?? []) + scriptData.flatMap(\.refused)
+    let aria =
+      ariaLabel.map { ARIA(label: $0, fileID: fileID, line: line) }
+      ?? ARIA(labelledby: [titleID], fileID: fileID, line: line)
+    func player(of scripts: [any Flow]) -> Div {
+      Div(
+        id: id, class: [Kit.player] + classes, role: .group, aria: aria,
+        dataset: scriptData.compactMap(\.attribute), children: children + scripts, fileID: fileID,
+        line: line)
+    }
+    markup = [player(of: [])]
+    content = [
+      player(of: [
+        Script(src: URLValue(ConsolePlayerScript.path), type: "module", fileID: fileID, line: line)
+      ])
+    ]
   }
 
   /// What a control's press does, or the scrubber's name, for whoever cannot see the glyph.
@@ -139,8 +140,8 @@ public struct ConsolePlayer: FlowPart {
       func item(_ label: Words, place: Int?, lang: LanguageTag? = nil) -> ConsoleMenu.Item {
         ConsoleMenu.Item(
           named: label, action: .button(), checked: place == shown, lang: lang,
-          scriptData: [
-            ConsoleButton.ScriptData(
+          dataset: [
+            DataAttribute(
               name: ConsolePlayer.track, value: place.map { "\($0)" } ?? "", fileID: fileID,
               line: line)
           ], site: site)
@@ -161,6 +162,9 @@ public struct ConsolePlayer: FlowPart {
     let lang: LanguageTag
     let markup: TypedHTML.Track
 
+    /// `srclang` is a `String` and not a `LanguageTag`, as TypedHTML's `Track` takes no srclang and its `LanguageTag`
+    /// keeps its text (decision 92): the tag is made here for the menu item's `lang:`, which refuses an ill-formed one at
+    /// this line (decision 131), and the `<track>` is written the text as given.
     public init(
       label: Words, srclang: String, src: URLValue, fileID: StaticString = #fileID,
       line: UInt = #line
@@ -175,10 +179,45 @@ public struct ConsolePlayer: FlowPart {
     }
   }
 
-  private func player(scripts: [any Flow]) -> Div {
+  /// A page's `data-*` on the player, for its own script (decision 96). Refused are the names the kit's script writes on
+  /// a player and console-player.css draws by: `data-state`, as the video plays, and `data-controls`, as the controls
+  /// still. The names the markup writes on the player's parts, `data-player-part` and `data-player-track`, are read
+  /// from the parts alone, so on the player they are the page's.
+  public struct ScriptData: Sendable {
+    let attribute: DataAttribute?
+    let refused: [KitRefusal]
+
+    public init(
+      name: StaticString, value: String, fileID: StaticString = #fileID, line: UInt = #line
+    ) {
+      var refused: [KitRefusal] = []
+      attribute = CallSite(fileID: fileID, line: line).scriptData(
+        name: name, value: value, typeName: "ConsolePlayer.ScriptData", owner: "the player",
+        setters: Self.setters, refusing: &refused)
+      self.refused = refused
+    }
+
+    /// The state the page's script writes as the player plays, for the example of it (decision 78): the public init
+    /// refuses the name.
+    package static let playing = ScriptData(
+      attribute: DataAttribute(name: ConsolePlayer.state, value: "\(ConsolePlayer.playing)"))
+
+    private init(attribute: DataAttribute?) {
+      self.attribute = attribute
+      self.refused = []
+    }
+
+    private static let setters = [
+      ConsolePlayer.state.description: "its script, as the video plays",
+      ConsolePlayer.controls.description: "its script, as the controls hide and show",
+    ]
+  }
+
+  /// The picture's own controls over it: the title, the play button, the cue and the bar.
+  private static func overlay(
+    title: Words?, titleID: ID, captionsID: ID, labels: Labels, captions: Captions?, site: CallSite
+  ) -> Div {
     let (fileID, line) = (site.fileID, site.line)
-    let titleID = id.extended(by: "-title", fileID: fileID, line: line)
-    let captionsID = id.extended(by: "-captions", fileID: fileID, line: line)
     var overlay: [any Flow] = []
     if let title {
       overlay.append(
@@ -190,28 +229,21 @@ public struct ConsolePlayer: FlowPart {
         children: [
           Lucide.play(class: [Kit.playerPaused], fileID: fileID, line: line),
           Lucide.pause(class: [Kit.playerPlaying], fileID: fileID, line: line),
-          words(labels.play, when: Kit.playerPaused), words(labels.pause, when: Kit.playerPlaying),
+          words(labels.play, when: Kit.playerPaused, site: site),
+          words(labels.pause, when: Kit.playerPlaying, site: site),
         ], fileID: fileID, line: line),
       Div(
         class: [Kit.playerCaptions],
         children: [P(class: [Kit.playerCue], children: [], fileID: fileID, line: line)],
         fileID: fileID, line: line),
-      bar(captionsID: captionsID),
+      bar(captionsID: captionsID, labels: labels, captions: captions, site: site),
     ]
-    var children: [any Flow] = [
-      video, Div(class: [Kit.playerOverlay], children: overlay, fileID: fileID, line: line),
-    ]
-    if let captions { children.append(captions.menu(id: captionsID)) }
-    return Div(
-      id: id, class: [Kit.player] + classes, role: .group,
-      aria: ariaLabel.map { ARIA(label: $0, fileID: fileID, line: line) }
-        ?? ARIA(labelledby: [titleID], fileID: fileID, line: line),
-      dataset: scriptData.compactMap(\.attribute),
-      children: children + scripts + (captions?.refused ?? []) + scriptData.flatMap(\.refused),
-      fileID: fileID, line: line)
+    return Div(class: [Kit.playerOverlay], children: overlay, fileID: fileID, line: line)
   }
 
-  private func bar(captionsID: ID) -> Div {
+  private static func bar(captionsID: ID, labels: Labels, captions: Captions?, site: CallSite)
+    -> Div
+  {
     let (fileID, line) = (site.fileID, site.line)
     var buttons: [any Phrasing] = []
     if let captions {
@@ -223,12 +255,12 @@ public struct ConsolePlayer: FlowPart {
     }
     buttons.append(
       Button(
-        type: .button, class: [Kit.playerButton], dataset: [part(Self.fullScreen)],
+        type: .button, class: [Kit.playerButton], dataset: [part(Self.fullScreen, site: site)],
         children: [
           Lucide.maximize2(class: [Kit.playerEnter], fileID: fileID, line: line),
           Lucide.minimize2(class: [Kit.playerExit], fileID: fileID, line: line),
-          words(labels.fullScreen, when: Kit.playerEnter),
-          words(labels.exitFullScreen, when: Kit.playerExit),
+          words(labels.fullScreen, when: Kit.playerEnter, site: site),
+          words(labels.exitFullScreen, when: Kit.playerExit, site: site),
         ], fileID: fileID, line: line))
     return Div(
       class: [Kit.playerBar],
@@ -244,20 +276,22 @@ public struct ConsolePlayer: FlowPart {
                 label: labels.scrubber, valuetext: "0:00", fileID: fileID, line: line),
               fileID: fileID, line: line),
             Span(
-              dataset: [part(Self.elapsed)], children: ["0:00"], fileID: fileID, line: line),
+              dataset: [part(Self.elapsed, site: site)], children: ["0:00"], fileID: fileID,
+              line: line),
             Span(
-              dataset: [part(Self.remaining)], children: ["-0:00"], fileID: fileID, line: line),
+              dataset: [part(Self.remaining, site: site)], children: ["-0:00"], fileID: fileID,
+              line: line),
           ], fileID: fileID, line: line),
       ], fileID: fileID, line: line)
   }
 
   /// A button's name is its words for the state it is in, so the script changes no label.
-  private func words(_ label: Words, when state: Class) -> Span {
+  private static func words(_ label: Words, when state: Class, site: CallSite) -> Span {
     Span(
       class: [Kit.playerWords, state], children: [label], fileID: site.fileID, line: site.line)
   }
 
-  private func part(_ name: StaticString) -> DataAttribute {
+  private static func part(_ name: StaticString, site: CallSite) -> DataAttribute {
     DataAttribute(name: Self.part, value: "\(name)", fileID: site.fileID, line: site.line)
   }
 
@@ -374,11 +408,14 @@ public struct ConsolePlayer: FlowPart {
       }
     });
 
+    // a finger's press on a control is no pointer event the wake above hears, so a click in the player shows the controls
+    // and starts their still again: the picture's tap under a finger is stopped above, and a mouse's press woke already
     document.addEventListener("click", (event) => {
       const player = playerOf(event);
       if (player === null) {
         return;
       }
+      wake(player);
       const video = player.querySelector(".\(Kit.playerVideo.name)");
       const chosen = event.target.closest("[data-\(track)]");
       if (event.target.matches(".\(Kit.playerOverlay.name)")) {

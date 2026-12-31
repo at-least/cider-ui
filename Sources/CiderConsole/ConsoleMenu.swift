@@ -75,26 +75,28 @@ public struct ConsoleMenu: FlowPart {
     let refused: [KitRefusal]
 
     /// `checked:` says whether the item is the one chosen of its column; nil is an item that is no choice, which leaves no
-    /// room for a check mark. `lang:` is the label's language, where it is not the page's.
+    /// room for a check mark. `lang:` is the label's language, where it is not the page's: it is written on the label
+    /// alone, as a closed item's reason is in the page's.
     public init(
       label: Words, action: Action, checked: Bool? = nil, lang: LanguageTag? = nil, id: ID? = nil,
-      scriptData: [ConsoleButton.ScriptData] = [], fileID: StaticString = #fileID,
+      scriptData: [ScriptData] = [], fileID: StaticString = #fileID,
       line: UInt = #line
     ) {
       let site = CallSite(fileID: fileID, line: line)
       self.init(
         named: label.named("ConsoleMenu.Item label", at: site), action: action, checked: checked,
         lang: lang?.named("ConsoleMenu.Item lang", at: site),
-        id: id?.named("ConsoleMenu.Item id", at: site), scriptData: scriptData, site: site)
+        id: id?.named("ConsoleMenu.Item id", at: site), dataset: scriptData.map(\.attribute),
+        site: site)
     }
 
-    /// An item whose values have their names already: a part's that writes a menu of its own names them for its own
-    /// parameters, which are what the page gave.
+    /// An item whose values have their names already, and whose `data-*` is a part's own: one that writes a menu of its
+    /// own, as the player's captions, names them for its own parameters, which are what the page gave.
     init(
       named label: Words, action: Action, checked: Bool?, lang: LanguageTag?, id: ID? = nil,
-      scriptData: [ConsoleButton.ScriptData], site: CallSite
+      dataset: [DataAttribute], site: CallSite
     ) {
-      var refused = scriptData.flatMap(\.refused)
+      var refused: [KitRefusal] = []
       if case .link(let href) = action {
         self.href = site.linkTarget(href, named: "ConsoleMenu.Item link", refusing: &refused)
       } else {
@@ -105,20 +107,22 @@ public struct ConsoleMenu: FlowPart {
       self.checked = checked
       self.lang = lang
       self.id = id
-      self.dataset = scriptData.compactMap(\.attribute)
+      self.dataset = dataset
       self.site = site
       self.refused = refused
     }
 
     fileprivate func markup(of menu: ID) -> any Phrasing {
       let (fileID, line) = (site.fileID, site.line)
-      var words: [any Phrasing] = [label]
+      let labelled: any Phrasing =
+        lang.map { Span(lang: $0, children: [label], fileID: fileID, line: line) } ?? label
+      var words: [any Phrasing] = [labelled]
       if case .closed(let because) = action {
         words += site.optionalSpan(
           Kit.menuReason, words: because.named("ConsoleMenu.Item closed(because:)", at: site))
       }
       var children: [any Phrasing] = [
-        Span(class: [Kit.menuLabel], lang: lang, children: words, fileID: fileID, line: line)
+        Span(class: [Kit.menuLabel], children: words, fileID: fileID, line: line)
       ]
       if checked != nil {
         children.insert(Lucide.check(class: [Kit.menuCheck], fileID: fileID, line: line), at: 0)
@@ -149,6 +153,18 @@ public struct ConsoleMenu: FlowPart {
           type: .button, id: id, class: [Kit.menuItem],
           aria: ARIA(disabled: true, pressed: pressed, fileID: fileID, line: line),
           dataset: dataset, children: children, fileID: fileID, line: line)
+      }
+    }
+
+    /// Refuses no name: console-menu.css selects no `data-*`. The one the player's captions write on their items,
+    /// `data-player-track`, is read from inside the player, where a page places no menu of its own.
+    public struct ScriptData: Sendable {
+      let attribute: DataAttribute
+
+      public init(
+        name: StaticString, value: String, fileID: StaticString = #fileID, line: UInt = #line
+      ) {
+        attribute = DataAttribute(name: name, value: value, fileID: fileID, line: line)
       }
     }
   }

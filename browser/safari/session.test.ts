@@ -1033,6 +1033,47 @@ exec "${driver.program}" "$@"
   );
 });
 
+// package.json names @wdio/logger for safari.ts to set the levels of webdriver's loggers by name (openWebDriver), and it
+// names the version webdriver depends on, so npm installs the one copy: each logger a name stands for is made by the
+// module webdriver loads. At another version npm nests webdriver's own under webdriver, @wdio/config and @wdio/utils,
+// and a level set here reaches those through loglevel's one registry alone, which the test above still passed on
+// (2026-12-31): so it is held by the lockfile, where it is decided.
+test("package.json's @wdio/logger is webdriver's own, the one copy the lockfile installs", () => {
+  const lock: unknown = JSON.parse(readFileSync(join(root, "package-lock.json"), "utf8"));
+  assert.ok(typeof lock === "object" && lock !== null && "packages" in lock, "package-lock.json holds no packages");
+  const packages: unknown = lock.packages;
+  assert.ok(
+    typeof packages === "object" && packages !== null && !Array.isArray(packages),
+    "package-lock.json's packages is no object",
+  );
+  // the entry of one path of the lockfile, an object, refused where the lockfile holds none there
+  const entry = (path: string): object => {
+    const value: unknown = Reflect.get(packages, path);
+    assert.ok(typeof value === "object" && value !== null, `package-lock.json holds no entry ${path}`);
+    return value;
+  };
+  assert.deepEqual(
+    Object.keys(packages).filter((path) => path.endsWith("node_modules/@wdio/logger")),
+    ["node_modules/@wdio/logger"],
+    "the lockfile installs a copy of @wdio/logger beneath another package: write in package.json the version webdriver depends on, then npm install webdriver@<version> @wdio/logger@<version> --save-exact",
+  );
+  const logger = entry("node_modules/@wdio/logger");
+  const webdriver = entry("node_modules/webdriver");
+  assert.ok("version" in logger && typeof logger.version === "string", "the lockfile's @wdio/logger holds no version");
+  assert.ok(
+    "dependencies" in webdriver &&
+      typeof webdriver.dependencies === "object" &&
+      webdriver.dependencies !== null &&
+      "@wdio/logger" in webdriver.dependencies,
+    "the lockfile's webdriver depends on no @wdio/logger",
+  );
+  assert.equal(
+    logger.version,
+    webdriver.dependencies["@wdio/logger"],
+    "the lockfile's @wdio/logger is not at the version webdriver depends on: write in package.json the version webdriver names, then npm install @wdio/logger@<version> --save-exact",
+  );
+});
+
 // ps's lines as macOS 27.3.1 prints them, a Safari of three days, its helpers, an iPhone's, one that has ended and the
 // reader's own command among them
 const psLines = `    1     0 03-04:05:06 Ss   /sbin/launchd

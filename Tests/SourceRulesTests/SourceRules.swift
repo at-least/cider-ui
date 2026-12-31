@@ -3,7 +3,9 @@ import SourceRules
 let allowedImports: Set<String> = ["TypedHTML", "CiderKit", "CiderIcons"]
 
 /// TypedHTML's library rules and decision 83's.
-func libraryFindings(in source: String, isKitFile: Bool = false) -> [SourceFinding] {
+func libraryFindings(
+  in source: String, isKitFile: Bool = false, isRefusalsFile: Bool = false
+) -> [SourceFinding] {
   let tokens = lex(source)
   let kitNames =
     isKitFile
@@ -15,9 +17,23 @@ func libraryFindings(in source: String, isKitFile: Bool = false) -> [SourceFindi
     }
   return
     (sourceFindings(tokens, allowedImports: allowedImports) + kitNames
-    + blankTextFindings(in: tokens))
+    + blankTextFindings(in: tokens)
+    + (isRefusalsFile ? [] : computedContentFindings(in: tokens)))
     .sorted {
       $0.line < $1.line
+    }
+}
+
+/// Decision 85: a part builds its elements in its init and stores them, so a `var content` that builds them again at
+/// each read is refused. Each set's Refusals.swift is passed by `theLibraryBreaksNoSourceRule`: an unavailable
+/// conformance there has no init, and its content is the refusal.
+private func computedContentFindings(in tokens: [Token]) -> [SourceFinding] {
+  tokens.indices.dropLast(1).filter { tokens[$0].code == "var" && tokens[$0 + 1].code == "content" }
+    .map {
+      SourceFinding(
+        line: tokens[$0].line, problem: "var content",
+        fix: "a part builds its content in its init and stores it: public let content (decision 85)"
+      )
     }
 }
 

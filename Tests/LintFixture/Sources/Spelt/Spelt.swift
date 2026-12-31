@@ -22,3 +22,4 @@ func written(isWide: Bool) -> [PillButton] {
 }
 
 let page = Page(lang: "en", title: "Store", main: [], mainClass: ["cui-global-footer"])
+let popover: Class = "cui-console-popover"

@@ -144,7 +144,13 @@ A new mistake gets a fixture and a row here, its refusal added before the code t
 | console-link-download-bool | extra argument 'download' in call | no → yes |
 | console-link-href-from-id | same | yes → yes |
 | console-list-row-detail-from-string | compiled: detail: took a String, an empty one left out and a blank one an empty line | no → yes |
+| console-menu-action-from-string | cannot convert value of type 'String' to expected argument type 'ConsoleMenu.Action' | no → yes |
 | console-menu-closed-from-string | cannot convert value of type 'String' to expected argument type 'Words' | no → yes |
+| console-menu-command-for-string | cannot convert value of type 'String' to expected argument type 'ID' | no → yes |
+| console-menu-command-from-string-variable | cannot convert value of type 'String' to expected argument type 'ButtonCommand' | no → yes |
+| console-menu-item-dataset | extra argument 'dataset' in call | no → yes |
+| console-menu-item-href | extra argument 'href' in call | no → yes |
+| console-menu-link-from-string-variable | cannot convert value of type 'String' to expected argument type 'URLValue' | no → yes |
 | console-menu-without-column | missing argument for parameter 'column' in call | no → yes |
 | console-message-blocks-in-line | cannot convert value of type 'Div' to expected element type 'Array<any Phrasing>.ArrayLiteralElement' (aka 'any Phrasing') | no → yes |
 | console-message-class-hx-preserve | argument 'hx' must precede argument 'class' | no → yes |
@@ -165,6 +171,8 @@ A new mistake gets a fixture and a row here, its refusal added before the code t
 | console-page-stylesheet | same | yes → yes |
 | console-page-title-and-children | extra arguments at positions #2, #3 in call | no → yes |
 | console-page-without-content | missing argument for parameter 'content' in call | no → yes |
+| console-play-button-dataset | extra argument 'dataset' in call | no → yes |
+| console-player-dataset | extra argument 'dataset' in call | no → yes |
 | console-player-script-text | cannot find 'ConsolePlayerScript' in scope | no → yes |
 | console-player-without-labels | missing argument for parameter 'labels' in call | no → yes |
 | console-scheme-class | same | no → no: `class` is `ConsoleScheme`'s internal member: a public unavailable one would redeclare it |

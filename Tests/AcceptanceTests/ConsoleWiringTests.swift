@@ -436,7 +436,8 @@ private func owner(of axis: ConsoleChart.Axis) -> ConsoleChart {
   #expect(part.check().isEmpty, "\(part.check())")
 }
 
-private let playerLabels = ConsolePlayer.Labels(
+/// A player's control names, in English, for the tests that write a player.
+let playerLabels = ConsolePlayer.Labels(
   play: "Play", pause: "Pause", scrubber: "Position", fullScreen: "Full screen",
   exitFullScreen: "Exit full screen")
 
@@ -476,7 +477,7 @@ private let playerLabels = ConsolePlayer.Labels(
     #"<div id="film-captions" class="cui-console-popover" popover="auto">"#,
     #"aria-pressed="false" data-player-track="">"#, #"aria-pressed="false" data-player-track="0">"#,
     #"aria-pressed="true" data-player-track="1">"#,
-    #"<span class="cui-console-menu-label" lang="de">Deutsch</span>"#,
+    #"<span class="cui-console-menu-label"><span lang="de">Deutsch</span></span>"#,
   ] {
     #expect(got.contains(want), "wanted \(want) in: \(got)")
   }
@@ -539,16 +540,28 @@ private func menuItem(_ item: ConsoleMenu.Item) throws -> String {
   let got = try menuItem(
     ConsoleMenu.Item(
       label: "Löschen…", action: .command(.showModal, for: "delete"), lang: "de", id: "ask",
-      scriptData: [ConsoleButton.ScriptData(name: "row", value: "12")]))
+      scriptData: [ConsoleMenu.Item.ScriptData(name: "row", value: "12")]))
   #expect(
     got
-      == #"<button command="show-modal" commandfor="delete" type="button" id="ask" class="cui-console-menu-item" data-row="12"><span class="cui-console-menu-label" lang="de">Löschen…</span></button>"#,
+      == #"<button command="show-modal" commandfor="delete" type="button" id="ask" class="cui-console-menu-item" data-row="12"><span class="cui-console-menu-label"><span lang="de">Löschen…</span></span></button>"#,
+    "got: \(got)")
+}
+
+/// `lang:` is the label's alone: a closed item's reason is in the page's language, so the label's language is not
+/// written around it, for a reader's voice and a `:lang()` rule.
+@Test func aMenusClosedItemSaysItsLabelsLanguageOnTheLabelAlone() throws {
+  let got = try menuItem(
+    ConsoleMenu.Item(label: "Löschen", action: .closed(because: "A run is under way."), lang: "de"))
+  #expect(
+    got
+      == #"<button type="button" class="cui-console-menu-item" aria-disabled="true"><span class="cui-console-menu-label"><span lang="de">Löschen</span><span class="cui-console-menu-reason">A run is under way.</span></span></button>"#,
     "got: \(got)")
 }
 
 @Test func aPlayButtonOfAnAriaLabelIsItsMarkAloneAndOneOfWordsHoldsBoth() {
   let mark = ConsolePlayButton(
-    ariaLabel: "Play the opening", scriptData: [ConsoleButton.ScriptData(name: "clip", value: "7")])
+    ariaLabel: "Play the opening",
+    scriptData: [ConsolePlayButton.ScriptData(name: "clip", value: "7")])
   let gotMark = mark.render().html
   #expect(
     gotMark.contains(

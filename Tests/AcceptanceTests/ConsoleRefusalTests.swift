@@ -123,6 +123,85 @@ import TypedHTML
   #expect(!got.html.isEmpty)
 }
 
+/// Decision 96: the player's script writes `data-state` and `data-controls` on the player, and console-player.css draws by
+/// them, so a page's script data of either name is refused, naming what sets it.
+@Test(arguments: [
+  ("state", "data-state is the player's own, set by its script, as the video plays"),
+  (
+    "controls",
+    "data-controls is the player's own, set by its script, as the controls hide and show"
+  ),
+])
+func aPlayersScriptDataOfANameItsScriptWritesIsRefused(name: StaticString, rule: String) {
+  let line = #line + 1
+  let part = owner(of: ConsolePlayer.ScriptData(name: name, value: "playing", line: UInt(line)))
+  let got = written(part)
+  let message =
+    "ConsolePlayer.ScriptData name \"\(name)\": \(rule); give the page's script a name of its own"
+  for refusals in [got.checked, got.rendered] {
+    #expect(refusals.contains { $0.isAt(#fileID, line, rule: message) }, "\(refusals)")
+  }
+  #expect(!got.html.contains("data-\(name)"), "got: \(got.html)")
+}
+
+/// The player has no `size:`, `variant:`, `destructive:` or `confirm:`, and console-player.css selects none of those, so a
+/// button's name on it is the page's own, as a button's `variant` is a code's.
+@Test(arguments: [("size", "lg"), ("variant", "plain"), ("confirm-action", "Delete")])
+func aPlayersScriptDataOfAButtonsNameIsThePages(name: StaticString, value: String) {
+  let player = ConsolePlayer(
+    id: "film", title: "Clip", src: "/boat.mp4", labels: playerLabels,
+    scriptData: [ConsolePlayer.ScriptData(name: name, value: value)])
+  let got = written(player)
+  #expect(got.checked.isEmpty, "\(got.checked)")
+  #expect(got.rendered.isEmpty, "\(got.rendered)")
+  #expect(got.html.contains("data-\(name)=\"\(value)\""), "got: \(got.html)")
+}
+
+/// The play button wears the console button's class, so console-button.css draws `data-size`, `data-variant` and
+/// `data-color` on it, and its page's script writes `data-state` as it plays: each is refused, naming what sets it, which
+/// for a variant and a color is no parameter, as a play button is always filled and never destructive.
+@Test(arguments: [
+  (
+    "size",
+    "data-size is the play button's own, set by which of its inits is called: the mark alone is large, the mark with words small"
+  ),
+  ("state", "data-state is the play button's own, set by the page's script, as it plays"),
+  (
+    "variant",
+    "data-variant is the play button's own, set by no parameter: a play button is always filled"
+  ),
+  (
+    "color",
+    "data-color is the play button's own, set by no parameter: a play button is never destructive"
+  ),
+])
+func aPlayButtonsScriptDataOfANameItsSheetDrawsIsRefused(name: StaticString, rule: String) {
+  let line = #line + 1
+  let part = owner(of: ConsolePlayButton.ScriptData(name: name, value: "x", line: UInt(line)))
+  let got = written(part)
+  let message =
+    "ConsolePlayButton.ScriptData name \"\(name)\": \(rule); give the page's script a name of its own"
+  for refusals in [got.checked, got.rendered] {
+    #expect(refusals.contains { $0.isAt(#fileID, line, rule: message) }, "\(refusals)")
+  }
+  #expect(!got.html.contains("data-\(name)=\"x\""), "got: \(got.html)")
+}
+
+/// console-menu.css selects no `data-*`, and the player's captions read `data-player-track` from inside the player, where
+/// a page places no menu: a menu item's script data refuses no name.
+@Test func aMenuItemsScriptDataRefusesNoName() {
+  let item = ConsoleMenu.Item(
+    label: "Open", action: .button(),
+    scriptData: [
+      ConsoleMenu.Item.ScriptData(name: "variant", value: "x"),
+      ConsoleMenu.Item.ScriptData(name: "player-track", value: "1"),
+    ])
+  let got = written(ConsoleMenu(id: "menu", column: ConsoleMenu.Column(item: item)))
+  #expect(got.checked.isEmpty, "\(got.checked)")
+  #expect(got.rendered.isEmpty, "\(got.rendered)")
+  #expect(got.html.contains(#"data-variant="x" data-player-track="1""#), "got: \(got.html)")
+}
+
 @Test func aTablesBodyOutOfBandWithNoIDIsRefusedOnItsLine() {
   let line = #line + 1
   let part = owner(of: ConsoleTableBody(hx: Hx(swapOOB: .replace)))
@@ -1130,6 +1209,15 @@ private func owner(of data: ConsoleButton.ScriptData) -> ConsoleButton {
   ConsoleButton(label: "Run", action: .button(), scriptData: [data])
 }
 
+private func owner(of data: ConsolePlayer.ScriptData) -> ConsolePlayer {
+  ConsolePlayer(
+    id: "film", title: "Clip", src: "/boat.mp4", labels: playerLabels, scriptData: [data])
+}
+
+private func owner(of data: ConsolePlayButton.ScriptData) -> ConsolePlayButton {
+  ConsolePlayButton(ariaLabel: "Play", scriptData: [data])
+}
+
 private func owner(of confirm: ConsoleConfirm) -> ConsoleButton {
   ConsoleButton(
     label: "Delete", action: .button(), hx: Hx(request: .post("/jobs/12/delete")), confirm: confirm)
@@ -1248,52 +1336,79 @@ private func owner(of page: ConsolePage) -> Document {
   let loss = ["both preserve: true, by which htmx keeps the page's element of this id"]
   let ask = ConsoleConfirm(question: "Run it?", action: "Run")
   let close = ConsoleButton(label: "Close", action: .submit())
-  let parts: [(name: String, part: any Flow, rules: [String])] = [
-    ("ConsoleButton", ConsoleButton(label: "Run", action: .link("/run"), hx: hx, line: line), noID),
+  // the parameter as each refusal names it, which for an enum case's payload spells the case
+  let parts: [(parameter: String, part: any Flow, rules: [String])] = [
     (
-      "ConsoleButton",
+      "ConsoleButton hx", ConsoleButton(label: "Run", action: .link("/run"), hx: hx, line: line),
+      noID
+    ),
+    (
+      "ConsoleButton hx",
       ConsoleButton(label: "Run", action: .button(), hx: hx, confirm: ask, line: line), noID
     ),
     (
-      "ConsoleButton",
+      "ConsoleButton hx",
       ConsoleButton(label: "Run", action: .button(), id: "run", hx: hx, confirm: nil, line: line),
       loss
     ),
-    ("ConsoleCheckbox", ConsoleCheckbox(label: "All", name: "all", hx: hx, line: line), noID),
+    ("ConsoleCheckbox hx", ConsoleCheckbox(label: "All", name: "all", hx: hx, line: line), noID),
     (
-      "ConsoleCheckbox",
+      "ConsoleCheckbox hx",
       ConsoleCheckbox(ariaLabel: "All", name: "all", id: "all", hx: hx, line: line), loss
     ),
     (
-      "ConsoleDialog", ConsoleDialog(id: "ask", title: "Ask", action: close, hx: hx, line: line),
-      loss
+      "ConsoleDialog hx",
+      ConsoleDialog(id: "ask", title: "Ask", action: close, hx: hx, line: line), loss
     ),
     (
-      "ConsoleField",
+      "ConsoleField hx",
       ConsoleField(label: "Name", id: "name", control: .input(), hx: hx, line: line), loss
     ),
     (
-      "ConsoleField",
+      "ConsoleField hx",
       ConsoleField(label: "Text", id: "text", control: .textarea(), hx: hx, line: line), loss
     ),
     (
-      "ConsoleField",
+      "ConsoleField hx",
       ConsoleField(label: "Kind", id: "kind", control: .select(options: []), hx: hx, line: line),
       loss
     ),
-    ("ConsoleForm", ConsoleForm(hx: hx, confirm: ask, children: [], line: line), noID),
-    ("ConsoleForm", ConsoleForm(hx: hx, confirm: ask, id: "form", children: [], line: line), loss),
-    ("ConsoleTableBody", owner(of: ConsoleTableBody(hx: hx, line: line)), noID),
-    ("ConsoleTableBody", owner(of: ConsoleTableBody(id: "jobs", hx: hx, line: line)), loss),
+    ("ConsoleForm hx", ConsoleForm(hx: hx, confirm: ask, children: [], line: line), noID),
+    (
+      "ConsoleForm hx", ConsoleForm(hx: hx, confirm: ask, id: "form", children: [], line: line),
+      loss
+    ),
+    ("ConsoleSwitch hx", ConsoleSwitch(label: "All", name: "all", hx: hx, line: line), noID),
+    (
+      "ConsoleSwitch hx",
+      ConsoleSwitch(ariaLabel: "All", name: "all", id: "all", hx: hx, line: line), loss
+    ),
+    (
+      "ConsoleMenu.Item .button(hx:)",
+      ConsoleMenu(
+        id: "actions",
+        column: ConsoleMenu.Column(
+          item: ConsoleMenu.Item(label: "All", action: .button(hx: hx), line: line))), noID
+    ),
+    (
+      "ConsoleMenu.Item .button(hx:)",
+      ConsoleMenu(
+        id: "actions",
+        column: ConsoleMenu.Column(
+          item: ConsoleMenu.Item(label: "All", action: .button(hx: hx), id: "all", line: line))),
+      loss
+    ),
+    ("ConsoleTableBody hx", owner(of: ConsoleTableBody(hx: hx, line: line)), noID),
+    ("ConsoleTableBody hx", owner(of: ConsoleTableBody(id: "jobs", hx: hx, line: line)), loss),
   ]
-  for (name, part, rules) in parts {
+  for (parameter, part, rules) in parts {
     let got = written(part)
     for refusals in [got.checked, got.rendered] {
-      #expect(refusals.count == rules.count, "\(name): \(refusals)")
+      #expect(refusals.count == rules.count, "\(parameter): \(refusals)")
       for rule in rules {
         #expect(
-          refusals.contains { $0.isAt(#fileID, Int(line), rule: "\(name) hx: \(rule)") },
-          "\(name): \(refusals)")
+          refusals.contains { $0.isAt(#fileID, Int(line), rule: "\(parameter): \(rule)") },
+          "\(parameter): \(refusals)")
       }
     }
   }

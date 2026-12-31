@@ -27,6 +27,48 @@ extension ConsoleButton {
   public typealias Command = ButtonCommand
 }
 
+@available(
+  *, unavailable,
+  message:
+    "an Action is .link(\"/path\"), .button(hx:), .command(.showModal, for: id) or .closed(because: \"why\")"
+)
+extension ConsoleMenu.Action: ExpressibleByStringLiteral {
+  public init(stringLiteral value: String) {
+    fatalError("unavailable")
+  }
+}
+
+extension ConsoleMenu.Action {
+  @available(
+    *, unavailable,
+    message:
+      "link takes a URLValue, not a String: write .link(URLValue(text)) for a URL made at run time"
+  )
+  public static func link(_ href: String) -> Self {
+    fatalError("unavailable")
+  }
+
+  @available(
+    *, unavailable,
+    message:
+      "command's for takes an ID, not a String: pass along the dialog's ID, or write \"\\(text)\" for a String known to be one token"
+  )
+  public static func command(_ command: ButtonCommand, for target: String) -> Self {
+    fatalError("unavailable")
+  }
+
+  @available(
+    *, unavailable,
+    message:
+      "a command is TypedHTML's ButtonCommand, HTML's keyword: .command(.showModal, for: id), .close or .requestClose, or .custom(\"--name\") for the page's script"
+  )
+  public static func command<Target>(
+    _ command: String, for target: Target
+  ) -> Self {
+    fatalError("unavailable")
+  }
+}
+
 extension ConsoleButton.Action {
   @available(
     *, unavailable,

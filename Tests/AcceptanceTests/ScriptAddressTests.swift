@@ -14,7 +14,9 @@ private let siteNames = [
 private let consoleNames = [
   "ConsoleSidebar home", "ConsoleSidebar.Item href", "ConsoleContent.Back href",
   "ConsoleTabs.Tab href", "ConsoleButton action's URL", "ConsoleLink href",
-  "ConsoleTableCell href", "ConsoleStrip.Cell href", "ConsoleMenu.Item link",
+  "ConsoleTableCell href", "ConsoleStrip.Cell href", "ConsoleMenu.Item link", "ConsoleArtwork src",
+  "ConsoleStrip.Picture src", "ConsolePlayer src", "ConsolePlayer poster",
+  "ConsolePlayer.Track src",
 ]
 
 @Sendable private func sitePage(url: String) -> Document {
@@ -71,12 +73,29 @@ private let consoleNames = [
           id: "actions",
           column: ConsoleMenu.Column(
             item: ConsoleMenu.Item(label: "Open", action: .link(address), line: 9))),
+        ConsoleArtwork(src: address, alt: .text("The harbor"), line: 10),
+        ConsoleStrip(
+          ariaLabel: "Shots",
+          group: ConsoleStrip.Group(
+            cell: ConsoleStrip.Cell(
+              label: "Boat", href: "/boat",
+              picture: ConsoleStrip.Picture(src: address, alt: .text("The boat"), line: 11)))),
+        ConsolePlayer(id: "clip", title: "Clip", src: address, labels: playerLabels, line: 12),
+        ConsolePlayer(
+          id: "still", title: "Still", src: "/still.mp4", poster: address, labels: playerLabels,
+          line: 13),
+        ConsolePlayer(
+          id: "clips", title: "Clips", src: "/clips.mp4", labels: playerLabels,
+          captions: ConsolePlayer.Captions(
+            ariaLabel: "Captions", off: "Off",
+            track: ConsolePlayer.Track(label: "English", srclang: "en", src: address, line: 14)),
+          line: 15),
       ])
   ).document
 }
 
 /// Each part that takes an `hx:`, by the line of its `Hx`, as it is the request that holds the address.
-@Sendable private func requestingPage(url: String) -> Document {
+@Sendable private func consoleRequestingPage(url: String) -> Document {
   let address = URLValue(url)
   func request(_ line: UInt) -> Hx { Hx(request: .post(address), line: line) }
   let table = ConsoleTable(
@@ -106,6 +125,12 @@ private let consoleNames = [
         ConsoleForm(
           hx: request(11), confirm: ConsoleConfirm(question: "Send it?", action: "Send"),
           children: [ConsoleButton(label: "Send", action: .submit())]),
+        ConsoleSwitch(label: "Paid", name: "paid", hx: request(12)),
+        ConsoleSwitch(ariaLabel: "Select", name: "selected", hx: request(13)),
+        ConsoleMenu(
+          id: "actions",
+          column: ConsoleMenu.Column(
+            item: ConsoleMenu.Item(label: "Run", action: .button(hx: request(14))))),
       ])
   ).document
 }
@@ -127,7 +152,7 @@ private func refusesEach(_ names: [String?], in refusals: [Refusal]) -> Bool {
 
 @Test(arguments: [
   (sitePage, siteNames), (consolePage, consoleNames),
-  (requestingPage, [String?](repeating: nil, count: 11)),
+  (consoleRequestingPage, [String?](repeating: nil, count: 14)),
 ])
 func anAddressThatABrowserRunsIsRefusedAtTheLineAndByTheNameOfEachParameterThatTakesIt(
   page: @Sendable (String) -> Document, names: [String?]
