@@ -182,10 +182,16 @@ private func everyPart(of record: Record) -> [BlankPart] {
         column: ConsoleMenu.Column(
           title: words,
           item: ConsoleMenu.Item(label: words, action: .link(href), checked: true, lang: lang),
-          otherItems: [ConsoleMenu.Item(label: words, action: .closed(because: words))])),
+          otherItems: [
+            ConsoleMenu.Item(label: words, action: .closed(because: words)),
+            ConsoleMenu.Item(
+              label: words, action: .command(.showModal, for: id),
+              scriptData: [ConsoleMenu.Item.ScriptData(name: "row", value: record.name)]),
+          ])),
       refused: [
         "ConsoleMenu id: \(emptyID)", "ConsoleMenu.Item link \(blankURL)",
         "ConsoleMenu.Item lang: LanguageTag: a language tag is",
+        "ConsoleMenu.Item .command(for:): \(emptyID)",
       ]),
     BlankPart(
       part: ConsoleMessage(content: .line([record.name]), preservedID: id),
@@ -197,7 +203,9 @@ private func everyPart(of record: Record) -> [BlankPart] {
       ).document,
       refused: ["ConsolePage lang: LanguageTag: a language tag"]),
     BlankPart(
-      part: ConsolePlayButton(ariaLabel: words, id: id),
+      part: ConsolePlayButton(
+        ariaLabel: words, id: id,
+        scriptData: [ConsolePlayButton.ScriptData(name: "clip", value: record.name)]),
       refused: ["ConsolePlayButton id: \(emptyID)"]),
     BlankPart(part: ConsolePlayButton(paused: words, playing: words), refused: []),
     BlankPart(

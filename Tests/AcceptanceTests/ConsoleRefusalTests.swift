@@ -202,10 +202,6 @@ func aPlayButtonsScriptDataOfANameItsSheetDrawsIsRefused(name: StaticString, rul
   #expect(got.html.contains(#"data-variant="x" data-player-track="1""#), "got: \(got.html)")
 }
 
-private let playerLabels = ConsolePlayer.Labels(
-  play: "Play", pause: "Pause", scrubber: "Position", fullScreen: "Full screen",
-  exitFullScreen: "Exit full screen")
-
 @Test func aTablesBodyOutOfBandWithNoIDIsRefusedOnItsLine() {
   let line = #line + 1
   let part = owner(of: ConsoleTableBody(hx: Hx(swapOOB: .replace)))
@@ -1340,52 +1336,79 @@ private func owner(of page: ConsolePage) -> Document {
   let loss = ["both preserve: true, by which htmx keeps the page's element of this id"]
   let ask = ConsoleConfirm(question: "Run it?", action: "Run")
   let close = ConsoleButton(label: "Close", action: .submit())
-  let parts: [(name: String, part: any Flow, rules: [String])] = [
-    ("ConsoleButton", ConsoleButton(label: "Run", action: .link("/run"), hx: hx, line: line), noID),
+  // the parameter as each refusal names it, which for an enum case's payload spells the case
+  let parts: [(parameter: String, part: any Flow, rules: [String])] = [
     (
-      "ConsoleButton",
+      "ConsoleButton hx", ConsoleButton(label: "Run", action: .link("/run"), hx: hx, line: line),
+      noID
+    ),
+    (
+      "ConsoleButton hx",
       ConsoleButton(label: "Run", action: .button(), hx: hx, confirm: ask, line: line), noID
     ),
     (
-      "ConsoleButton",
+      "ConsoleButton hx",
       ConsoleButton(label: "Run", action: .button(), id: "run", hx: hx, confirm: nil, line: line),
       loss
     ),
-    ("ConsoleCheckbox", ConsoleCheckbox(label: "All", name: "all", hx: hx, line: line), noID),
+    ("ConsoleCheckbox hx", ConsoleCheckbox(label: "All", name: "all", hx: hx, line: line), noID),
     (
-      "ConsoleCheckbox",
+      "ConsoleCheckbox hx",
       ConsoleCheckbox(ariaLabel: "All", name: "all", id: "all", hx: hx, line: line), loss
     ),
     (
-      "ConsoleDialog", ConsoleDialog(id: "ask", title: "Ask", action: close, hx: hx, line: line),
-      loss
+      "ConsoleDialog hx",
+      ConsoleDialog(id: "ask", title: "Ask", action: close, hx: hx, line: line), loss
     ),
     (
-      "ConsoleField",
+      "ConsoleField hx",
       ConsoleField(label: "Name", id: "name", control: .input(), hx: hx, line: line), loss
     ),
     (
-      "ConsoleField",
+      "ConsoleField hx",
       ConsoleField(label: "Text", id: "text", control: .textarea(), hx: hx, line: line), loss
     ),
     (
-      "ConsoleField",
+      "ConsoleField hx",
       ConsoleField(label: "Kind", id: "kind", control: .select(options: []), hx: hx, line: line),
       loss
     ),
-    ("ConsoleForm", ConsoleForm(hx: hx, confirm: ask, children: [], line: line), noID),
-    ("ConsoleForm", ConsoleForm(hx: hx, confirm: ask, id: "form", children: [], line: line), loss),
-    ("ConsoleTableBody", owner(of: ConsoleTableBody(hx: hx, line: line)), noID),
-    ("ConsoleTableBody", owner(of: ConsoleTableBody(id: "jobs", hx: hx, line: line)), loss),
+    ("ConsoleForm hx", ConsoleForm(hx: hx, confirm: ask, children: [], line: line), noID),
+    (
+      "ConsoleForm hx", ConsoleForm(hx: hx, confirm: ask, id: "form", children: [], line: line),
+      loss
+    ),
+    ("ConsoleSwitch hx", ConsoleSwitch(label: "All", name: "all", hx: hx, line: line), noID),
+    (
+      "ConsoleSwitch hx",
+      ConsoleSwitch(ariaLabel: "All", name: "all", id: "all", hx: hx, line: line), loss
+    ),
+    (
+      "ConsoleMenu.Item .button(hx:)",
+      ConsoleMenu(
+        id: "actions",
+        column: ConsoleMenu.Column(
+          item: ConsoleMenu.Item(label: "All", action: .button(hx: hx), line: line))), noID
+    ),
+    (
+      "ConsoleMenu.Item .button(hx:)",
+      ConsoleMenu(
+        id: "actions",
+        column: ConsoleMenu.Column(
+          item: ConsoleMenu.Item(label: "All", action: .button(hx: hx), id: "all", line: line))),
+      loss
+    ),
+    ("ConsoleTableBody hx", owner(of: ConsoleTableBody(hx: hx, line: line)), noID),
+    ("ConsoleTableBody hx", owner(of: ConsoleTableBody(id: "jobs", hx: hx, line: line)), loss),
   ]
-  for (name, part, rules) in parts {
+  for (parameter, part, rules) in parts {
     let got = written(part)
     for refusals in [got.checked, got.rendered] {
-      #expect(refusals.count == rules.count, "\(name): \(refusals)")
+      #expect(refusals.count == rules.count, "\(parameter): \(refusals)")
       for rule in rules {
         #expect(
-          refusals.contains { $0.isAt(#fileID, Int(line), rule: "\(name) hx: \(rule)") },
-          "\(name): \(refusals)")
+          refusals.contains { $0.isAt(#fileID, Int(line), rule: "\(parameter): \(rule)") },
+          "\(parameter): \(refusals)")
       }
     }
   }

@@ -436,7 +436,8 @@ private func owner(of axis: ConsoleChart.Axis) -> ConsoleChart {
   #expect(part.check().isEmpty, "\(part.check())")
 }
 
-private let playerLabels = ConsolePlayer.Labels(
+/// A player's control names, in English, for the tests that write a player.
+let playerLabels = ConsolePlayer.Labels(
   play: "Play", pause: "Pause", scrubber: "Position", fullScreen: "Full screen",
   exitFullScreen: "Exit full screen")
 
