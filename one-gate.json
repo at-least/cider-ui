@@ -153,6 +153,7 @@
         {
           "step": "acceptance",
           "swift-test": { "package": ".", "targets": ["AcceptanceTests"] },
+          "stops-when-silent": 60,
           "reads": [
             "Sources",
             "Plugins",
@@ -168,6 +169,7 @@
         {
           "step": "console",
           "swift-test": { "package": ".", "targets": ["CiderConsoleTests"] },
+          "stops-when-silent": 60,
           "reads": [
             "Sources",
             "Plugins",
@@ -182,6 +184,7 @@
         {
           "step": "icons",
           "swift-test": { "package": ".", "targets": ["CiderIconsTests"] },
+          "stops-when-silent": 60,
           "reads": [
             "Sources",
             "Plugins",
@@ -197,6 +200,7 @@
         {
           "step": "site",
           "swift-test": { "package": ".", "targets": ["CiderSiteTests"] },
+          "stops-when-silent": 60,
           "reads": [
             "Sources",
             "Plugins",
@@ -215,6 +219,7 @@
           "step": "source-rules",
           "why": "its tests read every document, TypeScript file and stylesheet (decision 100)",
           "swift-test": { "package": ".", "targets": ["SourceRulesTests"] },
+          "stops-when-silent": 90,
           "always-runs": true
         },
         {
