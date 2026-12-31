@@ -75,7 +75,8 @@ public struct ConsoleMenu: FlowPart {
     let refused: [KitRefusal]
 
     /// `checked:` says whether the item is the one chosen of its column; nil is an item that is no choice, which leaves no
-    /// room for a check mark. `lang:` is the label's language, where it is not the page's.
+    /// room for a check mark. `lang:` is the label's language, where it is not the page's: it is written on the label
+    /// alone, as a closed item's reason is in the page's.
     public init(
       label: Words, action: Action, checked: Bool? = nil, lang: LanguageTag? = nil, id: ID? = nil,
       scriptData: [ScriptData] = [], fileID: StaticString = #fileID,
@@ -113,13 +114,15 @@ public struct ConsoleMenu: FlowPart {
 
     fileprivate func markup(of menu: ID) -> any Phrasing {
       let (fileID, line) = (site.fileID, site.line)
-      var words: [any Phrasing] = [label]
+      let labelled: any Phrasing =
+        lang.map { Span(lang: $0, children: [label], fileID: fileID, line: line) } ?? label
+      var words: [any Phrasing] = [labelled]
       if case .closed(let because) = action {
         words += site.optionalSpan(
           Kit.menuReason, words: because.named("ConsoleMenu.Item closed(because:)", at: site))
       }
       var children: [any Phrasing] = [
-        Span(class: [Kit.menuLabel], lang: lang, children: words, fileID: fileID, line: line)
+        Span(class: [Kit.menuLabel], children: words, fileID: fileID, line: line)
       ]
       if checked != nil {
         children.insert(Lucide.check(class: [Kit.menuCheck], fileID: fileID, line: line), at: 0)

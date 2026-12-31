@@ -89,7 +89,8 @@ public struct ConsolePlayButton: PhrasingPart {
     ) {
       var refused: [KitRefusal] = []
       attribute = CallSite(fileID: fileID, line: line).scriptData(
-        name: name, value: value, typeName: "ConsolePlayButton.ScriptData", owner: "the play button",
+        name: name, value: value, typeName: "ConsolePlayButton.ScriptData",
+        owner: "the play button",
         setters: Self.setters, refusing: &refused)
       self.refused = refused
     }
