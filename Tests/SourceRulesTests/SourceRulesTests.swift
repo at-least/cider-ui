@@ -128,7 +128,11 @@ func theLibraryBreaksNoSourceRule(module: String) throws {
     // a stylesheet generated from dist/ is the CSS that defines the kit's classes, not a part naming one
     let isStylesheet = path.hasSuffix("Stylesheet.generated.swift")
     let mayNameKit = path == "Sources/\(module)/Kit.swift" || isStylesheet
-    findings += libraryFindings(in: try repositoryFile(path), isKitFile: mayNameKit).map {
+    // a refusal written by hand has no init to build in: its content is the refusal (decision 131)
+    let isRefusals = path.hasSuffix("/Refusals.swift")
+    findings += libraryFindings(
+      in: try repositoryFile(path), isKitFile: mayNameKit, isRefusalsFile: isRefusals
+    ).map {
       "\(path):\($0)"
     }
   }
@@ -196,6 +200,8 @@ func theLibraryBreaksNoSourceRule(module: String) throws {
       "2: title.isEmpty"
     ),
     ("if !title.isEmpty { P(children: [title]) }\nlet title: String", "1: title.isEmpty"),
+    ("struct A { public var content: [any Flow] { [] } }", "1: var content"),
+    ("struct A {}\nextension A { public var content: [any Flow] { [] } }", "2: var content"),
   ])
 func aPlantedLineIsRefused(source: String, want: String) {
   let got = libraryFindings(in: source).map { "\($0.line): \($0.problem)" }
@@ -228,6 +234,8 @@ func aPlantedLineIsRefused(source: String, want: String) {
     "struct A { init(label: String) { Input(value: label.isEmpty ? nil : label) }\nfunc f() { switch a { case .words(let label): P(children: [label]) } } }",
     "struct Row { let title: String }\nif !title.isEmpty { P(children: [title]) }\nlet title = words",
     "struct Row { let title: String }\nif !title.isEmpty { P(children: [title]) }\nlet title: Words",
+    "struct A { public let content: [any Flow]\nvar other: Int { 1 } }",
+    "struct A { public let content: [any Phrasing]\nfunc content(of row: Row) -> String { row.name } }",
   ])
 func aCleanShapeIsNotRefused(source: String) {
   #expect(libraryFindings(in: source).map(\.description) == [])
@@ -238,6 +246,16 @@ func aCleanShapeIsNotRefused(source: String) {
     libraryFindings(in: "static let btn: Class = \"cui-pill-button\"", isKitFile: true).map(
       \.description)
       == []
+  )
+}
+
+/// Each set's Refusals.swift: an unavailable conformance has no init, and its content is the refusal (decision 131).
+@Test func aRefusalsContentIsTheRefusalItWrites() {
+  #expect(
+    libraryFindings(
+      in: "extension A: FlowPart { public var content: [any Flow] { [KitRefusal(\"no flow\")] } }",
+      isRefusalsFile: true
+    ).map(\.description) == []
   )
 }
 
