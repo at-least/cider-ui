@@ -135,6 +135,7 @@
           "step": "unit",
           "why": "its tests read the whole repository, the documents' pointers among it",
           "node-test": { "among": ["browser", "reference"], "except": ["browser/safari/safari.test.ts"] },
+          "stops-when-silent": 60,
           "always-runs": true
         },
         {
