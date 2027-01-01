@@ -7,8 +7,8 @@ import { fontStack, readShipped, sweepDocument } from "../harness/document.ts";
 import { focus } from "../harness/input.ts";
 import { readKitSources } from "../harness/lint.ts";
 import { same } from "../harness/normalize.ts";
-import { openDocument, type PageOptions, playwrightDriver, type Settings } from "../harness/page.ts";
-import { sets } from "../harness/parts.ts";
+import { open, openDocument, type PageOptions, playwrightDriver, type Settings } from "../harness/page.ts";
+import { framed, readExamples, sets } from "../harness/parts.ts";
 import { defaultHeight } from "../harness/plan.ts";
 import { sweepSheet } from "../harness/sheets.ts";
 import { one, style } from "../harness/sweep.ts";
@@ -429,4 +429,69 @@ test("under reduced motion a spinner still turns and another animation ends at o
     ).toBe("0.001s");
     await page.context().close();
   }
+});
+
+test("what a link brings into view on a ConsoleCanvas stands clear of its bar, at every width, under a mouse and a finger", async ({
+  browser,
+}) => {
+  // in a console page's type, which the back link's height is from
+  const canvases = readExamples()
+    .filter(({ part }) => part === "console-canvas")
+    .map((example) => ({ id: example.id, shown: framed(example) }));
+  expect(
+    canvases.map(({ id }) => id),
+    "the canvas's examples",
+  ).toEqual(["canvas", "tabs"]);
+  const small = ' data-size="sm"';
+  const bars = [
+    ...canvases.map(({ id, shown }) => ({ what: id, shown })),
+    // a button as ConsoleButton writes it where no size is given, taller than the examples' small one
+    ...canvases.map(({ id, shown }) => {
+      expect(shown, `${id} holds a small button`).toContain(small);
+      return { what: `${id} with a medium button`, shown: shown.replace(small, "") };
+    }),
+  ];
+  const tall = `<div style="height: 3000px"></div>`;
+  const covered: string[] = [];
+  for (const { what, shown } of bars) {
+    const example = shown.replace("</main>", `${tall}<h2 id="target">Target</h2>${tall}</main>`);
+    expect(example, `${what} has a target in its <main>`).toContain('id="target"');
+    for (const { width, touch } of [
+      { width: 1440, touch: false },
+      { width: 641, touch: false },
+      { width: 640, touch: false },
+      { width: 390, touch: false },
+      { width: 1024, touch: true },
+      { width: 641, touch: true },
+      { width: 640, touch: true },
+      { width: 390, touch: true },
+    ]) {
+      const page = await open(
+        browser,
+        "console",
+        { example, dark: false, lang: "en" },
+        { ...desktop, width, touch, reducedMotion: true },
+      );
+      const at = await page.evaluate(() => {
+        const box = (selector: string): DOMRect => {
+          const found = document.querySelector(selector);
+          if (found === null) {
+            throw new Error(`the page has no ${selector}`);
+          }
+          return found.getBoundingClientRect();
+        };
+        document.querySelector("#target")?.scrollIntoView();
+        const bar = box(".cui-console-canvas-bar");
+        return { scrolled: window.scrollY, top: bar.top, bottom: bar.bottom, target: box("#target").top };
+      });
+      const where = `${what}, ${String(width)}px, ${touch ? "a finger" : "a mouse"}`;
+      expect(at.scrolled, `${where}: the page scrolled`).toBeGreaterThan(0);
+      expect(at.top, `${where}: the bar stays at the window's top`).toBe(0);
+      if (at.target < at.bottom) {
+        covered.push(`${where}: the target at ${String(at.target)}px, the bar to ${String(at.bottom)}px`);
+      }
+      await page.context().close();
+    }
+  }
+  expect(covered, "targets that stand under the bar").toEqual([]);
 });

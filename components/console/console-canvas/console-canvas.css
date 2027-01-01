@@ -1,7 +1,19 @@
 @layer base {
-  /* as tall as the bar's one row, so that what a link or Tab brings into view does not stand under it */
+  /* as tall as the bar with the kit's tabs and its medium or small buttons, under a title of one line, so that what a
+     link or Tab brings into view does not stand under it. Of two rows, it is the first row's tallest control and 39px:
+     the bar's padding, the gap and the title's line */
   :where(:root:has(.cui-console-canvas-bar)) {
-    scroll-padding-top: 50px;
+    --cui-console-canvas-bar-height: 50px;
+
+    scroll-padding-top: var(--cui-console-canvas-bar-height);
+
+    @media (width <= 640px) {
+      --cui-console-canvas-bar-height: calc(1.875rem + 39px);
+
+      @media (pointer: coarse) {
+        --cui-console-canvas-bar-height: calc(2.75rem + 39px);
+      }
+    }
   }
 }
 
