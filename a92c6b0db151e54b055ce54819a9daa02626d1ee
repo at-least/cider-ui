@@ -1,0 +1,66 @@
+https://github.com/at-least/cider-ui/actions/runs/53203095599
+-- Linux
+ciderui: browsers failed after 920s: all it printed: /home/runner/.cache/one-gate/failures/gate-3229_16902b930840a9-66ad1191/cider-ui-2027-01-01-220143-1CFB.txt
+one-gate test --all --note ended with exit status 1
+the whole output of each program that failed, whose path a line of this note names under /home/runner/.cache/one-gate/failures, is in this run's artifact failures-Linux
+-- its last lines
+swift test list lists them
+ciderui: acceptance passed (1s)
+ciderui: console: its output holds no warning of its tests
+ciderui: console: 19 tests ran, as swift test list lists them
+ciderui: console passed (1s)
+ciderui: icons: its output holds no warning of its tests
+ciderui: icons: 14 tests ran, as swift test list lists them
+ciderui: icons passed (1s)
+ciderui: site: its output holds no warning of its tests
+ciderui: site: 64 tests ran, as swift test list lists them
+ciderui: site passed (3s)
+ciderui: source-rules: its output holds no warning of its tests
+ciderui: source-rules: 68 tests ran, as swift test list lists them
+ciderui: source-rules passed (22s)
+ciderui: examples passed (0s)
+ciderui: compile-fail passed (18s)
+ciderui: plugin passed (127s)
+ciderui: plugin-mac not run here, as it is left to macOS
+ciderui: browsers failed after 920s: all it printed: /home/runner/.cache/one-gate/failures/gate-3229_16902b930840a9-66ad1191/cider-ui-2027-01-01-220143-1CFB.txt
+(109 of the 144 lines printed are left out, 0 of them marked as a failure's)
+✘ [chromium] the player's controls stay in sight of who is at one by the keyboard, while it plays (browser/player/player.spec.ts:234)
+↳ Error: expect(locator).toHaveAttribute(expected) failed
+↳
+↳ Locator:  locator('.cui-console-player')
+↳ Expected: "hidden"
+↳ Received: ""
+↳ Timeout:  5000ms
+↳
+↳ Call log:
+↳   - Expect "toHaveAttribute" with timeout 5000ms
+↳   - waiting for locator('.cui-console-player')
+↳     14 × locator resolved to <div id="film" role="group" data-state="playing" class="cui-console-player" aria-labelledby="film-title">…</div>
+↳        - unexpected value "null"
+↳
+↳
+↳   240 |   await expect(player).toHaveAttribute("data-state", "playing");
+↳   241 |   await page.clock.runFor(3000);
+↳ > 242 |   await expect(player).toHaveAttribute("data-controls", "hidden");
+↳       |                        ^
+↳   243 |   await expect(player.locator(".cui-console-player-bar")).toHaveCSS("opacity", "1");
+↳   244 |   await expect(player.locator(".cui-console-player-play")).toHaveCSS("opacity", "1");
+↳   245 |   await page.context().close();
+↳     at /home/runner/work/cider-ui/cider-ui/browser/player/player.spec.ts:242:24
+↳ rerun: npm run pw -- browser/player/player.spec.ts --project=chromium -g ' the player'\''s controls stay in sight of who is at one by the keyboard, while it plays$'
+↳ trace: /tmp/og-GFcC93/ciderui-run-17424-2027-01-01T21-46-24-025Z/output/browser-player-player-the--ef325-the-keyboard-while-it-plays-chromium/trace.zip (the container's; npx playwright show-trace reads it)
+pw: 264 skipped: the rules layout answers: one engine reads every example once
+pw: 176 skipped: a ground's contrast is the kit's colors', read once: Chromium reads every example
+pw: 48 skipped: forced colors are Chromium's emulation alone (WebKit has none; Firefox's override is a launch preference)
+pw: 34 skipped: the probe reads in Chromium, through its DevTools protocol
+pw: 22 skipped: App Store Connect is read in Chrome
+pw: 2 skipped: a case none of whose checks is read here
+pw: 2 skipped: the mouse's press is read in Chromium
+pw: 1902 passed, 1 failed, 1628 skipped in 918.1s; slowest: browser/surfaces/surfaces.spec.ts 402.3s, browser/settings/settings.spec.ts 148.9s, browser/rules/outline.spec.ts 137.1s
+pw: refused: 1 tests failed
+pw: the run's output is /tmp/og-GFcC93/ciderui-run-17424-2027-01-01T21-46-24-025Z, its caller, arguments, commit and end in run.json
+node scripts/pw.ts ended with exit status 1: mend what each failure above says, whose rerun line runs it alone
+one-gate.json says why browsers is there: every look table and sweep in Playwright's image, Chromium, WebKit and Firefox; a whole run is in that image already, and a run on the machine starts it by Docker, which the Mac has none of
+ciderui: linux passed (132s)
+gate: failed at ciderui/browsers
+gate: its times are noted on a92c6b0db151, refs/notes/gate-times/linux: one-gate times compares them
