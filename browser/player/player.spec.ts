@@ -156,6 +156,40 @@ test("the player draws the captions its menu has chosen, in their language, and 
   await page.context().close();
 });
 
+// what the script finds the player's controls by, written where no control of the player's is: on the player itself, and
+// on what it stands in
+for (const [name, value] of [
+  ["data-player-part", "full-screen"],
+  ["data-player-track", "0"],
+  ["class", "cui-console-player-play"],
+] as const) {
+  for (const outside of ["body", ".cui-console-player"]) {
+    test(`a press in the player is its control's own where ${outside} has ${name} "${value}"`, async ({ browser }) => {
+      const { page, player } = await open(browser);
+      await ready(player);
+      await page.locator(outside).evaluate(
+        (it, [attribute, written]) => {
+          it.setAttribute(attribute, `${it.getAttribute(attribute) ?? ""} ${written}`.trim());
+        },
+        [name, value] as const,
+      );
+      const english = player.getByRole("button", { name: "English", exact: true });
+      const deutsch = player.getByRole("button", { name: "Deutsch", exact: true });
+      await player.getByRole("button", { name: "Captions" }).click();
+      await expect(english, "opening the menu chooses nothing").toHaveAttribute("aria-pressed", "true");
+      await expect(player, "nor does it play").not.toHaveAttribute("data-state");
+      await deutsch.click();
+      await expect(player.locator(".cui-console-popover"), "a choice closes the menu").toBeHidden();
+      await player.getByRole("button", { name: "Captions" }).click();
+      await expect(deutsch).toHaveAttribute("aria-pressed", "true");
+      await expect(english).toHaveAttribute("aria-pressed", "false");
+      await expect(player).not.toHaveAttribute("data-state");
+      expect(await page.evaluate(() => document.fullscreenElement === null), "nothing fills the screen").toBe(true);
+      await page.context().close();
+    });
+  }
+}
+
 test("the player's controls hide under a still pointer while it plays, and a move or a pause shows them", async ({
   browser,
 }) => {
