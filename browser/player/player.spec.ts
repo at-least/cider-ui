@@ -245,6 +245,56 @@ test("the player's controls stay in sight of who is at one by the keyboard, whil
   await page.context().close();
 });
 
+// A browser fires play and pause after it has moved the video, and another of its events may come first and draw the new
+// state, or after the still has ended: the still is to start and end as the state is drawn, from whichever event, and a
+// play or a pause that comes late is to change nothing. The browser's own play and pause are caught at the window, which a
+// capture listener hears before the document's, and are let no further: each is waited for, so what the test sends meets
+// the script alone, and no event of the browser's stands between two steps
+test("the player's still starts and ends as its state is drawn, whichever event drew it, and a late play or pause changes nothing", async ({
+  browser,
+}) => {
+  const { page, player, video } = await open(browser, "/", { fakeClock: true });
+  await ready(player);
+  const html = page.locator("html");
+  const caught = async (type: "play" | "pause"): Promise<void> => {
+    await page.evaluate((own) => {
+      window.addEventListener(
+        own,
+        (event) => {
+          event.stopPropagation();
+          document.documentElement.setAttribute(`data-${own}-caught`, "");
+        },
+        { capture: true, once: true },
+      );
+    }, type);
+  };
+  const send = async (type: "play" | "pause" | "timeupdate"): Promise<void> => {
+    await video.evaluate((it: HTMLVideoElement, own) => {
+      it.dispatchEvent(new Event(own));
+    }, type);
+  };
+  await caught("play");
+  await player.getByRole("button", { name: "Play", exact: true }).click();
+  await expect(html).toHaveAttribute("data-play-caught");
+  await send("timeupdate");
+  await expect(player, "a media event before the play draws the state").toHaveAttribute("data-state", "playing");
+  await page.clock.runFor(3000);
+  await expect(player, "and starts the still, which ends").toHaveAttribute("data-controls", "hidden");
+  await send("play");
+  await expect(player, "a play that comes late shows the controls not").toHaveAttribute("data-controls", "hidden");
+  await caught("pause");
+  await video.evaluate((it: HTMLVideoElement) => {
+    it.pause();
+  });
+  await expect(html).toHaveAttribute("data-pause-caught");
+  await send("timeupdate");
+  await expect(player, "a media event before the pause draws the state").not.toHaveAttribute("data-state");
+  await expect(player, "and ends the still, showing the controls").not.toHaveAttribute("data-controls");
+  await send("pause");
+  await expect(player, "a pause that comes late changes nothing").not.toHaveAttribute("data-controls");
+  await page.context().close();
+});
+
 test("the player's full-screen button fills the screen with the player and gives it back", async ({ browser }) => {
   const { page, player } = await open(browser);
   await ready(player);

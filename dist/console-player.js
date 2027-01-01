@@ -20,11 +20,17 @@ function clock(seconds) {
 
 function draw(player) {
   const video = player.querySelector(".cui-console-player-video");
+  const wasPlaying = player.hasAttribute("data-state");
   const length = Number.isFinite(video.duration) ? video.duration : 0;
   if (video.paused) {
     player.removeAttribute("data-state");
   } else {
     player.setAttribute("data-state", "playing");
+  }
+  // the still follows the state as it is drawn, from whichever event: a browser fires play and pause after it has moved
+  // the video, and a timeupdate or a cuechange may come first and draw the new state, or after the still has ended
+  if (wasPlaying === video.paused) {
+    wake(player);
   }
   const scrubber = player.querySelector(".cui-console-player-scrubber");
   scrubber.max = String(length);
@@ -146,21 +152,7 @@ for (const type of ["pointermove", "pointerdown", "keydown"]) {
   });
 }
 
-for (const type of ["play", "pause"]) {
-  document.addEventListener(
-    type,
-    (event) => {
-      const player = playerOf(event);
-      if (player !== null) {
-        draw(player);
-        wake(player);
-      }
-    },
-    true,
-  );
-}
-
-for (const type of ["loadedmetadata", "durationchange", "timeupdate", "seeked", "emptied", "cuechange"]) {
+for (const type of ["play", "pause", "loadedmetadata", "durationchange", "timeupdate", "seeked", "emptied", "cuechange"]) {
   document.addEventListener(
     type,
     (event) => {
