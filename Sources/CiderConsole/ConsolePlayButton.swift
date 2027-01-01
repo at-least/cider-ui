@@ -78,7 +78,7 @@ public struct ConsolePlayButton: PhrasingPart {
   /// A page's `data-*` on the button, for the page's own script (decision 96). The button wears the console button's
   /// class, so console-button.css draws on it what it draws on a console button, and the names that sheet selects are
   /// refused: `data-size`, which the init called sets, `data-state`, which the page's script sets as it plays, and
-  /// `data-variant` and `data-color`, which the play button is given no way to set, as it is always filled and never
+  /// `data-variant` and `data-color`, which the play button is given no way to set, as it is always gray and never
   /// destructive.
   public struct ScriptData: Sendable {
     let attribute: DataAttribute?
@@ -111,7 +111,7 @@ public struct ConsolePlayButton: PhrasingPart {
       ConsoleButton.OwnData.size.description:
         "which of its inits is called: the mark alone is large, the mark with words small",
       state.description: "the page's script, as it plays",
-      ConsoleButton.OwnData.variant.description: "no parameter: a play button is always filled",
+      ConsoleButton.OwnData.variant.description: "no parameter: a play button is always gray",
       ConsoleButton.OwnData.color.description: "no parameter: a play button is never destructive",
     ]
   }

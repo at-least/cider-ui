@@ -159,7 +159,7 @@ func aPlayersScriptDataOfAButtonsNameIsThePages(name: StaticString, value: Strin
 
 /// The play button wears the console button's class, so console-button.css draws `data-size`, `data-variant` and
 /// `data-color` on it, and its page's script writes `data-state` as it plays: each is refused, naming what sets it, which
-/// for a variant and a color is no parameter, as a play button is always filled and never destructive.
+/// for a variant and a color is no parameter, as a play button is always gray and never destructive.
 @Test(arguments: [
   (
     "size",
@@ -168,7 +168,7 @@ func aPlayersScriptDataOfAButtonsNameIsThePages(name: StaticString, value: Strin
   ("state", "data-state is the play button's own, set by the page's script, as it plays"),
   (
     "variant",
-    "data-variant is the play button's own, set by no parameter: a play button is always filled"
+    "data-variant is the play button's own, set by no parameter: a play button is always gray"
   ),
   (
     "color",
