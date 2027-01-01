@@ -85,9 +85,13 @@ async function open(browser: Browser, at = "/", { touch = false, fakeClock = fal
   });
   const page = await context.newPage();
   if (fakeClock) {
-    await page.clock.install();
+    await page.clock.install({ time: 0 });
   }
   await page.goto(`${origin}${at}`);
+  if (fakeClock) {
+    // an installed clock runs on beside the real one: paused, it moves by runFor alone, so a still's end is exact
+    await page.clock.pauseAt(3_600_000);
+  }
   return { page, player: page.locator(".cui-console-player"), video: page.locator("video") };
 }
 
@@ -288,10 +292,15 @@ test("a finger's press on a control keeps the controls in sight and starts their
   await expect(player).not.toHaveAttribute("data-controls");
   await page.clock.runFor(2500);
   await player.getByRole("button", { name: "Captions" }).tap();
-  await page.clock.runFor(1000);
+  await page.clock.runFor(3000);
+  await expect(player, "the still ends though the menu is open").toHaveAttribute("data-controls", "hidden");
   await player.getByRole("button", { name: "Deutsch", exact: true }).tap();
   await expect(player.locator(".cui-console-popover"), "a choice closes the menu").toBeHidden();
-  await expect(player, "the choice keeps the controls in sight").not.toHaveAttribute("data-controls");
+  await expect(player, "the choice shows the controls").not.toHaveAttribute("data-controls");
+  await page.clock.runFor(2500);
+  await expect(player, "and begins a whole still").not.toHaveAttribute("data-controls");
+  await page.clock.runFor(500);
+  await expect(player, "which ends as any does").toHaveAttribute("data-controls", "hidden");
   await page.context().close();
 });
 
