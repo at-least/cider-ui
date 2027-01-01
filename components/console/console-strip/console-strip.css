@@ -64,6 +64,8 @@
     border: 2px solid transparent;
     border-radius: 16px;
     scroll-snap-align: start;
+    /* the UA sheet centers a <button>'s text, which the label and the detail inherit */
+    text-align: start;
 
     cursor: pointer;
 

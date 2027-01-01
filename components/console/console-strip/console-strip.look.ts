@@ -57,6 +57,13 @@ export const table = look(import.meta.dirname, [
         }),
       },
       {
+        target: first,
+        want: kit(
+          "its words started at its start edge on a <button> too, as on an <a>: the UA sheet centers a button's text, which the label and the detail inherit",
+          { "text-align": "start" },
+        ),
+      },
+      {
         target: current,
         want: kit("ringed in the brand's color, so that its picture shows whole", {
           "border-top-color": "oklch(0.542 0.162 251.9)",

@@ -495,3 +495,40 @@ test("what a link brings into view on a ConsoleCanvas stands clear of its bar, a
   }
   expect(covered, "targets that stand under the bar").toEqual([]);
 });
+
+// a console page on the console's sheet as it ships, the given markup its body
+async function consolePage(browser: Browser, body: string, options: Partial<PageOptions> = {}): Promise<Page> {
+  return openDocument(browser, sweepDocument(readShipped("console"), `<div class="cui-console-page">${body}</div>`), {
+    ...desktop,
+    ...options,
+  });
+}
+
+test("a strip's cell on a <button> starts its label and its detail at its start edge, as one on an <a> does", async ({
+  browser,
+}) => {
+  // the UA sheet centers a <button>'s text, which the lines a cell places in it would inherit
+  const cell = (tag: "button" | "a"): string =>
+    `<${tag} ${tag === "button" ? 'type="button"' : 'href="#shot-1-1"'} id="on-${tag}" class="cui-console-strip-item"><span class="cui-console-strip-picture"></span><span class="cui-console-strip-label">1-1</span><span class="cui-console-strip-detail">In 12 shots</span></${tag}>`;
+  const page = await consolePage(
+    browser,
+    `<nav class="cui-console-strip" aria-label="Shots"><div class="cui-console-strip-group">${cell("button")}${cell("a")}</div></nav>`,
+  );
+  for (const [tag, what] of [
+    ["button", "a <button>"],
+    ["a", "an <a>"],
+  ] as const) {
+    for (const [part, selector] of [
+      ["cell", `#on-${tag}`],
+      ["label", `#on-${tag} > .cui-console-strip-label`],
+      ["detail", `#on-${tag} > .cui-console-strip-detail`],
+    ] as const) {
+      const got = await one(page, selector, "text-align");
+      expect(
+        same("text-align", got, "start"),
+        `a strip's cell on ${what}: its ${part} aligns its text to the start edge, and reads ${got}`,
+      ).toBe(true);
+    }
+  }
+  await page.context().close();
+});
