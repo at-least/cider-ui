@@ -1,7 +1,13 @@
 import { kit, look, record } from "../../../browser/harness/look.ts";
+import type { Case } from "../../../browser/harness/plan.ts";
 import { home } from "../../../reference/apple.com/records/home.ts";
 
 const bar = ".cui-console-canvas-bar";
+
+const clearOfTwoRows = kit(
+  "what a link brings into view stands clear of a bar whose first row holds tabs or a medium button, 30px each",
+  { "scroll-padding-top": "69px" },
+);
 
 export const table = look(import.meta.dirname, [
   {
@@ -48,8 +54,46 @@ export const table = look(import.meta.dirname, [
         }),
       },
       { target: `${bar} > .cui-console-canvas-actions`, want: kit("beside the back link", { "grid-row-start": "1" }) },
+      { target: "html", want: clearOfTwoRows },
     ],
   },
+  {
+    name: "a narrow bar with tabs",
+    example: "tabs",
+    widths: [640, 390],
+    checks: [
+      { target: bar, want: kit("two rows, the first its tabs' 30px", { "box-height": "69px" }) },
+      { target: "html", want: clearOfTwoRows },
+    ],
+  },
+  ...["canvas", "tabs"].flatMap((example): Case[] => [
+    {
+      name: `${example} on a narrow touch screen`,
+      example,
+      touch: true,
+      widths: [390],
+      checks: [
+        { target: bar, want: kit("two rows, the first a finger's 44px", { "box-height": "83px" }) },
+        {
+          target: "html",
+          want: kit("what a link brings into view stands clear of the bar", { "scroll-padding-top": "83px" }),
+        },
+      ],
+    },
+    {
+      name: `${example} on a wide touch screen`,
+      example,
+      touch: true,
+      widths: [1024, 641],
+      checks: [
+        { target: bar, want: kit("one row, which a finger's 44px fits in", { "box-height": "50px" }) },
+        {
+          target: "html",
+          want: kit("what a link brings into view stands clear of the bar", { "scroll-padding-top": "50px" }),
+        },
+      ],
+    },
+  ]),
   {
     name: "tabs beside the back link",
     example: "tabs",
