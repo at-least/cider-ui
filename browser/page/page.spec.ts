@@ -532,3 +532,107 @@ test("a strip's cell on a <button> starts its label and its detail at its start 
   }
   await page.context().close();
 });
+
+// each size of a console button: the attribute that names it, the height of its one line, the height of two (the two
+// lines and the padding above and below), and the width of the box a label of two words takes two lines in: narrower than
+// the two on one line, each word fitting a line alone
+const buttonSizes = [
+  { size: "sm", attribute: ' data-size="sm"', oneLine: 22, twoLines: 32, box: 90 },
+  { size: "md", attribute: "", oneLine: 30, twoLines: 46, box: 90 },
+  { size: "lg", attribute: ' data-size="lg"', oneLine: 40, twoLines: 60, box: 120 },
+] as const;
+
+const button = (id: string, label: string, attribute = "", icon = false): string =>
+  `<button type="button" id="${id}" class="cui-console-button${icon ? " cui-console-button-icon" : ""}"${attribute}>${label}</button>`;
+
+const mark = `<svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/></svg>`;
+
+const oneLineButtons = `${buttonSizes.map(({ size, attribute }) => button(`one-${size}`, "Buy", attribute)).join("")}${button("one-icon", mark, "", true)}`;
+
+const twoLineButtons = buttonSizes
+  .map(
+    ({ size, attribute, box }) =>
+      `<div style="width: ${String(box)}px">${button(`two-${size}`, "Generate Again", attribute)}</div>`,
+  )
+  .join("");
+
+interface ButtonBox {
+  readonly height: number;
+  // what the button shows of its content, and what the content takes
+  readonly shown: number;
+  readonly content: number;
+  readonly above: number;
+  readonly below: number;
+  // the lines its label takes
+  readonly lines: number;
+}
+
+// Every function it calls is inside it: page.evaluate sends its source alone
+function readButton(selector: string): ButtonBox {
+  const el = document.querySelector(selector);
+  if (!(el instanceof HTMLElement)) {
+    throw new Error(`no element for ${selector}`);
+  }
+  const range = document.createRange();
+  range.selectNodeContents(el);
+  const computed = getComputedStyle(el);
+  return {
+    height: el.getBoundingClientRect().height,
+    shown: el.clientHeight,
+    content: el.scrollHeight,
+    above: Number.parseFloat(computed.paddingTop),
+    below: Number.parseFloat(computed.paddingBottom),
+    lines: range.getClientRects().length,
+  };
+}
+
+test("a console button of one line is exactly as tall as its size, on a mouse and 44px under a finger, and a label on two lines grows it with room above and below", async ({
+  browser,
+}) => {
+  for (const touch of [false, true]) {
+    const under = touch ? "under a finger" : "under a mouse";
+    const page = await consolePage(browser, oneLineButtons + twoLineButtons, { touch });
+    for (const { size, oneLine, twoLines } of buttonSizes) {
+      const single = await page.evaluate(readButton, `#one-${size}`);
+      expect(single.height, `a ${size} button of one line, ${under}: its height`).toBe(touch ? 44 : oneLine);
+      expect(
+        single.content <= single.shown,
+        `a ${size} button of one line, ${under}: its content fits what it shows`,
+      ).toBe(true);
+      const wrapped = await page.evaluate(readButton, `#two-${size}`);
+      const what = `a ${size} button whose label takes two lines, ${under}`;
+      expect(wrapped.lines, `${what}: the lines its label takes`).toBe(2);
+      // under a finger the least target holds where the two lines' height is under it
+      expect(wrapped.height, `${what}: its height`).toBe(touch && twoLines < 44 ? 44 : twoLines);
+      expect(wrapped.content <= wrapped.shown, `${what}: its content fits what it shows`).toBe(true);
+      expect(wrapped.above, `${what}: its padding above`).toBeGreaterThan(0);
+      expect(wrapped.below, `${what}: its padding below`).toBeGreaterThan(0);
+    }
+    const icon = await page.evaluate(readButton, "#one-icon");
+    expect(icon.height, `an icon button, ${under}: its height`).toBe(touch ? 44 : 30);
+    await page.context().close();
+  }
+});
+
+test("in forced colors a console button of one line keeps its height at every size, the edge it draws there within it", async ({
+  browser,
+  browserName,
+}) => {
+  test.skip(
+    browserName !== "chromium",
+    "forced colors are Chromium's emulation alone (WebKit has none; Firefox's override is a launch preference)",
+  );
+  const page = await consolePage(browser, oneLineButtons, { forcedColors: true });
+  for (const { size, oneLine } of buttonSizes) {
+    const read = await style(page, `#one-${size}`, ["box-height", "border-top-width"]);
+    expect(read["border-top-width"], `in forced colors, a ${size} button: its edge`).toBe("1px");
+    expect(read["box-height"], `in forced colors, a ${size} button of one line: its height`).toBe(
+      `${String(oneLine)}px`,
+    );
+  }
+  expect(
+    (await style(page, "#one-icon", ["box-height"]))["box-height"],
+    "in forced colors, an icon button: its height",
+  ).toBe("30px");
+  await page.context().close();
+});
