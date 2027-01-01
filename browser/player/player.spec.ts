@@ -85,9 +85,13 @@ async function open(browser: Browser, at = "/", { touch = false, fakeClock = fal
   });
   const page = await context.newPage();
   if (fakeClock) {
-    await page.clock.install();
+    await page.clock.install({ time: 0 });
   }
   await page.goto(`${origin}${at}`);
+  if (fakeClock) {
+    // an installed clock runs on beside the real one: paused, it moves by runFor alone, so a still's end is exact
+    await page.clock.pauseAt(3_600_000);
+  }
   return { page, player: page.locator(".cui-console-player"), video: page.locator("video") };
 }
 
@@ -155,6 +159,40 @@ test("the player draws the captions its menu has chosen, in their language, and 
   await expect(player.getByRole("button", { name: "English", exact: true })).toHaveAttribute("aria-pressed", "false");
   await page.context().close();
 });
+
+// what the script finds the player's controls by, written where no control of the player's is: on the player itself, and
+// on what it stands in
+for (const [name, value] of [
+  ["data-player-part", "full-screen"],
+  ["data-player-track", "0"],
+  ["class", "cui-console-player-play"],
+] as const) {
+  for (const outside of ["body", ".cui-console-player"]) {
+    test(`a press in the player is its control's own where ${outside} has ${name} "${value}"`, async ({ browser }) => {
+      const { page, player } = await open(browser);
+      await ready(player);
+      await page.locator(outside).evaluate(
+        (it, [attribute, written]) => {
+          it.setAttribute(attribute, `${it.getAttribute(attribute) ?? ""} ${written}`.trim());
+        },
+        [name, value] as const,
+      );
+      const english = player.getByRole("button", { name: "English", exact: true });
+      const deutsch = player.getByRole("button", { name: "Deutsch", exact: true });
+      await player.getByRole("button", { name: "Captions" }).click();
+      await expect(english, "opening the menu chooses nothing").toHaveAttribute("aria-pressed", "true");
+      await expect(player, "nor does it play").not.toHaveAttribute("data-state");
+      await deutsch.click();
+      await expect(player.locator(".cui-console-popover"), "a choice closes the menu").toBeHidden();
+      await player.getByRole("button", { name: "Captions" }).click();
+      await expect(deutsch).toHaveAttribute("aria-pressed", "true");
+      await expect(english).toHaveAttribute("aria-pressed", "false");
+      await expect(player).not.toHaveAttribute("data-state");
+      expect(await page.evaluate(() => document.fullscreenElement === null), "nothing fills the screen").toBe(true);
+      await page.context().close();
+    });
+  }
+}
 
 test("the player's controls hide under a still pointer while it plays, and a move or a pause shows them", async ({
   browser,
@@ -254,10 +292,15 @@ test("a finger's press on a control keeps the controls in sight and starts their
   await expect(player).not.toHaveAttribute("data-controls");
   await page.clock.runFor(2500);
   await player.getByRole("button", { name: "Captions" }).tap();
-  await page.clock.runFor(1000);
+  await page.clock.runFor(3000);
+  await expect(player, "the still ends though the menu is open").toHaveAttribute("data-controls", "hidden");
   await player.getByRole("button", { name: "Deutsch", exact: true }).tap();
   await expect(player.locator(".cui-console-popover"), "a choice closes the menu").toBeHidden();
-  await expect(player, "the choice keeps the controls in sight").not.toHaveAttribute("data-controls");
+  await expect(player, "the choice shows the controls").not.toHaveAttribute("data-controls");
+  await page.clock.runFor(2500);
+  await expect(player, "and begins a whole still").not.toHaveAttribute("data-controls");
+  await page.clock.runFor(500);
+  await expect(player, "which ends as any does").toHaveAttribute("data-controls", "hidden");
   await page.context().close();
 });
 

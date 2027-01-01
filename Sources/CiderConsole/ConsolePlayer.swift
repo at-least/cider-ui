@@ -181,8 +181,8 @@ public struct ConsolePlayer: FlowPart {
 
   /// A page's `data-*` on the player, for its own script (decision 96). Refused are the names the kit's script writes on
   /// a player and console-player.css draws by: `data-state`, as the video plays, and `data-controls`, as the controls
-  /// still. The names the markup writes on the player's parts, `data-player-part` and `data-player-track`, are read
-  /// from the parts alone, so on the player they are the page's.
+  /// still; and the names the markup writes on the player's own parts, by which the script finds them:
+  /// `data-player-part` and `data-player-track`.
   public struct ScriptData: Sendable {
     let attribute: DataAttribute?
     let refused: [KitRefusal]
@@ -210,6 +210,8 @@ public struct ConsolePlayer: FlowPart {
     private static let setters = [
       ConsolePlayer.state.description: "its script, as the video plays",
       ConsolePlayer.controls.description: "its script, as the controls hide and show",
+      ConsolePlayer.part.description: "its markup, on the parts its script finds by it",
+      ConsolePlayer.track.description: "its markup, on the captions' items its script finds by it",
     ]
   }
 
@@ -320,6 +322,12 @@ public struct ConsolePlayer: FlowPart {
       return event.target instanceof Element ? event.target.closest(".\(Kit.player.name)") : null;
     }
 
+    // the player's part of that selector that the event is in: one that the player is, or stands in, is the page's
+    function partOf(player, event, selector) {
+      const part = event.target.closest(selector);
+      return part !== null && part !== player && player.contains(part) ? part : null;
+    }
+
     function clock(seconds) {
       const [hours, minutes] = [Math.floor(seconds / 3600), Math.floor(seconds / 60) % 60];
       const left = String(Math.floor(seconds) % 60).padStart(2, "0");
@@ -417,12 +425,12 @@ public struct ConsolePlayer: FlowPart {
       }
       wake(player);
       const video = player.querySelector(".\(Kit.playerVideo.name)");
-      const chosen = event.target.closest("[data-\(track)]");
+      const chosen = partOf(player, event, "[data-\(track)]");
       if (event.target.matches(".\(Kit.playerOverlay.name)")) {
         toggle(video);
-      } else if (event.target.closest(".\(Kit.playerPlay.name)")) {
+      } else if (partOf(player, event, ".\(Kit.playerPlay.name)")) {
         toggle(video);
-      } else if (event.target.closest("[data-\(part)=\(fullScreen)]")) {
+      } else if (partOf(player, event, "[data-\(part)=\(fullScreen)]")) {
         if (document.fullscreenElement === player) {
           document.exitFullscreen();
         } else {

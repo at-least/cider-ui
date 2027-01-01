@@ -6,6 +6,12 @@ function playerOf(event) {
   return event.target instanceof Element ? event.target.closest(".cui-console-player") : null;
 }
 
+// the player's part of that selector that the event is in: one that the player is, or stands in, is the page's
+function partOf(player, event, selector) {
+  const part = event.target.closest(selector);
+  return part !== null && part !== player && player.contains(part) ? part : null;
+}
+
 function clock(seconds) {
   const [hours, minutes] = [Math.floor(seconds / 3600), Math.floor(seconds / 60) % 60];
   const left = String(Math.floor(seconds) % 60).padStart(2, "0");
@@ -103,12 +109,12 @@ document.addEventListener("click", (event) => {
   }
   wake(player);
   const video = player.querySelector(".cui-console-player-video");
-  const chosen = event.target.closest("[data-player-track]");
+  const chosen = partOf(player, event, "[data-player-track]");
   if (event.target.matches(".cui-console-player-overlay")) {
     toggle(video);
-  } else if (event.target.closest(".cui-console-player-play")) {
+  } else if (partOf(player, event, ".cui-console-player-play")) {
     toggle(video);
-  } else if (event.target.closest("[data-player-part=full-screen]")) {
+  } else if (partOf(player, event, "[data-player-part=full-screen]")) {
     if (document.fullscreenElement === player) {
       document.exitFullscreen();
     } else {

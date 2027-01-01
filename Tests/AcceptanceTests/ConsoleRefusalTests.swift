@@ -124,15 +124,24 @@ import TypedHTML
 }
 
 /// Decision 96: the player's script writes `data-state` and `data-controls` on the player, and console-player.css draws by
-/// them, so a page's script data of either name is refused, naming what sets it.
+/// them; its markup writes `data-player-part` and `data-player-track` on the player's own parts, where the script finds
+/// them: a page's script data of any of these names is refused, naming what sets it.
 @Test(arguments: [
   ("state", "data-state is the player's own, set by its script, as the video plays"),
   (
     "controls",
     "data-controls is the player's own, set by its script, as the controls hide and show"
   ),
+  (
+    "player-part",
+    "data-player-part is the player's own, set by its markup, on the parts its script finds by it"
+  ),
+  (
+    "player-track",
+    "data-player-track is the player's own, set by its markup, on the captions' items its script finds by it"
+  ),
 ])
-func aPlayersScriptDataOfANameItsScriptWritesIsRefused(name: StaticString, rule: String) {
+func aPlayersScriptDataOfANameThePlayerOwnsIsRefused(name: StaticString, rule: String) {
   let line = #line + 1
   let part = owner(of: ConsolePlayer.ScriptData(name: name, value: "playing", line: UInt(line)))
   let got = written(part)
@@ -141,7 +150,7 @@ func aPlayersScriptDataOfANameItsScriptWritesIsRefused(name: StaticString, rule:
   for refusals in [got.checked, got.rendered] {
     #expect(refusals.contains { $0.isAt(#fileID, line, rule: message) }, "\(refusals)")
   }
-  #expect(!got.html.contains("data-\(name)"), "got: \(got.html)")
+  #expect(!got.html.contains("data-\(name)=\"playing\""), "got: \(got.html)")
 }
 
 /// The player has no `size:`, `variant:`, `destructive:` or `confirm:`, and console-player.css selects none of those, so a
@@ -159,7 +168,7 @@ func aPlayersScriptDataOfAButtonsNameIsThePages(name: StaticString, value: Strin
 
 /// The play button wears the console button's class, so console-button.css draws `data-size`, `data-variant` and
 /// `data-color` on it, and its page's script writes `data-state` as it plays: each is refused, naming what sets it, which
-/// for a variant and a color is no parameter, as a play button is always filled and never destructive.
+/// for a variant and a color is no parameter, as a play button is always gray and never destructive.
 @Test(arguments: [
   (
     "size",
@@ -168,7 +177,7 @@ func aPlayersScriptDataOfAButtonsNameIsThePages(name: StaticString, value: Strin
   ("state", "data-state is the play button's own, set by the page's script, as it plays"),
   (
     "variant",
-    "data-variant is the play button's own, set by no parameter: a play button is always filled"
+    "data-variant is the play button's own, set by no parameter: a play button is always gray"
   ),
   (
     "color",
